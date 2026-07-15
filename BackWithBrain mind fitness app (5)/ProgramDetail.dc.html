@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  @keyframes pd_rise { from{ opacity:0; transform:translateY(16px) } to{ opacity:1; transform:translateY(0) } }
+  @keyframes pd_btnPulse { 0%,100%{ box-shadow:0 10px 26px rgba(232,160,76,0.3) } 50%{ box-shadow:0 12px 34px rgba(232,160,76,0.5) } }
+  @keyframes pd_sheetIn { from{ transform:translateY(100%) } to{ transform:translateY(0) } }
+  @keyframes pd_fadeIn { from{ opacity:0 } to{ opacity:1 } }
+  .pd-scroll::-webkit-scrollbar { width:0; }
+  .pd-scroll { scrollbar-width:none; }
+</style>
+</helmet>
+
+<div data-screen-label="Program detail" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; background:{{ bg }}; font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <div class="pd-scroll" style="position:absolute; inset:0; overflow-y:auto; padding-bottom:110px;">
+
+    <!-- saffron hero -->
+    <div style="position:relative; overflow:hidden; padding:54px 22px 30px; background:{{ heroBg }};">
+      <svg viewBox="0 0 200 320" style="position:absolute; right:-40px; top:-10px; width:240px; height:380px; opacity:0.12; pointer-events:none;" fill="none" stroke="#FFF3DF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /><path d="M100,310 L100,40" /></svg>
+      <div style="position:absolute; inset:0; pointer-events:none; opacity:0.06; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='pdg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pdg)'/%3E%3C/svg%3E&quot;);"></div>
+
+      <div style="position:relative; animation:pd_rise .55s cubic-bezier(0.22,0.61,0.36,1) .05s both;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+          <i class="ph ph-caret-left" style="font-size:24px; color:#FFF3DF; cursor:pointer;"></i>
+          <i class="ph ph-bookmark-simple" style="font-size:21px; color:#FFF3DF; cursor:pointer;"></i>
+        </div>
+        <span style="display:inline-block; padding:5px 13px; border-radius:999px; background:rgba(255,243,223,0.22); color:#FFF3DF; font:500 11px 'Plus Jakarta Sans'; letter-spacing:0.05em;">PROGRAM</span>
+        <div style="font:500 32px/1.1 'Fraunces',serif; color:#FFF8EC; margin:14px 0 8px;">Pranayama<br>· Breathwork</div>
+        <div style="font:400 14px/1.5 'Plus Jakarta Sans'; color:rgba(255,243,223,0.88); max-width:280px; text-wrap:pretty;">Learn to steady your nervous system through the oldest tool you own — your breath.</div>
+        <div style="display:flex; gap:18px; margin-top:18px;">
+          <div style="display:flex; align-items:center; gap:6px;"><i class="ph ph-calendar-blank" style="font-size:15px; color:#FFE9C2;"></i><span style="font:500 12.5px 'Plus Jakarta Sans'; color:#FFF3DF;">13 days</span></div>
+          <div style="display:flex; align-items:center; gap:6px;"><i class="ph ph-clock" style="font-size:15px; color:#FFE9C2;"></i><span style="font:500 12.5px 'Plus Jakarta Sans'; color:#FFF3DF;">12 min/day</span></div>
+          <div style="display:flex; align-items:center; gap:6px;"><i class="ph ph-wind" style="font-size:15px; color:#FFE9C2;"></i><span style="font:500 12.5px 'Plus Jakarta Sans'; color:#FFF3DF;">breathwork</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:24px 22px 0;">
+      <!-- about -->
+      <div style="animation:pd_rise .55s cubic-bezier(0.22,0.61,0.36,1) .14s both;">
+        <div style="font:500 17px 'Fraunces',serif; color:{{ text }}; margin-bottom:9px;">About this program</div>
+        <div style="font:400 14px/1.65 'Plus Jakarta Sans'; color:{{ sub }}; text-wrap:pretty;">Slow, paced breathing shifts you out of fight-or-flight by stimulating the vagus nerve — your body's brake pedal. Over 13 short days you'll build a handful of techniques you can reach for anywhere: before a meeting, in traffic, at 2am. <span style="color:{{ accentText }};">The why comes first, the how follows.</span></div>
+      </div>
+
+      <!-- what you'll practise -->
+      <div style="margin-top:26px;">
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; animation:pd_rise .55s cubic-bezier(0.22,0.61,0.36,1) .2s both;">
+          <span style="font:500 17px 'Fraunces',serif; color:{{ text }};">What you'll practise</span>
+          <span style="font:400 12px 'Plus Jakarta Sans'; color:{{ faint }};">2 of 13 done</span>
+        </div>
+        <div>
+          <sc-for list="{{ sessions }}" as="s" hint-placeholder-count="7">
+            <div style="{{ s.rowStyle }}">
+              <div style="{{ s.dotStyle }}"><i class="{{ s.dotIcon }}" style="font-size:{{ s.dotSize }}; color:{{ s.dotIconColor }};"></i><span style="font:500 12px 'Plus Jakarta Sans'; color:{{ s.dotIconColor }};">{{ s.dotNumber }}</span></div>
+              <div style="flex:1;"><div style="font:500 14px 'Fraunces',serif; color:{{ s.titleColor }};">{{ s.title }}</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:{{ faint }}; margin-top:2px;">Day {{ s.day }} · {{ s.dur }}</div></div>
+              <i class="{{ s.endIcon }}" style="font-size:16px; color:{{ s.endColor }};"></i>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- social proof -->
+      <div style="display:flex; align-items:center; gap:11px; margin-top:22px; padding:14px 16px; border-radius:16px; background:{{ proofBg }}; border:1px solid {{ proofBorder }}; animation:pd_rise .55s cubic-bezier(0.22,0.61,0.36,1) .3s both;">
+        <div style="display:flex;">
+          <div style="width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#E0856B,#C47E2E); border:2px solid {{ avatarRing }};"></div>
+          <div style="width:26px; height:26px; border-radius:50%; margin-left:-9px; background:linear-gradient(135deg,#9B6BD0,#6E2BB0); border:2px solid {{ avatarRing }};"></div>
+          <div style="width:26px; height:26px; border-radius:50%; margin-left:-9px; background:linear-gradient(135deg,#7396C8,#41639A); border:2px solid {{ avatarRing }};"></div>
+        </div>
+        <span style="font:400 13px 'Plus Jakarta Sans'; color:{{ sub }};">180 colleagues have taken this</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- sticky CTA -->
+  <div style="position:absolute; left:0; right:0; bottom:0; padding:16px 22px 28px; background:{{ ctaFade }}; pointer-events:none;">
+    <div onClick="{{ openSheet }}" style="pointer-events:auto; height:54px; border-radius:999px; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; background:{{ ctaBg }}; border:{{ ctaBorder }}; color:{{ ctaText }}; font:500 15.5px 'Plus Jakarta Sans'; box-shadow:{{ ctaShadow }}; animation:pd_btnPulse 4s ease-in-out infinite; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1);" style-active="transform:scale(0.97)">Start this program</div>
+  </div>
+
+  <!-- confirm sheet -->
+  <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeSheet }}" style="position:absolute; inset:0; z-index:30; background:rgba(20,14,34,0.5); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); animation:pd_fadeIn .25s ease both;"></div>
+    <div style="position:absolute; left:0; right:0; bottom:0; z-index:31; padding:10px 22px 30px; border-radius:28px 28px 0 0; background:{{ sheetBg }}; border-top:1px solid {{ sheetBorder }}; box-shadow:0 -16px 44px rgba(20,14,34,0.3); animation:pd_sheetIn .4s cubic-bezier(0.22,0.61,0.36,1) both;">
+      <div style="width:38px; height:4px; border-radius:99px; background:{{ grabber }}; margin:6px auto 18px;"></div>
+      <div style="width:48px; height:48px; border-radius:15px; background:rgba(232,160,76,0.16); display:grid; place-items:center; margin-bottom:14px;"><i class="ph ph-wind" style="font-size:25px; color:#E8A04C;"></i></div>
+      <div style="font:500 20px/1.25 'Fraunces',serif; color:{{ text }}; margin-bottom:9px;">This becomes your daily practice</div>
+      <div style="font:400 14px/1.6 'Plus Jakarta Sans'; color:{{ sub }}; text-wrap:pretty;">Daily Detox rests while you focus here. You can switch back anytime. Start tomorrow morning?</div>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:10px;">
+        <div onClick="{{ closeSheet }}" style="height:52px; border-radius:999px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:{{ sheetPrimaryBg }}; border:{{ sheetPrimaryBorder }}; color:{{ sheetPrimaryText }}; font:500 15px 'Plus Jakarta Sans'; box-shadow:{{ sheetPrimaryShadow }}; transition:transform .14s ease;" style-active="transform:scale(0.97)">Start tomorrow</div>
+        <div onClick="{{ closeSheet }}" style="height:48px; border-radius:999px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:transparent; color:{{ faint }}; font:500 14px 'Plus Jakarta Sans';">Maybe later</div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sheetOpen: false }; }
+
+  THEME() {
+    const dark = this.props.theme !== 'light';
+    if (dark) return {
+      dark: true,
+      bg: 'linear-gradient(180deg,#1A1726,#2E2440)',
+      heroBg: 'linear-gradient(155deg,#E8A04C 0%,#D08A36 55%,#B5722A 100%)',
+      text: '#E8E5F0', sub: '#B8B3C4', faint: '#8A85A0', accentText: '#E8B763',
+      proofBg: 'rgba(255,255,255,0.05)', proofBorder: 'rgba(255,255,255,0.1)', avatarRing: '#221E30',
+      ctaFade: 'linear-gradient(180deg,rgba(26,23,38,0) 0%,rgba(26,23,38,0.85) 36%,#1F1B2C 100%)',
+      ctaBg: 'rgba(232,160,76,0.18)', ctaBorder: '1px solid rgba(232,160,76,0.5)', ctaText: '#FFE9C2',
+      ctaShadow: '0 10px 28px rgba(232,160,76,0.3), inset 0 1px 0 rgba(255,255,255,0.18)',
+      sheetBg: '#241F31', sheetBorder: 'rgba(255,255,255,0.1)', grabber: 'rgba(255,255,255,0.22)',
+      sheetPrimaryBg: 'rgba(232,160,76,0.2)', sheetPrimaryBorder: '1px solid rgba(232,160,76,0.5)', sheetPrimaryText: '#FFE9C2',
+      sheetPrimaryShadow: '0 10px 26px rgba(232,160,76,0.28), inset 0 1px 0 rgba(255,255,255,0.16)',
+      doneBg: '#E8A04C', doneIcon: '#fff', upRowText: '#E8E5F0', softText: '#8A85A0',
+      dotIdleBg: 'rgba(255,255,255,0.06)', dotIdleBorder: 'rgba(255,255,255,0.14)', dotIdleText: '#8A85A0',
+      rowBorder: 'rgba(255,255,255,0.07)',
+    };
+    return {
+      dark: false,
+      bg: 'linear-gradient(180deg,#FAF6EE,#F4E4CC)',
+      heroBg: 'linear-gradient(155deg,#EAA959 0%,#D9913F 55%,#C47E2E 100%)',
+      text: '#3D3A44', sub: '#6B6770', faint: '#9A95A0', accentText: '#9E6A1E',
+      proofBg: 'rgba(255,255,255,0.6)', proofBorder: '#EADFCF', avatarRing: '#FBF7EF',
+      ctaFade: 'linear-gradient(180deg,rgba(250,246,238,0) 0%,rgba(250,246,238,0.85) 36%,#F6E8D0 100%)',
+      ctaBg: 'linear-gradient(180deg,#3A2D5C,#241A3E)', ctaBorder: 'none', ctaText: '#F2EEFA',
+      ctaShadow: '0 10px 26px rgba(36,26,62,0.32), inset 0 1px 0 rgba(255,255,255,0.14)',
+      sheetBg: '#FFFDF8', sheetBorder: '#EADFCF', grabber: 'rgba(0,0,0,0.14)',
+      sheetPrimaryBg: 'linear-gradient(180deg,#3A2D5C,#241A3E)', sheetPrimaryBorder: 'none', sheetPrimaryText: '#F2EEFA',
+      sheetPrimaryShadow: '0 10px 24px rgba(36,26,62,0.3), inset 0 1px 0 rgba(255,255,255,0.14)',
+      doneBg: '#E8A04C', doneIcon: '#fff', upRowText: '#3D3A44', softText: '#9A95A0',
+      dotIdleBg: 'rgba(232,160,76,0.1)', dotIdleBorder: 'rgba(232,160,76,0.28)', dotIdleText: '#B5722A',
+      rowBorder: '#EFE6D6',
+    };
+  }
+
+  openSheet = () => { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(8); this.setState({ sheetOpen: true }); };
+  closeSheet = () => this.setState({ sheetOpen: false });
+
+  renderVals() {
+    const T = this.THEME();
+    const defs = [
+      { day: 1, title: 'Finding your breath', dur: '10 min', st: 'done' },
+      { day: 2, title: 'Box breathing', dur: '12 min', st: 'done' },
+      { day: 3, title: 'Extending the exhale', dur: '12 min', st: 'next' },
+      { day: 4, title: 'Belly vs chest', dur: '11 min', st: 'up' },
+      { day: 5, title: 'Alternate nostril', dur: '13 min', st: 'up' },
+      { day: 6, title: 'Ocean breath (Ujjayi)', dur: '12 min', st: 'up' },
+      { day: 7, title: 'Rest & integrate', dur: '8 min', st: 'up' },
+    ];
+    const sessions = defs.map((s, i) => {
+      const last = i === defs.length - 1;
+      const rowStyle = 'display:flex; align-items:center; gap:13px; padding:13px 2px; ' + (last ? '' : 'border-bottom:1px solid ' + T.rowBorder + ';');
+      let dotStyle = 'width:34px; height:34px; border-radius:50%; flex:none; display:grid; place-items:center; ';
+      let dotIcon, dotIconColor, dotSize = '15px', endIcon = '', endColor = 'transparent', titleColor;
+      if (s.st === 'done') {
+        dotStyle += 'background:' + T.doneBg + '; box-shadow:0 3px 10px rgba(232,160,76,0.3);';
+        dotIcon = 'ph-bold ph-check'; dotIconColor = T.doneIcon; titleColor = T.upRowText;
+        endIcon = 'ph-fill ph-check-circle'; endColor = '#E8A04C';
+      } else if (s.st === 'next') {
+        dotStyle += 'background:transparent; border:2px solid #E8A04C;';
+        dotIcon = 'ph-fill ph-play'; dotIconColor = '#E8A04C'; dotSize = '12px'; titleColor = T.upRowText;
+        endIcon = 'ph ph-arrow-right'; endColor = T.faint;
+      } else {
+        dotStyle += 'background:' + T.dotIdleBg + '; border:1px solid ' + T.dotIdleBorder + ';';
+        dotIcon = ''; dotIconColor = 'transparent'; titleColor = T.softText;
+      }
+      return {
+        day: s.day, title: s.title, dur: s.dur,
+        rowStyle, dotStyle, dotIcon: dotIcon || 'ph ph-circle', dotIconColor: s.st === 'up' ? T.dotIdleText : dotIconColor,
+        dotSize: s.st === 'up' ? '0px' : dotSize, titleColor, endIcon: endIcon || 'ph ph-circle', endColor,
+        dotNumber: s.st === 'up' ? String(s.day) : '',
+      };
+    });
+
+    return {
+      bg: T.bg, heroBg: T.heroBg, text: T.text, sub: T.sub, faint: T.faint, accentText: T.accentText,
+      sessions,
+      proofBg: T.proofBg, proofBorder: T.proofBorder, avatarRing: T.avatarRing,
+      ctaFade: T.ctaFade, ctaBg: T.ctaBg, ctaBorder: T.ctaBorder, ctaText: T.ctaText, ctaShadow: T.ctaShadow,
+      openSheet: this.openSheet, closeSheet: this.closeSheet, sheetOpen: this.state.sheetOpen,
+      sheetBg: T.sheetBg, sheetBorder: T.sheetBorder, grabber: T.grabber,
+      sheetPrimaryBg: T.sheetPrimaryBg, sheetPrimaryBorder: T.sheetPrimaryBorder, sheetPrimaryText: T.sheetPrimaryText, sheetPrimaryShadow: T.sheetPrimaryShadow,
+    };
+  }
+}
+</script>
+</body>
+</html>

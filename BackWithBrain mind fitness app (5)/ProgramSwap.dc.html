@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  @keyframes ps_rise { from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:translateY(0) } }
+  @keyframes ps_sheetIn { from{ transform:translateY(100%) } to{ transform:translateY(0) } }
+  @keyframes ps_fadeIn { from{ opacity:0 } to{ opacity:1 } }
+  @keyframes ps_check { 0%{ opacity:0; transform:scale(0.5) } 60%{ opacity:1; transform:scale(1.1) } 100%{ opacity:1; transform:scale(1) } }
+  @keyframes ps_spark { 0%{ opacity:0; transform:translateY(0) scale(.4) } 24%{ opacity:1 } 100%{ opacity:0; transform:translateY(-120px) scale(1.1) } }
+  .ps-scroll::-webkit-scrollbar { width:0; }
+  .ps-scroll { scrollbar-width:none; }
+</style>
+</helmet>
+
+<div data-screen-label="Program swap" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; background:{{ bg }}; font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <div style="position:absolute; inset:0; pointer-events:none; opacity:0.045; mix-blend-mode:{{ grainBlend }}; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='psg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23psg)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <!-- backdrop home (always present, dims for sheet) -->
+  <div class="ps-scroll" style="position:absolute; inset:0; overflow-y:auto; padding:54px 20px 40px; filter:{{ homeBlur }}; transition:filter .35s ease;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+      <div style="font:500 26px 'Fraunces',serif; color:{{ text }};">Today</div>
+      <div style="display:flex; align-items:center; gap:6px;"><i class="ph-fill ph-plant" style="font-size:18px; color:#9DB890;"></i><span style="font:500 16px 'Fraunces',serif; color:{{ streakColor }};">8</span></div>
+    </div>
+    <div style="font:400 13.5px 'Plus Jakarta Sans'; color:{{ sub }}; margin-bottom:22px;">Tuesday · your usual time, 8:00 am</div>
+
+    <div style="font:500 12px 'Plus Jakarta Sans'; letter-spacing:0.05em; color:{{ faint }}; margin-bottom:11px;">YOUR DAILY PRACTICE</div>
+
+    <!-- program slot (saffron) -->
+    <div style="position:relative; overflow:hidden; border-radius:22px; padding:20px; margin-bottom:12px; background:{{ progBg }}; border:1px solid {{ progBorder }}; box-shadow:{{ progShadow }}; animation:ps_rise .5s cubic-bezier(0.22,0.61,0.36,1) .1s both;">
+      <div style="position:absolute; right:-26px; top:-26px; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle,rgba(232,160,76,0.3),rgba(232,160,76,0) 70%); pointer-events:none;"></div>
+      <div style="position:relative; display:flex; align-items:center; gap:8px; margin-bottom:10px;"><span style="width:8px; height:8px; border-radius:50%; background:#E8A04C;"></span><span style="font:500 11px 'Plus Jakarta Sans'; letter-spacing:0.04em; color:{{ progChip }};">8:00 AM · PROGRAM</span><span style="margin-left:auto; font:500 11px 'Plus Jakarta Sans'; color:{{ progChip }};">{{ dayProgress }}</span></div>
+      <div style="position:relative; font:500 21px 'Fraunces',serif; color:{{ progTitle }};">Pranayama · Breathwork</div>
+      <div style="position:relative; font:400 13px 'Plus Jakarta Sans'; color:{{ progSub }}; margin-top:5px;">Day 1: finding your breath · 10 min</div>
+      <div style="position:relative; width:100%; height:48px; margin-top:16px; border-radius:999px; display:flex; align-items:center; justify-content:center; background:{{ progBtnBg }}; border:{{ progBtnBorder }}; color:{{ progBtnText }}; font:500 14.5px 'Plus Jakarta Sans'; box-shadow:{{ progBtnShadow }};">Begin Day 1</div>
+    </div>
+
+    <!-- daily detox resting (dimmed) -->
+    <div style="border-radius:18px; padding:16px 18px; background:{{ restBg }}; border:1px dashed {{ restBorder }}; opacity:0.62; animation:ps_rise .5s cubic-bezier(0.22,0.61,0.36,1) .16s both;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <i class="ph ph-moon" style="font-size:18px; color:{{ faint }};"></i>
+        <div style="flex:1;"><div style="font:500 14.5px 'Fraunces',serif; color:{{ restText }};">Daily Detox</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:{{ faint }}; margin-top:1px;">Resting while you focus on your program 🌱</div></div>
+        <span style="font:500 11px 'Plus Jakarta Sans'; color:{{ faint }};">resting</span>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:8px; margin-top:18px; padding:0 4px;"><i class="ph ph-shield-check" style="font-size:15px; color:#9DB890;"></i><span style="font:400 12.5px 'Plus Jakarta Sans'; color:{{ sub }};">Your streak keeps going — switching doesn't break it.</span></div>
+  </div>
+
+  <!-- confirmed toast -->
+  <sc-if value="{{ isConfirmed }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; left:0; right:0; top:0; bottom:0; pointer-events:none; z-index:20;">
+      <sc-for list="{{ sparks }}" as="s" hint-placeholder-count="0"><div style="{{ s.style }}">✦</div></sc-for>
+    </div>
+    <div style="position:absolute; left:18px; right:18px; top:60px; z-index:21; display:flex; align-items:center; gap:12px; padding:15px 17px; border-radius:18px; background:{{ toastBg }}; border:1px solid {{ toastBorder }}; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 12px 32px rgba(36,26,62,0.32); animation:ps_rise .5s cubic-bezier(0.34,1.4,0.6,1) both;">
+      <div style="width:38px; height:38px; border-radius:50%; flex:none; display:grid; place-items:center; background:rgba(157,184,144,0.9); animation:ps_check .6s cubic-bezier(0.34,1.5,0.6,1) both;"><i class="ph-bold ph-check" style="font-size:19px; color:#fff;"></i></div>
+      <div style="flex:1;"><div style="font:500 14.5px 'Fraunces',serif; color:{{ toastText }};">You're enrolled in Pranayama 🌱</div><div style="font:400 12px 'Plus Jakarta Sans'; color:{{ toastSub }}; margin-top:2px;">Starts tomorrow · your plant carries on</div></div>
+    </div>
+  </sc-if>
+
+  <!-- enroll sheet -->
+  <sc-if value="{{ isSheet }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute; inset:0; z-index:30; background:rgba(20,14,34,0.5); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); animation:ps_fadeIn .25s ease both;"></div>
+    <div style="position:absolute; left:0; right:0; bottom:0; z-index:31; padding:10px 22px 30px; border-radius:28px 28px 0 0; background:{{ sheetBg }}; border-top:1px solid {{ sheetBorder }}; box-shadow:0 -16px 44px rgba(20,14,34,0.3); animation:ps_sheetIn .42s cubic-bezier(0.22,0.61,0.36,1) both;">
+      <div style="width:38px; height:4px; border-radius:99px; background:{{ grabber }}; margin:6px auto 18px;"></div>
+      <div style="width:48px; height:48px; border-radius:15px; background:rgba(232,160,76,0.16); display:grid; place-items:center; margin-bottom:14px;"><i class="ph ph-wind" style="font-size:25px; color:#E8A04C;"></i></div>
+      <div style="font:500 21px/1.25 'Fraunces',serif; color:{{ sheetTitleColor }}; margin-bottom:9px;">This becomes your daily practice</div>
+      <div style="font:400 14px/1.6 'Plus Jakarta Sans'; color:{{ sheetSub }}; text-wrap:pretty;">Daily Detox rests while you focus here. Starts tomorrow at your usual time — <span style="color:{{ sheetEmph }};">your streak keeps going.</span></div>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:10px;">
+        <div style="height:52px; border-radius:999px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:{{ sheetPrimaryBg }}; border:{{ sheetPrimaryBorder }}; color:{{ sheetPrimaryText }}; font:500 15px 'Plus Jakarta Sans'; box-shadow:{{ sheetPrimaryShadow }};" style-active="transform:scale(0.97)">Start tomorrow</div>
+        <div style="height:48px; border-radius:999px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:transparent; color:{{ faint }}; font:500 14px 'Plus Jakarta Sans';">Maybe later</div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;view&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;sheet&quot;,&quot;confirmed&quot;,&quot;calendar&quot;],&quot;default&quot;:&quot;sheet&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    if ((this.props.view || 'sheet') === 'confirmed') {
+      this.setState({ sparks: Array.from({ length: 9 }).map(() => ({ x: (20 + Math.random() * 60).toFixed(0), top: (10 + Math.random() * 22).toFixed(0), s: (9 + Math.random() * 8).toFixed(0), d: (Math.random() * 0.8).toFixed(2), dur: (1.6 + Math.random() * 0.8).toFixed(2) })) });
+    }
+  }
+  state = { sparks: [] };
+
+  THEME() {
+    const dark = this.props.theme !== 'light';
+    return dark ? {
+      dark: true,
+      bg: 'radial-gradient(72% 42% at 22% 10%,rgba(232,160,76,0.12),rgba(232,160,76,0) 58%),linear-gradient(165deg,#1A1726,#2E2440)',
+      grainBlend: 'overlay', text: '#E8E5F0', sub: '#A8A4B5', faint: '#7E7A8C', streakColor: '#D9BC78',
+      progBg: 'rgba(232,160,76,0.14)', progBorder: 'rgba(232,160,76,0.32)', progShadow: '0 12px 32px rgba(232,160,76,0.16), inset 0 1px 0 rgba(255,255,255,0.08)',
+      progChip: '#E8B763', progTitle: '#F4EFE6', progSub: '#D8CFC0',
+      progBtnBg: 'rgba(232,160,76,0.2)', progBtnBorder: '1px solid rgba(232,160,76,0.5)', progBtnText: '#FFE9C2', progBtnShadow: '0 8px 22px rgba(232,160,76,0.28), inset 0 1px 0 rgba(255,255,255,0.16)',
+      restBg: 'rgba(255,255,255,0.04)', restBorder: 'rgba(255,255,255,0.16)', restText: '#C7C3D2',
+      toastBg: 'rgba(34,30,46,0.92)', toastBorder: 'rgba(157,184,144,0.34)', toastText: '#E8E5F0', toastSub: '#A8A4B5',
+      sheetBg: '#241F31', sheetBorder: 'rgba(255,255,255,0.1)', grabber: 'rgba(255,255,255,0.22)', sheetTitleColor: '#E8E5F0', sheetSub: '#B8B3C4', sheetEmph: '#9DB890',
+      sheetPrimaryBg: 'rgba(232,160,76,0.2)', sheetPrimaryBorder: '1px solid rgba(232,160,76,0.5)', sheetPrimaryText: '#FFE9C2', sheetPrimaryShadow: '0 10px 26px rgba(232,160,76,0.28), inset 0 1px 0 rgba(255,255,255,0.16)',
+    } : {
+      dark: false,
+      bg: 'radial-gradient(96% 46% at 84% 4%,#F7E6CC,rgba(247,230,204,0) 52%),linear-gradient(165deg,#FAF6EE,#F4E4CC)',
+      grainBlend: 'multiply', text: '#3D3A44', sub: '#6B6770', faint: '#9A95A0', streakColor: '#C49A4C',
+      progBg: 'linear-gradient(160deg,#FFFFFF,#FCF1E2)', progBorder: '#F1E2C9', progShadow: '0 10px 30px rgba(196,126,46,0.16)',
+      progChip: '#8E591C', progTitle: '#3D3A44', progSub: '#6B6770',
+      progBtnBg: 'linear-gradient(180deg,#3A2D5C,#241A3E)', progBtnBorder: 'none', progBtnText: '#F2EEFA', progBtnShadow: '0 8px 20px rgba(36,26,62,0.3), inset 0 1px 0 rgba(255,255,255,0.14)',
+      restBg: 'rgba(255,255,255,0.5)', restBorder: '#E0D6C8', restText: '#6B6770',
+      toastBg: 'rgba(255,255,255,0.96)', toastBorder: '#DCE7D4', toastText: '#3D3A44', toastSub: '#6B6770',
+      sheetBg: '#FFFDF8', sheetBorder: '#EADFCF', grabber: 'rgba(0,0,0,0.14)', sheetTitleColor: '#3D3A44', sheetSub: '#6B6770', sheetEmph: '#5E7B52',
+      sheetPrimaryBg: 'linear-gradient(180deg,#3A2D5C,#241A3E)', sheetPrimaryBorder: 'none', sheetPrimaryText: '#F2EEFA', sheetPrimaryShadow: '0 10px 24px rgba(36,26,62,0.3), inset 0 1px 0 rgba(255,255,255,0.14)',
+    };
+  }
+
+  renderVals() {
+    const T = this.THEME();
+    const view = ['sheet', 'confirmed', 'calendar'].includes(this.props.view) ? this.props.view : 'sheet';
+    const sparks = (this.state.sparks || []).map((s) => ({ style: 'position:absolute; left:' + s.x + '%; top:' + s.top + '%; font-size:' + s.s + 'px; color:#F0C868; text-shadow:0 0 8px rgba(240,200,104,0.8); animation:ps_spark ' + s.dur + 's cubic-bezier(0.22,0.61,0.36,1) ' + s.d + 's both;' }));
+
+    return {
+      bg: T.bg, grainBlend: T.grainBlend, text: T.text, sub: T.sub, faint: T.faint, streakColor: T.streakColor,
+      isSheet: view === 'sheet', isConfirmed: view === 'confirmed', isCalendar: view === 'calendar',
+      homeBlur: view === 'sheet' ? 'blur(1.5px)' : 'none',
+      dayProgress: view === 'sheet' ? 'NOT STARTED' : 'DAY 1 OF 13',
+      progBg: T.progBg, progBorder: T.progBorder, progShadow: T.progShadow, progChip: T.progChip, progTitle: T.progTitle, progSub: T.progSub,
+      progBtnBg: T.progBtnBg, progBtnBorder: T.progBtnBorder, progBtnText: T.progBtnText, progBtnShadow: T.progBtnShadow,
+      restBg: T.restBg, restBorder: T.restBorder, restText: T.restText,
+      toastBg: T.toastBg, toastBorder: T.toastBorder, toastText: T.toastText, toastSub: T.toastSub, sparks,
+      sheetBg: T.sheetBg, sheetBorder: T.sheetBorder, grabber: T.grabber, sheetTitleColor: T.sheetTitleColor, sheetSub: T.sheetSub, sheetEmph: T.sheetEmph,
+      sheetPrimaryBg: T.sheetPrimaryBg, sheetPrimaryBorder: T.sheetPrimaryBorder, sheetPrimaryText: T.sheetPrimaryText, sheetPrimaryShadow: T.sheetPrimaryShadow,
+    };
+  }
+}
+</script>
+</body>
+</html>

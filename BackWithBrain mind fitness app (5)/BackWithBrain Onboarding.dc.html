@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/typography.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/spacing.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/effects.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/gradients.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .bwb-cta { width: 100% !important; }
+  @keyframes riseUp { from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)} }
+  @keyframes barFill { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+  @keyframes rowCascade { from{opacity:0; transform:translateY(16px) scale(0.98)} to{opacity:1; transform:translateY(0) scale(1)} }
+  @keyframes errDrop { from{opacity:0; transform:translateY(-7px)} to{opacity:1; transform:translateY(0)} }
+  @keyframes glowSweep { 0%{box-shadow:0 10px 30px rgba(196,154,76,0)} 45%{box-shadow:0 12px 40px rgba(196,154,76,0.45)} 100%{box-shadow:0 10px 30px rgba(196,154,76,0)} }
+  [data-rm="true"] * { animation: none !important; transition: none !important; }
+</style>
+</helmet>
+
+<div data-rm="{{ rm }}" style="width:max-content; min-width:100%; min-height:100vh; box-sizing:border-box; padding:48px; background:#e7e5df; font-family:'Plus Jakarta Sans',sans-serif;">
+  <div style="display:flex; gap:48px; align-items:flex-start;">
+
+    <!-- ░░░░░░░░░░ SCREEN A — ABOUT YOU ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px; letter-spacing:0.02em;">a · about you · 1 of 3</div>
+      <div data-screen-label="Onboarding — about you" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(36,26,62,0.22); background:radial-gradient(120% 80% at 88% 6%,#F7E6CC 0%,rgba(247,230,204,0) 55%),radial-gradient(110% 80% at 6% 14%,#F3E8FB 0%,rgba(243,232,251,0) 52%),linear-gradient(160deg,#FAF6EE,#F4E4CC);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:54%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.04;" fill="none" stroke="#3D3A44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='oa'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23oa)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; padding:56px 24px 28px; display:flex; flex-direction:column;">
+          <!-- progress + back -->
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:26px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) both;">
+            <span style="font:400 26px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; cursor:pointer;">‹</span>
+            <div style="flex:1; display:flex; gap:6px;">
+              <div style="flex:1; height:4px; border-radius:999px; background:#8439C9; transform-origin:left; animation:barFill .7s cubic-bezier(0.22,0.61,0.36,1) .2s both;"></div>
+              <div style="flex:1; height:4px; border-radius:999px; background:#E6DCCB;"></div>
+              <div style="flex:1; height:4px; border-radius:999px; background:#E6DCCB;"></div>
+            </div>
+          </div>
+
+          <h1 style="font:500 26px/1.25 'Fraunces',serif; color:#3D3A44; margin:0 0 8px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .08s both;">Let's get to know you</h1>
+          <p style="font:400 14px/1.5 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 28px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .14s both;">This stays private — it helps us guide you better.</p>
+
+          <!-- name -->
+          <div style="animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .2s both;">
+            <label style="display:block; font:500 12.5px 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 9px 2px; letter-spacing:0.02em;">Your name</label>
+            <input value="{{ nameA }}" onInput="{{ onNameA }}" onFocus="{{ onNameFocus }}" onBlur="{{ onNameBlur }}" placeholder="Your name" style="width:100%; height:52px; border-radius:14px; border:1.5px solid {{ nameBorder }}; background:#EFE7DA; padding:0 18px; font:400 15px 'Plus Jakarta Sans',sans-serif; color:#3D3A44; outline:none; box-shadow:{{ nameGlow }}; transition:border-color .28s ease, box-shadow .28s ease;" />
+            <div style="min-height:18px; margin:7px 2px 0; font:400 12.5px 'Plus Jakarta Sans',sans-serif; color:#C85A5A; opacity:{{ errAOpacity }}; animation:{{ errAAnim }};">{{ errAText }}</div>
+          </div>
+
+          <!-- age -->
+          <div style="margin-top:14px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .26s both;">
+            <label style="display:block; font:500 12.5px 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 11px 2px; letter-spacing:0.02em;">Your age</label>
+            <div style="display:flex; gap:9px;">
+              <sc-for list="{{ ageChips }}" as="chip" hint-placeholder-count="4">
+                <div onClick="{{ chip.onClick }}" style="{{ chip.style }}">{{ chip.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- gender -->
+          <div style="margin-top:22px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .32s both;">
+            <label style="display:block; font:500 12.5px 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 11px 2px; letter-spacing:0.02em;">Gender</label>
+            <div style="display:flex; flex-wrap:wrap; gap:9px;">
+              <sc-for list="{{ genderChips }}" as="chip" hint-placeholder-count="3">
+                <div onClick="{{ chip.onClick }}" style="{{ chip.style }}">{{ chip.label }}</div>
+              </sc-for>
+            </div>
+            <div style="font:400 12px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; margin:11px 0 0 2px;">guidance varies slightly — always private</div>
+          </div>
+
+          <div style="flex:1;"></div>
+
+          <!-- CTA -->
+          <div style="animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .4s both;">
+            <div style="opacity:{{ aOpacity }}; transition:opacity .35s ease;">
+              <x-import component-from-global-scope="BackWithBrainDesignSystem_9557a0.Button" class="bwb-cta" variant="primary" section="detox" theme="light" on-click="{{ onContinueA }}" hint-size="100%,52px" style="display:block; width:100%;">Continue</x-import>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░░░░░░░░ SCREEN B — WHAT BRINGS YOU HERE ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px; letter-spacing:0.02em;">b · what brings you here · 2 of 3</div>
+      <div data-screen-label="Onboarding — what brings you here" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(36,26,62,0.22); background:radial-gradient(120% 80% at 88% 6%,#F7E6CC 0%,rgba(247,230,204,0) 55%),radial-gradient(110% 80% at 6% 14%,#F3E8FB 0%,rgba(243,232,251,0) 52%),linear-gradient(160deg,#FAF6EE,#F4E4CC);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:54%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.04;" fill="none" stroke="#3D3A44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='ob'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ob)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; padding:56px 24px 28px; display:flex; flex-direction:column;">
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:26px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) both;">
+            <span style="font:400 26px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; cursor:pointer;">‹</span>
+            <div style="flex:1; display:flex; gap:6px;">
+              <div style="flex:1; height:4px; border-radius:999px; background:#8439C9;"></div>
+              <div style="flex:1; height:4px; border-radius:999px; background:#8439C9; transform-origin:left; animation:barFill .7s cubic-bezier(0.22,0.61,0.36,1) .2s both;"></div>
+              <div style="flex:1; height:4px; border-radius:999px; background:#E6DCCB;"></div>
+            </div>
+          </div>
+
+          <h1 style="font:500 26px/1.25 'Fraunces',serif; color:#3D3A44; margin:0 0 8px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .08s both;">What brings you here?</h1>
+          <p style="font:400 14px/1.5 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 26px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .14s both;">Pick what matters most right now.</p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .2s both;">
+            <sc-for list="{{ priorityChips }}" as="chip" hint-placeholder-count="5">
+              <div onClick="{{ chip.onClick }}" style="{{ chip.style }}">{{ chip.label }}</div>
+            </sc-for>
+          </div>
+
+          <div style="margin-top:34px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .3s both;">
+            <h2 style="font:500 18px/1.3 'Fraunces',serif; color:#3D3A44; margin:0 0 16px;">When do you sleep &amp; wake?</h2>
+            <div style="display:flex; gap:12px;">
+              <div onClick="{{ onWake }}" style="flex:1; padding:16px 18px; border-radius:16px; background:#FFFFFF; border:1px solid #E0D6C8; box-shadow:0 4px 16px rgba(36,26,62,0.06); cursor:pointer; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1); transform:{{ wakeTick }};">
+                <div style="display:flex; align-items:center; gap:7px; font:400 12.5px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; margin-bottom:7px;"><i class="ph ph-sun-horizon" style="font-size:16px; color:#C47E2E;"></i>Wake</div>
+                <div style="font:500 22px/1 'Fraunces',serif; color:#8439C9;">{{ wakeTime }}</div>
+              </div>
+              <div onClick="{{ onSleep }}" style="flex:1; padding:16px 18px; border-radius:16px; background:#FFFFFF; border:1px solid #E0D6C8; box-shadow:0 4px 16px rgba(36,26,62,0.06); cursor:pointer; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1); transform:{{ sleepTick }};">
+                <div style="display:flex; align-items:center; gap:7px; font:400 12.5px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; margin-bottom:7px;"><i class="ph ph-moon" style="font-size:16px; color:#5B7FB8;"></i>Sleep</div>
+                <div style="font:500 22px/1 'Fraunces',serif; color:#8439C9;">{{ sleepTime }}</div>
+              </div>
+            </div>
+            <div style="font:400 12px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; margin:11px 0 0 2px;">tap a time to adjust</div>
+          </div>
+
+          <div style="flex:1;"></div>
+
+          <div style="animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .4s both;">
+            <div style="opacity:{{ bOpacity }}; transition:opacity .35s ease;">
+              <x-import component-from-global-scope="BackWithBrainDesignSystem_9557a0.Button" class="bwb-cta" variant="primary" section="detox" theme="light" on-click="{{ onContinueB }}" hint-size="100%,52px" style="display:block; width:100%;">Continue</x-import>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░░░░░░░░ SCREEN C — YOUR DAY IS READY ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 4px 4px; letter-spacing:0.02em;">c · your day is ready</div>
+      <div style="font:400 12px/1.4 'Plus Jakarta Sans',sans-serif; color:#9A95A0; margin:0 0 12px 4px;">tap “replay build” to watch the day assemble again</div>
+      <div data-screen-label="Onboarding — your day is ready" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(36,26,62,0.22); background:radial-gradient(120% 80% at 88% 6%,#F7E6CC 0%,rgba(247,230,204,0) 55%),radial-gradient(110% 80% at 6% 14%,#F3E8FB 0%,rgba(243,232,251,0) 52%),linear-gradient(160deg,#FAF6EE,#F4E4CC);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:54%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.04;" fill="none" stroke="#3D3A44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='oc'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23oc)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; padding:64px 24px 28px; display:flex; flex-direction:column;">
+          <h1 style="font:500 28px/1.22 'Fraunces',serif; color:#3D3A44; margin:0 0 9px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) both;">Your day is ready 🌱</h1>
+          <p style="font:400 14px/1.5 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 26px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .08s both;">We've set these from your rhythm. Tap any to adjust — but you don't have to.</p>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <sc-for list="{{ scheduleRows }}" as="row" hint-placeholder-count="4">
+              <div onClick="{{ row.onClick }}" style="{{ row.style }}">
+                <div style="width:4px; height:42px; border-radius:3px; flex:none; background:{{ row.accent }};"></div>
+                <div style="width:40px; height:40px; border-radius:12px; flex:none; display:grid; place-items:center; background:{{ row.iconBg }};"><i class="{{ row.icon }}" style="font-size:21px; color:{{ row.iconColor }};"></i></div>
+                <div style="flex:1;">
+                  <div style="font:400 15px 'Plus Jakarta Sans',sans-serif; color:#3D3A44;">{{ row.name }}</div>
+                  <div style="font:400 12.5px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; margin-top:2px;">{{ row.context }}</div>
+                </div>
+                <div style="font:500 16px 'Fraunces',serif; color:#3D3A44;">{{ row.time }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="flex:1;"></div>
+
+          <div style="display:flex; justify-content:center; margin-bottom:16px;">
+            <span onClick="{{ onReplay }}" style="font:400 13px 'Plus Jakarta Sans',sans-serif; color:#8439C9; cursor:pointer;">↻ replay build</span>
+          </div>
+          <div style="border-radius:999px; animation:{{ cGlowAnim }};">
+            <x-import component-from-global-scope="BackWithBrainDesignSystem_9557a0.Button" class="bwb-cta" variant="primary" section="detox" theme="light" on-click="{{ onLooksGood }}" hint-size="100%,52px" style="display:block; width:100%;">Looks good</x-import>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:980},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = {
+    nameA: '', nameFocus: false, errA: false, errShakeA: false,
+    age: null, gender: null,
+    priorities: [],
+    wakeIdx: 1, sleepIdx: 1, wakeTick: false, sleepTick: false,
+    cReplayKey: 0, cGlow: false,
+  };
+
+  WAKE = ['6:00 AM', '6:30 AM', '7:00 AM', '7:30 AM', '8:00 AM'];
+  SLEEP = ['10:00 PM', '10:30 PM', '11:00 PM', '11:30 PM', '12:00 AM'];
+
+  chipStyle(selected, flexBasis) {
+    const base = 'display:flex; align-items:center; justify-content:center; gap:6px; height:42px; padding:0 16px; '
+      + 'border-radius:999px; cursor:pointer; font:400 13.5px \'Plus Jakarta Sans\',sans-serif; white-space:nowrap; '
+      + 'user-select:none; transition:transform .16s cubic-bezier(0.22,0.61,0.36,1), background .2s ease, border-color .2s ease, color .2s ease; ';
+    const flex = flexBasis ? ('flex:1; padding:0 8px; ') : '';
+    if (selected) {
+      return base + flex + 'background:rgba(132,57,201,0.12); border:1.5px solid #8439C9; color:#6B2BA8; '
+        + 'box-shadow:0 6px 16px rgba(132,57,201,0.16); transform:scale(1.04);';
+    }
+    return base + flex + 'background:#FFFFFF; border:1.5px solid #E0D6C8; color:#3D3A44; box-shadow:0 2px 8px rgba(36,26,62,0.05);';
+  }
+
+  setAge(v) { this.setState({ age: v }); }
+  setGender(v) { this.setState({ gender: v }); }
+  togglePriority(v) {
+    this.setState(s => ({
+      priorities: s.priorities.includes(v) ? s.priorities.filter(x => x !== v) : [...s.priorities, v],
+    }));
+  }
+
+  onNameInput(v) { this.setState({ nameA: v, errA: false }); }
+
+  continueA() {
+    if (!this.state.nameA.trim()) {
+      this.setState({ errA: true, errShakeA: true });
+      setTimeout(() => this.setState({ errShakeA: false }), 430);
+      return;
+    }
+    this.setState({ errA: false });
+  }
+
+  cycleWake() {
+    this.setState(s => ({ wakeIdx: (s.wakeIdx + 1) % this.WAKE.length, wakeTick: true }));
+    setTimeout(() => this.setState({ wakeTick: false }), 150);
+  }
+  cycleSleep() {
+    this.setState(s => ({ sleepIdx: (s.sleepIdx + 1) % this.SLEEP.length, sleepTick: true }));
+    setTimeout(() => this.setState({ sleepTick: false }), 150);
+  }
+
+  looksGood() {
+    this.setState({ cGlow: true });
+    setTimeout(() => this.setState({ cGlow: false }), 900);
+  }
+  replay() { this.setState(s => ({ cReplayKey: s.cReplayKey + 1 })); }
+
+  renderVals() {
+    const s = this.state;
+
+    const ageOpts = ['18–24', '25–34', '35–44', '45+'];
+    const ageChips = ageOpts.map(o => ({
+      label: o, style: this.chipStyle(s.age === o, true), onClick: () => this.setAge(o),
+    }));
+
+    const genderOpts = ['Woman', 'Man', 'Prefer not to say'];
+    const genderChips = genderOpts.map(o => ({
+      label: o, style: this.chipStyle(s.gender === o, false), onClick: () => this.setGender(o),
+    }));
+
+    const prioOpts = ['Stress & anxiety 😰', 'Better sleep 😴', 'Focus 🎯', 'Burnout 🔥', 'Reactivity 😤'];
+    const priorityChips = prioOpts.map(o => ({
+      label: o, style: this.chipStyle(s.priorities.includes(o), false), onClick: () => this.togglePriority(o),
+    }));
+
+    const aReady = !!s.nameA.trim() && !!s.age && !!s.gender;
+    const bReady = s.priorities.length > 0;
+
+    const rowBase = 'display:flex; align-items:center; gap:13px; padding:14px 16px; border-radius:18px; '
+      + 'background:#FFFFFF; border:1px solid #E0D6C8; box-shadow:0 4px 16px rgba(36,26,62,0.07); cursor:pointer; '
+      + 'transition:transform .14s cubic-bezier(0.22,0.61,0.36,1), box-shadow .2s ease;';
+    const rowsData = [
+      { name: 'Daily Detox', time: '8:00 AM', context: 'after waking', accent: '#8439C9', iconBg: 'rgba(132,57,201,0.12)', iconColor: '#8439C9', icon: 'ph ph-sparkle' },
+      { name: 'Afternoon reset', time: '3:00 PM', context: 'the slump', accent: '#E8A04C', iconBg: 'rgba(232,160,76,0.14)', iconColor: '#C47E2E', icon: 'ph ph-wind' },
+      { name: 'Gratitude', time: '10:30 PM', context: 'before sleep', accent: '#9DB890', iconBg: 'rgba(157,184,144,0.18)', iconColor: '#76916A', icon: 'ph ph-leaf' },
+      { name: 'Sleep journey', time: '11:00 PM', context: 'wind down', accent: '#9DB890', iconBg: 'rgba(91,127,184,0.14)', iconColor: '#5B7FB8', icon: 'ph ph-moon-stars' },
+    ];
+    const scheduleRows = rowsData.map((r, i) => ({
+      ...r,
+      style: rowBase + ' animation:rowCascade .5s cubic-bezier(0.22,0.61,0.36,1) ' + (0.12 + i * 0.12) + 's both;',
+      onClick: () => {},
+    }));
+
+    return {
+      rm: this.props.reduceMotion ? 'true' : 'false',
+
+      // A
+      nameA: s.nameA,
+      onNameA: (e) => this.onNameInput(e.target.value),
+      onNameFocus: () => this.setState({ nameFocus: true }),
+      onNameBlur: () => this.setState({ nameFocus: false }),
+      nameBorder: s.errA ? '#C85A5A' : (s.nameFocus ? '#8439C9' : '#E0D6C8'),
+      nameGlow: s.errA ? '0 6px 16px rgba(200,90,90,0.14)' : (s.nameFocus ? '0 8px 22px rgba(132,57,201,0.20)' : 'inset 0 1px 2px rgba(36,26,62,0.05)'),
+      errAText: s.errA ? "We'd love to know your name" : '',
+      errAOpacity: s.errA ? '1' : '0',
+      errAAnim: s.errShakeA ? 'errDrop .34s ease both' : 'none',
+      ageChips, genderChips,
+      aOpacity: aReady ? '1' : '0.5',
+      onContinueA: () => this.continueA(),
+
+      // B
+      priorityChips,
+      wakeTime: this.WAKE[s.wakeIdx],
+      sleepTime: this.SLEEP[s.sleepIdx],
+      wakeTick: s.wakeTick ? 'scale(0.97)' : 'scale(1)',
+      sleepTick: s.sleepTick ? 'scale(0.97)' : 'scale(1)',
+      onWake: () => this.cycleWake(),
+      onSleep: () => this.cycleSleep(),
+      bOpacity: bReady ? '1' : '0.5',
+      onContinueB: () => {},
+
+      // C
+      scheduleRows,
+      cGlowAnim: s.cGlow ? 'glowSweep .9s ease both' : 'none',
+      onLooksGood: () => this.looksGood(),
+      onReplay: () => this.replay(),
+    };
+  }
+}
+</script>
+</body>
+</html>

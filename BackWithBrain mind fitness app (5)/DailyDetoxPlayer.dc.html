@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  @keyframes dd_blobA { 0%,100%{ transform:translate(0,0) scale(1) } 50%{ transform:translate(34px,-26px) scale(1.14) } }
+  @keyframes dd_blobB { 0%,100%{ transform:translate(0,0) scale(1.05) } 50%{ transform:translate(-30px,28px) scale(0.9) } }
+  @keyframes dd_blobC { 0%,100%{ transform:translate(0,0) scale(0.95) } 50%{ transform:translate(22px,30px) scale(1.12) } }
+  @keyframes dd_breathe { 0%,100%{ transform:translate(-50%,-50%) scale(0.97); opacity:0.55 } 50%{ transform:translate(-50%,-50%) scale(1.06); opacity:1 } }
+  @keyframes dd_in { 0%{ opacity:0; transform:translateY(12px) } 100%{ opacity:1; transform:translateY(0) } }
+</style>
+</helmet>
+
+<div data-screen-label="Daily Detox player" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; background:{{ bg }}; font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <!-- drifting aurora blobs -->
+  <div style="position:absolute; left:-70px; top:-40px; width:300px; height:300px; border-radius:50%; pointer-events:none; filter:blur(58px); background:{{ blobPurple }}; animation:dd_blobA 16s ease-in-out infinite;"></div>
+  <div style="position:absolute; right:-80px; top:120px; width:280px; height:280px; border-radius:50%; pointer-events:none; filter:blur(60px); background:{{ blobGold }}; animation:dd_blobB 19s ease-in-out infinite;"></div>
+  <div style="position:absolute; left:30px; bottom:-60px; width:300px; height:300px; border-radius:50%; pointer-events:none; filter:blur(64px); background:{{ blobPurple2 }}; animation:dd_blobC 21s ease-in-out infinite;"></div>
+
+  <!-- lotus motif -->
+  <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:360px; height:560px; opacity:{{ lotusOp }}; pointer-events:none;" fill="none" stroke="{{ lotus }}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /><path d="M100,310 L100,40" /></svg>
+
+  <!-- grain -->
+  <div style="position:absolute; inset:0; pointer-events:none; opacity:0.05; mix-blend-mode:{{ grainBlend }}; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='ddg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ddg)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; padding:60px 28px 48px;">
+
+    <!-- top -->
+    <div style="text-align:center; animation:dd_in 0.9s cubic-bezier(0.22,0.61,0.36,1) both;">
+      <div style="display:inline-flex; align-items:center; gap:6px; font:400 13px 'Plus Jakarta Sans',sans-serif; color:{{ faint }}; cursor:pointer;"><i class="ph ph-caret-left" style="font-size:15px;"></i>Stay present</div>
+      <div style="font:400 15px 'Fraunces',serif; color:{{ sub }}; margin-top:6px;">Daily Detox</div>
+    </div>
+
+    <!-- timer ring -->
+    <div style="position:relative; width:240px; height:240px; margin-top:64px; display:flex; align-items:center; justify-content:center;">
+      <!-- pulsing glow -->
+      <div style="position:absolute; left:50%; top:50%; width:230px; height:230px; border-radius:50%; pointer-events:none; background:{{ ringGlow }}; filter:blur(20px); animation:dd_breathe {{ breathDur }} ease-in-out infinite;"></div>
+      <!-- frosted glass disc -->
+      <div style="position:absolute; width:204px; height:204px; border-radius:50%; background:{{ glassFill }}; border:1px solid {{ glassBorder }}; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:{{ glassShadow }};"></div>
+      <!-- progress arc -->
+      <svg width="240" height="240" viewBox="0 0 240 240" style="position:absolute; transform:rotate(-90deg);">
+        <circle cx="120" cy="120" r="102" fill="none" stroke="{{ trackColor }}" stroke-width="4" />
+        <circle cx="120" cy="120" r="102" fill="none" stroke="{{ arcColor }}" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{ circ }}" stroke-dashoffset="{{ dashOffset }}" style="transition:stroke-dashoffset 0.6s linear; filter:drop-shadow(0 0 5px {{ arcGlow }});" />
+      </svg>
+      <!-- time -->
+      <div style="position:relative; text-align:center;">
+        <div style="font:400 36px 'Fraunces',serif; color:{{ timeColor }}; letter-spacing:0.01em;">{{ timeLabel }}</div>
+        <div style="font:400 11px 'Plus Jakarta Sans',sans-serif; color:{{ faint }}; margin-top:2px; letter-spacing:0.05em;">{{ remainLabel }}</div>
+      </div>
+    </div>
+
+    <!-- guide presence -->
+    <div style="margin-top:30px; font:400 14px/1.5 'Fraunces',serif; color:{{ guideColor }}; text-align:center; min-height:22px; opacity:{{ guideOp }}; transition:opacity 1.4s ease; max-width:260px; text-wrap:pretty;">{{ guideText }}</div>
+
+    <div style="flex:1;"></div>
+
+    <!-- control bar -->
+    <div style="display:flex; align-items:center; gap:26px;">
+      <div onClick="{{ back15 }}" style="width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; background:{{ ctrlGlass }}; border:1px solid {{ ctrlBorder }}; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:{{ ctrlIcon }}; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1);" style-active="transform:scale(0.92)"><i class="ph ph-arrow-counter-clockwise" style="font-size:19px;"></i><span style="position:absolute; font:500 8px 'Plus Jakarta Sans',sans-serif; margin-top:1px;"></span></div>
+
+      <div onClick="{{ toggle }}" style="width:74px; height:74px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; background:{{ playFill }}; border:1px solid {{ playBorder }}; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:{{ playShadow }}; color:{{ playIcon }}; transition:transform .16s cubic-bezier(0.34,1.4,0.6,1);" style-active="transform:scale(0.94)"><i class="{{ playIconClass }}" style="font-size:30px; margin-left:{{ playIconMargin }};"></i></div>
+
+      <div onClick="{{ fwd15 }}" style="width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; background:{{ ctrlGlass }}; border:1px solid {{ ctrlBorder }}; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:{{ ctrlIcon }}; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1);" style-active="transform:scale(0.92)"><i class="ph ph-arrow-clockwise" style="font-size:19px;"></i></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:3px; margin-top:8px; font:500 9px 'Plus Jakarta Sans',sans-serif; color:{{ faint }};">−15&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+15</div>
+
+    <!-- voice / music toggle -->
+    <div style="display:flex; align-items:center; gap:0; margin-top:26px; padding:4px; border-radius:999px; background:{{ segBg }}; border:1px solid {{ segBorder }};">
+      <div onClick="{{ pickVoice }}" style="{{ voiceStyle }}">voice</div>
+      <div onClick="{{ pickMusic }}" style="{{ musicStyle }}">music</div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.TOTAL = 600;
+    this.state = { elapsed: 156, playing: false, mode: 'voice', guideOn: false };
+  }
+
+  THEME() {
+    const dark = this.props.theme !== 'light';
+    if (dark) return {
+      dark: true,
+      bg: 'radial-gradient(70% 50% at 24% 16%,rgba(155,107,208,0.34),rgba(155,107,208,0) 60%),radial-gradient(64% 46% at 84% 30%,rgba(201,168,106,0.20),rgba(201,168,106,0) 62%),linear-gradient(160deg,#1E1830 0%,#3A2D5C 52%,#2A2142 100%)',
+      blobPurple: 'radial-gradient(circle,rgba(155,107,208,0.55),rgba(155,107,208,0) 70%)',
+      blobPurple2: 'radial-gradient(circle,rgba(132,57,201,0.4),rgba(132,57,201,0) 70%)',
+      blobGold: 'radial-gradient(circle,rgba(201,168,106,0.34),rgba(201,168,106,0) 70%)',
+      lotus: '#E8E5F0', lotusOp: '0.05', grainBlend: 'overlay',
+      faint: 'rgba(232,229,240,0.5)', sub: 'rgba(232,229,240,0.74)',
+      ringGlow: 'radial-gradient(circle,rgba(168,143,208,0.5),rgba(168,143,208,0) 68%)',
+      glassFill: 'rgba(255,255,255,0.08)', glassBorder: 'rgba(255,255,255,0.18)',
+      glassShadow: '0 0 50px rgba(168,143,208,0.34), inset 0 1px 0 rgba(255,255,255,0.22)',
+      trackColor: 'rgba(255,255,255,0.12)', arcColor: '#A88FD0', arcGlow: 'rgba(168,143,208,0.85)',
+      timeColor: '#FFFFFF',
+      guideColor: 'rgba(232,229,240,0.66)',
+      ctrlGlass: 'rgba(255,255,255,0.09)', ctrlBorder: 'rgba(255,255,255,0.18)', ctrlIcon: 'rgba(255,255,255,0.86)',
+      playFill: 'rgba(255,255,255,0.92)', playBorder: 'rgba(255,255,255,0.6)', playIcon: '#2A2142',
+      playShadow: '0 10px 34px rgba(168,143,208,0.5), inset 0 1px 0 rgba(255,255,255,0.9)',
+      segBg: 'rgba(255,255,255,0.07)', segBorder: 'rgba(255,255,255,0.14)',
+      segActiveBg: 'rgba(255,255,255,0.16)', segActiveText: '#FFFFFF', segIdleText: 'rgba(232,229,240,0.5)',
+    };
+    return {
+      dark: false,
+      bg: 'radial-gradient(72% 52% at 22% 14%,rgba(132,57,201,0.16),rgba(132,57,201,0) 60%),radial-gradient(64% 46% at 84% 26%,rgba(201,168,106,0.14),rgba(201,168,106,0) 62%),linear-gradient(160deg,#FAF6EE 0%,#EFE6F2 52%,#E8DFF0 100%)',
+      blobPurple: 'radial-gradient(circle,rgba(132,57,201,0.22),rgba(132,57,201,0) 70%)',
+      blobPurple2: 'radial-gradient(circle,rgba(155,107,208,0.2),rgba(155,107,208,0) 70%)',
+      blobGold: 'radial-gradient(circle,rgba(201,168,106,0.22),rgba(201,168,106,0) 70%)',
+      lotus: '#3D3A44', lotusOp: '0.045', grainBlend: 'multiply',
+      faint: '#8A85A0', sub: '#6B6770',
+      ringGlow: 'radial-gradient(circle,rgba(132,57,201,0.26),rgba(132,57,201,0) 68%)',
+      glassFill: 'rgba(132,57,201,0.16)', glassBorder: 'rgba(132,57,201,0.26)',
+      glassShadow: '0 0 44px rgba(132,57,201,0.26), inset 0 1px 0 rgba(255,255,255,0.5)',
+      trackColor: 'rgba(132,57,201,0.14)', arcColor: '#8439C9', arcGlow: 'rgba(132,57,201,0.6)',
+      timeColor: '#3D3A44',
+      guideColor: '#6B6770',
+      ctrlGlass: 'rgba(255,255,255,0.62)', ctrlBorder: 'rgba(132,57,201,0.18)', ctrlIcon: '#5A4A78',
+      playFill: 'rgba(255,255,255,0.9)', playBorder: 'rgba(255,255,255,0.9)', playIcon: '#8439C9',
+      playShadow: '0 10px 30px rgba(132,57,201,0.28), inset 0 1px 0 rgba(255,255,255,0.9)',
+      segBg: 'rgba(255,255,255,0.5)', segBorder: 'rgba(132,57,201,0.14)',
+      segActiveBg: '#FFFFFF', segActiveText: '#3D3A44', segIdleText: '#8A85A0',
+    };
+  }
+
+  componentDidMount() {
+    this._t = setInterval(() => {
+      if (this.state.playing) {
+        this.setState((s) => {
+          const e = Math.min(s.elapsed + 1, this.TOTAL);
+          return { elapsed: e, playing: e < this.TOTAL ? s.playing : false, guideOn: e < 60 };
+        });
+      }
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this._t); }
+
+  _haptic(p) { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(p); }
+  toggle = () => { this._haptic(8); this.setState((s) => ({ playing: !s.playing })); };
+  back15 = () => { this._haptic(5); this.setState((s) => ({ elapsed: Math.max(s.elapsed - 15, 0) })); };
+  fwd15 = () => { this._haptic(5); this.setState((s) => ({ elapsed: Math.min(s.elapsed + 15, this.TOTAL) })); };
+  pickVoice = () => this.setState({ mode: 'voice' });
+  pickMusic = () => this.setState({ mode: 'music' });
+
+  _fmt(sec) {
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  renderVals() {
+    const T = this.THEME();
+    const remain = this.TOTAL - this.state.elapsed;
+    const circ = 2 * Math.PI * 102;
+    const frac = this.state.elapsed / this.TOTAL;
+
+    const segBase = 'padding:8px 20px; border-radius:999px; font:500 13px \'Plus Jakarta Sans\',sans-serif; cursor:pointer; transition:all .2s ease; ';
+    const voiceStyle = segBase + (this.state.mode === 'voice' ? 'background:' + T.segActiveBg + '; color:' + T.segActiveText + ';' : 'background:transparent; color:' + T.segIdleText + ';');
+    const musicStyle = segBase + (this.state.mode === 'music' ? 'background:' + T.segActiveBg + '; color:' + T.segActiveText + ';' : 'background:transparent; color:' + T.segIdleText + ';');
+
+    return {
+      bg: T.bg, blobPurple: T.blobPurple, blobPurple2: T.blobPurple2, blobGold: T.blobGold,
+      lotus: T.lotus, lotusOp: T.lotusOp, grainBlend: T.grainBlend,
+      faint: T.faint, sub: T.sub,
+      ringGlow: T.ringGlow, breathDur: this.state.playing ? '5.5s' : '8s',
+      glassFill: T.glassFill, glassBorder: T.glassBorder, glassShadow: T.glassShadow,
+      trackColor: T.trackColor, arcColor: T.arcColor, arcGlow: T.arcGlow,
+      circ: circ.toFixed(1), dashOffset: (circ * (1 - frac)).toFixed(1),
+      timeColor: T.timeColor, timeLabel: this._fmt(remain), remainLabel: 'remaining',
+      guideColor: T.guideColor,
+      guideText: this.state.guideOn ? 'Settle in. Let your shoulders drop.' : '',
+      guideOp: this.state.guideOn ? '1' : '0',
+      ctrlGlass: T.ctrlGlass, ctrlBorder: T.ctrlBorder, ctrlIcon: T.ctrlIcon,
+      playFill: T.playFill, playBorder: T.playBorder, playIcon: T.playIcon, playShadow: T.playShadow,
+      playIconClass: this.state.playing ? 'ph-fill ph-pause' : 'ph-fill ph-play',
+      playIconMargin: this.state.playing ? '0' : '4px',
+      back15: this.back15, fwd15: this.fwd15, toggle: this.toggle,
+      segBg: T.segBg, segBorder: T.segBorder,
+      voiceStyle, musicStyle, pickVoice: this.pickVoice, pickMusic: this.pickMusic,
+    };
+  }
+}
+</script>
+</body>
+</html>

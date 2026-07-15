@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  @keyframes drift1 { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(34px,-28px) scale(1.12)} 100%{transform:translate(0,0) scale(1)} }
+  @keyframes drift2 { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(-30px,26px) scale(1.08)} 100%{transform:translate(0,0) scale(1)} }
+  @keyframes drift3 { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(22px,30px) scale(1.15)} 100%{transform:translate(0,0) scale(1)} }
+  @keyframes logoIn { from{opacity:0; transform:scale(0.9)} to{opacity:1; transform:scale(1)} }
+  @keyframes glowPulse { 0%{opacity:0.25; transform:scale(0.85)} 45%{opacity:0.8; transform:scale(1.15)} 100%{opacity:0.5; transform:scale(1)} }
+  @keyframes riseUp { from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:translateY(0)} }
+  @keyframes riseUp8 { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)} }
+  @keyframes fadeOnly { from{opacity:0} to{opacity:1} }
+  @keyframes breathe { 0%{transform:scale(1)} 50%{transform:scale(1.035)} 100%{transform:scale(1)} }
+  @keyframes glowBreathe { 0%{opacity:0.4; transform:scale(0.96)} 50%{opacity:0.7; transform:scale(1.06)} 100%{opacity:0.4; transform:scale(0.96)} }
+  @keyframes shakeX { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-5px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-3px)} 80%{transform:translateX(3px)} }
+  @keyframes otpPop { 0%{transform:scale(1)} 45%{transform:scale(1.08)} 100%{transform:scale(1)} }
+  @keyframes blink { 0%,48%{opacity:1} 52%,100%{opacity:0} }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  @keyframes dropIn { from{opacity:0; transform:translateY(-7px)} to{opacity:1; transform:translateY(0)} }
+  @keyframes slideInRight { from{opacity:0; transform:translateX(40px)} to{opacity:1; transform:translateX(0)} }
+  [data-rm="1"] * { animation: none !important; transition: none !important; }
+</style>
+</helmet>
+
+<div data-rm="{{ rm }}" style="width:max-content; min-width:100%; min-height:100vh; box-sizing:border-box; padding:48px; background:#e7e5df; font-family:'Plus Jakarta Sans',sans-serif;">
+  <div style="display:flex; gap:48px; align-items:flex-start;">
+
+    <!-- ░░░░░░░░░░ SCREEN 1 — SPLASH ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px; letter-spacing:0.02em;">01 · splash</div>
+      <div data-screen-label="Splash" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(36,26,62,0.22); background:linear-gradient(160deg,#1E1830,#3A2D5C 55%,#2A2142);">
+
+        <!-- drifting aurora blobs -->
+        <div style="position:absolute; top:-60px; left:-40px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(155,107,208,0.55),rgba(155,107,208,0) 70%); filter:blur(36px); animation:drift1 11s ease-in-out infinite;"></div>
+        <div style="position:absolute; bottom:40px; right:-50px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle,rgba(201,168,106,0.42),rgba(201,168,106,0) 70%); filter:blur(40px); animation:drift2 14s ease-in-out infinite;"></div>
+        <div style="position:absolute; bottom:-70px; left:30px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle,rgba(132,57,201,0.40),rgba(132,57,201,0) 70%); filter:blur(44px); animation:drift3 16s ease-in-out infinite;"></div>
+
+        <!-- faint lotus + temple-arch motif -->
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); width:300px; height:480px; opacity:0.045;" fill="none" stroke="#F2EEFA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" />
+          <path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" />
+          <g transform="translate(100,236)">
+            <path d="M0,0 C-9,-13 -9,-31 0,-44 C9,-31 9,-13 0,0 Z" />
+            <path d="M0,0 C-9,-13 -9,-31 0,-44 C9,-31 9,-13 0,0 Z" transform="rotate(-34)" />
+            <path d="M0,0 C-9,-13 -9,-31 0,-44 C9,-31 9,-13 0,0 Z" transform="rotate(34)" />
+            <path d="M0,0 C-7,-10 -7,-25 0,-35 C7,-25 7,-10 0,0 Z" transform="rotate(-62)" />
+            <path d="M0,0 C-7,-10 -7,-25 0,-35 C7,-25 7,-10 0,0 Z" transform="rotate(62)" />
+          </g>
+        </svg>
+
+        <!-- grain -->
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <!-- centered logo group -->
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;">
+          <div style="position:relative; display:flex; align-items:center; justify-content:center; animation:logoIn 0.8s cubic-bezier(0.22,0.61,0.36,1) both;">
+            <div style="position:absolute; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle,rgba(201,168,106,0.45),rgba(155,107,208,0.18) 45%,rgba(155,107,208,0) 70%); filter:blur(8px); animation:glowPulse 2.4s cubic-bezier(0.22,0.61,0.36,1) 0.4s both;"></div>
+            <svg viewBox="0 0 80 100" width="86" height="108" style="position:relative;" fill="none" stroke="#F2EEFA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <g>
+                <path d="M40,54 C29,40 29,18 40,6 C51,18 51,40 40,54 Z" />
+                <path d="M40,54 C29,40 29,18 40,6 C51,18 51,40 40,54 Z" transform="rotate(-30 40 54)" />
+                <path d="M40,54 C29,40 29,18 40,6 C51,18 51,40 40,54 Z" transform="rotate(30 40 54)" />
+                <path d="M40,54 C32,43 32,26 40,16 C48,26 48,43 40,54 Z" transform="rotate(-57 40 54)" />
+                <path d="M40,54 C32,43 32,26 40,16 C48,26 48,43 40,54 Z" transform="rotate(57 40 54)" />
+              </g>
+              <circle cx="40" cy="63" r="3.1" fill="#E8A04C" stroke="none" />
+              <circle cx="40" cy="73" r="2.3" fill="#C9A86A" stroke="none" />
+              <circle cx="40" cy="82" r="1.6" fill="#C9A86A" stroke="none" />
+            </svg>
+          </div>
+          <div style="font:500 32px/1 'Fraunces',serif; color:#F2EEFA; margin-top:30px; letter-spacing:0.01em; animation:riseUp8 0.7s cubic-bezier(0.22,0.61,0.36,1) 1.1s both;">BackWithBrain</div>
+          <div style="font:400 14px/1 'Plus Jakarta Sans',sans-serif; color:#E8A04C; margin-top:14px; letter-spacing:0.05em; animation:fadeOnly 1s ease 1.7s both;">mind fitness, daily</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ░░░░░░░░░░ SCREEN 2 — LOGIN / SIGNUP ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px; letter-spacing:0.02em;">02 · login · signup</div>
+      <div data-screen-label="Login / signup" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(36,26,62,0.22); background:radial-gradient(120% 90% at 12% 8%,#FBF6EC 0%,rgba(251,246,236,0) 55%),radial-gradient(100% 80% at 92% 18%,#F6E6CB 0%,rgba(246,230,203,0) 60%),radial-gradient(120% 100% at 70% 100%,#F4E4CC 0%,rgba(244,228,204,0) 60%),linear-gradient(160deg,#FAF6EE,#F4E4CC);">
+
+        <!-- corner blobs -->
+        <div style="position:absolute; top:-50px; right:-40px; width:230px; height:230px; border-radius:50%; background:radial-gradient(circle,rgba(232,160,76,0.30),rgba(232,160,76,0) 70%); filter:blur(34px);"></div>
+        <div style="position:absolute; bottom:-30px; left:-50px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,rgba(184,138,226,0.26),rgba(184,138,226,0) 70%); filter:blur(38px);"></div>
+
+        <!-- faint motif -->
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:60%; transform:translate(-50%,-50%); width:300px; height:480px; opacity:0.04;" fill="none" stroke="#3D3A44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" />
+          <path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" />
+        </svg>
+
+        <!-- grain -->
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.035; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n2)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <!-- LOGIN content -->
+        <div style="position:absolute; inset:0; padding:78px 28px 28px; display:flex; flex-direction:column; transform:{{ contentShift }}; opacity:{{ contentOpacity }}; transition:transform 0.46s cubic-bezier(0.22,0.61,0.36,1), opacity 0.4s ease;">
+
+          <!-- logo -->
+          <div style="display:flex; justify-content:center; margin-bottom:26px; animation:riseUp 0.55s cubic-bezier(0.22,0.61,0.36,1) 0.05s both;">
+            <div style="position:relative; display:flex; align-items:center; justify-content:center;">
+              <div style="position:absolute; width:96px; height:96px; border-radius:50%; background:radial-gradient(circle,rgba(201,168,106,0.40),rgba(132,57,201,0.10) 55%,rgba(132,57,201,0) 72%); filter:blur(6px); animation:glowBreathe 5s ease-in-out infinite;"></div>
+              <svg viewBox="0 0 80 100" width="50" height="62" style="position:relative; animation:breathe 5s ease-in-out infinite;" fill="none" stroke="#6B2BA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <g>
+                  <path d="M40,54 C29,40 29,18 40,6 C51,18 51,40 40,54 Z" />
+                  <path d="M40,54 C29,40 29,18 40,6 C51,18 51,40 40,54 Z" transform="rotate(-30 40 54)" />
+                  <path d="M40,54 C29,40 29,18 40,6 C51,18 51,40 40,54 Z" transform="rotate(30 40 54)" />
+                  <path d="M40,54 C32,43 32,26 40,16 C48,26 48,43 40,54 Z" transform="rotate(-57 40 54)" />
+                  <path d="M40,54 C32,43 32,26 40,16 C48,26 48,43 40,54 Z" transform="rotate(57 40 54)" />
+                </g>
+                <circle cx="40" cy="63" r="3.1" fill="#E8A04C" stroke="none" />
+                <circle cx="40" cy="73" r="2.3" fill="#C49A4C" stroke="none" />
+                <circle cx="40" cy="82" r="1.6" fill="#C49A4C" stroke="none" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- heading -->
+          <h1 style="font:500 28px/1.22 'Fraunces',serif; color:#3D3A44; margin:0 0 8px; text-align:center; animation:riseUp 0.55s cubic-bezier(0.22,0.61,0.36,1) 0.15s both;">Welcome to BackWithBrain</h1>
+          <p style="font:400 15px/1.5 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 28px; text-align:center; animation:riseUp 0.55s cubic-bezier(0.22,0.61,0.36,1) 0.22s both;">Sign in with your work email to begin</p>
+
+          <!-- email field -->
+          <div style="animation:riseUp 0.55s cubic-bezier(0.22,0.61,0.36,1) 0.3s both;">
+            <div style="position:relative; transform:{{ fieldShift }}; animation:{{ fieldAnim }};">
+              <input type="email" value="{{ email }}" onInput="{{ onInput }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" onKeyDown="{{ onKey }}" placeholder="you@company.com" autocomplete="email" style="width:100%; height:52px; border-radius:14px; border:1.5px solid {{ fieldBorder }}; background:#EFE7DA; padding:0 44px 0 18px; font:400 15px 'Plus Jakarta Sans',sans-serif; color:#3D3A44; outline:none; box-shadow:{{ fieldGlow }}; transition:border-color 0.28s ease, box-shadow 0.28s ease;" />
+              <svg width="20" height="20" viewBox="0 0 24 24" style="position:absolute; right:16px; top:16px; opacity:{{ checkOpacity }}; transition:opacity 0.3s ease;" fill="none" stroke="#8439C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+            </div>
+            <div style="min-height:20px; margin:8px 4px 0; font:400 12.5px/1.4 'Plus Jakarta Sans',sans-serif; color:#C85A5A; opacity:{{ errOpacity }}; transform:{{ errShift }}; transition:opacity 0.3s ease, transform 0.3s cubic-bezier(0.22,0.61,0.36,1);">{{ errText }}</div>
+          </div>
+
+          <!-- primary button -->
+          <button onClick="{{ onSubmit }}" style="width:100%; height:54px; margin-top:8px; border:none; cursor:pointer; border-radius:999px; background:linear-gradient(180deg,#3A2D5C,#241A3E); color:#F2EEFA; font:500 16px 'Plus Jakarta Sans',sans-serif; opacity:{{ btnOpacity }}; box-shadow:{{ btnShadow }}; transition:opacity 0.35s ease, box-shadow 0.3s ease, transform 0.12s ease; animation:riseUp 0.55s cubic-bezier(0.22,0.61,0.36,1) 0.38s both;" style-active="transform:scale(0.96)">Continue</button>
+
+          <!-- or divider -->
+          <div style="display:flex; align-items:center; gap:14px; margin:24px 2px; animation:riseUp 0.55s cubic-bezier(0.22,0.61,0.36,1) 0.44s both;">
+            <div style="flex:1; height:1px; background:#E0D6C8;"></div>
+            <span style="font:400 13px 'Plus Jakarta Sans',sans-serif; color:#9A95A0;">or</span>
+            <div style="flex:1; height:1px; background:#E0D6C8;"></div>
+          </div>
+
+          <!-- SSO buttons -->
+          <div style="display:flex; flex-direction:column; gap:12px; animation:riseUp 0.55s cubic-bezier(0.22,0.61,0.36,1) 0.5s both;">
+            <button style="display:flex; align-items:center; justify-content:center; gap:12px; width:100%; height:52px; border-radius:16px; border:1.5px solid #E0D6C8; background:rgba(255,255,255,0.7); cursor:pointer; font:500 15px 'Plus Jakarta Sans',sans-serif; color:#3D3A44; transition:transform 0.12s ease, box-shadow 0.25s ease;" style-active="transform:scale(0.96)" style-hover="box-shadow:0 6px 18px rgba(36,26,62,0.10)">
+              <svg width="18" height="18" viewBox="0 0 18 18"><rect width="8" height="8" fill="#F25022" /><rect x="10" width="8" height="8" fill="#7FBA00" /><rect y="10" width="8" height="8" fill="#00A4EF" /><rect x="10" y="10" width="8" height="8" fill="#FFB900" /></svg>
+              Continue with Microsoft
+            </button>
+            <button style="display:flex; align-items:center; justify-content:center; gap:12px; width:100%; height:52px; border-radius:16px; border:1.5px solid #E0D6C8; background:rgba(255,255,255,0.7); cursor:pointer; font:500 15px 'Plus Jakarta Sans',sans-serif; color:#3D3A44; transition:transform 0.12s ease, box-shadow 0.25s ease;" style-active="transform:scale(0.96)" style-hover="box-shadow:0 6px 18px rgba(36,26,62,0.10)">
+              <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z" /><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.1 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" /><path fill="#4CAF50" d="M24 44c5.5 0 10.5-2.1 14.3-5.5l-6.6-5.6C29.6 34.6 26.9 36 24 36c-5.2 0-9.6-3.3-11.2-8l-6.5 5C9.6 39.6 16.2 44 24 44z" /><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.4l6.6 5.6C41.9 35.6 44 30.3 44 24c0-1.3-.1-2.3-.4-3.5z" /></svg>
+              Continue with Google
+            </button>
+          </div>
+
+          <div style="flex:1;"></div>
+          <div style="text-align:center; font:400 13px/1.5 'Plus Jakarta Sans',sans-serif; color:#9A95A0; padding-top:18px; animation:fadeOnly 0.8s ease 0.7s both;">Invited by your HR? Use your work email.</div>
+        </div>
+
+        <!-- OTP confirmation (slides in from right on success) -->
+        <div style="position:absolute; inset:0; padding:78px 28px 28px; display:flex; flex-direction:column; align-items:center; transform:{{ otpShift }}; transition:transform 0.46s cubic-bezier(0.22,0.61,0.36,1);">
+          <button onClick="{{ onBack }}" style="position:absolute; top:60px; left:22px; width:40px; height:40px; border-radius:50%; border:1.5px solid #E0D6C8; background:rgba(255,255,255,0.7); cursor:pointer; display:flex; align-items:center; justify-content:center;" style-active="transform:scale(0.94)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3D3A44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <div style="position:relative; display:flex; align-items:center; justify-content:center; margin:6px 0 26px;">
+            <div style="position:absolute; width:96px; height:96px; border-radius:50%; background:radial-gradient(circle,rgba(132,57,201,0.22),rgba(132,57,201,0) 70%); filter:blur(6px);"></div>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6B2BA8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M4 7l8 6 8-6" /></svg>
+          </div>
+          <h2 style="font:500 26px/1.25 'Fraunces',serif; color:#3D3A44; margin:0 0 8px; text-align:center;">Check your email</h2>
+          <p style="font:400 14.5px/1.5 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 30px; text-align:center; max-width:280px;">We've sent a 6-digit code to <span style="color:#3D3A44;">{{ otpEmail }}</span></p>
+          <div style="display:flex; gap:10px; margin-bottom:28px;">
+            <div style="width:46px; height:56px; border-radius:14px; border:1.5px solid #8439C9; background:#EFE7DA; box-shadow:0 8px 22px rgba(132,57,201,0.18);"></div>
+            <div style="width:46px; height:56px; border-radius:14px; border:1.5px solid #E0D6C8; background:#EFE7DA;"></div>
+            <div style="width:46px; height:56px; border-radius:14px; border:1.5px solid #E0D6C8; background:#EFE7DA;"></div>
+            <div style="width:46px; height:56px; border-radius:14px; border:1.5px solid #E0D6C8; background:#EFE7DA;"></div>
+            <div style="width:46px; height:56px; border-radius:14px; border:1.5px solid #E0D6C8; background:#EFE7DA;"></div>
+            <div style="width:46px; height:56px; border-radius:14px; border:1.5px solid #E0D6C8; background:#EFE7DA;"></div>
+          </div>
+          <div style="font:400 13.5px 'Plus Jakarta Sans',sans-serif; color:#9A95A0;">Didn't get it? <span style="color:#6B2BA8;">Resend in 0:28</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ░░░░░░░░░░ SCREEN 3 — OTP VERIFICATION ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 4px 4px; letter-spacing:0.02em;">03 · verify</div>
+      <div style="font:400 12px/1.4 'Plus Jakarta Sans',sans-serif; color:#9A95A0; margin:0 0 12px 4px;">try 2 8 4 6 1 7 for success · any other 6 digits shows the error · or tap “autofill from messages”</div>
+      <div data-screen-label="OTP verification" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(36,26,62,0.22); background:radial-gradient(120% 90% at 12% 8%,#FBF6EC 0%,rgba(251,246,236,0) 55%),radial-gradient(100% 80% at 92% 18%,#F6E6CB 0%,rgba(246,230,203,0) 60%),radial-gradient(120% 100% at 70% 100%,#F4E4CC 0%,rgba(244,228,204,0) 60%),linear-gradient(160deg,#FAF6EE,#F4E4CC);">
+
+        <!-- corner blobs -->
+        <div style="position:absolute; top:-50px; right:-40px; width:230px; height:230px; border-radius:50%; background:radial-gradient(circle,rgba(232,160,76,0.30),rgba(232,160,76,0) 70%); filter:blur(34px);"></div>
+        <div style="position:absolute; bottom:-30px; left:-50px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,rgba(184,138,226,0.26),rgba(184,138,226,0) 70%); filter:blur(38px);"></div>
+
+        <!-- faint motif -->
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:60%; transform:translate(-50%,-50%); width:300px; height:480px; opacity:0.04;" fill="none" stroke="#3D3A44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" />
+          <path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" />
+        </svg>
+
+        <!-- grain -->
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.035; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n3'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n3)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <!-- content (slides in from the right, continuing the forward motion) -->
+        <div style="position:absolute; inset:0; padding:60px 30px 28px; display:flex; flex-direction:column; animation:slideInRight 0.5s cubic-bezier(0.22,0.61,0.36,1) both;">
+
+          <!-- back arrow -->
+          <button onClick="{{ onOtpBack }}" style="width:38px; height:38px; margin:0 0 28px -6px; border:none; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#6B6770; font:400 30px/1 'Plus Jakarta Sans',sans-serif; border-radius:50%;" style-active="transform:scale(0.9)" style-hover="background:rgba(61,58,68,0.06)">‹</button>
+
+          <!-- heading -->
+          <h1 style="font:500 26px/1.25 'Fraunces',serif; color:#3D3A44; margin:0 0 8px; text-align:center;">Check your inbox</h1>
+          <p style="font:400 15px/1.5 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 34px; text-align:center;">We sent a 6-digit code to <span style="color:#8439C9;">{{ otpEmail }}</span></p>
+
+          <!-- OTP boxes -->
+          <div onClick="{{ onOtpRowClick }}" style="position:relative; display:flex; gap:10px; justify-content:center; cursor:text; animation:{{ otpRowAnim }};">
+            <input ref="{{ otpInputRef }}" value="{{ otpVal }}" onInput="{{ onOtpInput }}" onKeyDown="{{ onOtpKey }}" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="position:absolute; inset:0; width:100%; height:100%; opacity:0; border:none; background:none; cursor:text; font-size:16px;" />
+            <sc-for list="{{ otpBoxes }}" as="box" hint-placeholder-count="6">
+              <div style="{{ box.style }}">
+                <span style="font:400 24px/1 'Plus Jakarta Sans',sans-serif; color:#3D3A44;">{{ box.char }}</span>
+                <sc-if value="{{ box.cursor }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute; width:2px; height:24px; background:#8439C9; border-radius:2px; animation:blink 1.1s step-start infinite;"></div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- status zone -->
+          <div style="min-height:30px; margin-top:22px; display:flex; align-items:center; justify-content:center; gap:9px;">
+            <sc-if value="{{ otpVerifying }}" hint-placeholder-val="{{ false }}">
+              <div style="width:17px; height:17px; border-radius:50%; border:2px solid rgba(132,57,201,0.25); border-top-color:#8439C9; animation:spin 0.7s linear infinite;"></div>
+              <span style="font:400 14px 'Plus Jakarta Sans',sans-serif; color:#6B6770;">verifying…</span>
+            </sc-if>
+            <sc-if value="{{ otpSuccess }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; align-items:center; gap:8px; animation:dropIn 0.34s cubic-bezier(0.22,0.61,0.36,1) both;">
+                <div style="width:24px; height:24px; border-radius:50%; background:#8439C9; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(132,57,201,0.35);">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F2EEFA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+                </div>
+                <span style="font:400 14.5px 'Plus Jakarta Sans',serif; color:#6B2BA8;">you're in</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ otpErrored }}" hint-placeholder-val="{{ false }}">
+              <span style="font:400 13.5px 'Plus Jakarta Sans',sans-serif; color:#C85A5A; animation:dropIn 0.34s cubic-bezier(0.22,0.61,0.36,1) both;">That code didn't match. Try again.</span>
+            </sc-if>
+          </div>
+
+          <!-- resend -->
+          <div style="text-align:center; margin-top:6px; font:400 13px/1.5 'Plus Jakarta Sans',sans-serif; color:#9A95A0;">
+            Didn't get it? <span onClick="{{ onResend }}" style="color:{{ resendColor }}; cursor:{{ resendCursor }};">{{ resendText }}</span>
+          </div>
+
+          <!-- autofill affordance -->
+          <div style="display:flex; justify-content:center; margin-top:22px;">
+            <button onClick="{{ onAutofill }}" style="display:flex; align-items:center; gap:8px; height:40px; padding:0 18px; border-radius:999px; border:1px solid #E0D6C8; background:rgba(255,255,255,0.65); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); cursor:pointer; font:400 13.5px 'Plus Jakarta Sans',sans-serif; color:#6B6770; transition:box-shadow 0.25s ease, transform 0.12s ease;" style-active="transform:scale(0.96)" style-hover="box-shadow:0 6px 16px rgba(36,26,62,0.10)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8439C9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12" /><path d="M7 11l5 5 5-5" /><path d="M5 20h14" /></svg>
+              autofill from messages
+            </button>
+          </div>
+
+          <div style="flex:1;"></div>
+          <div style="text-align:center; font:400 13px 'Plus Jakarta Sans',sans-serif; color:#9A95A0;">Wrong email? <span onClick="{{ onOtpBack }}" style="color:#6B6770; cursor:pointer;">Go back</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ░░░░░░░░░░ SCREEN 4 — OTP VERIFICATION (DARK) ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 4px 4px; letter-spacing:0.02em;">04 · verify · dark</div>
+      <div style="font:400 12px/1.4 'Plus Jakarta Sans',sans-serif; color:#9A95A0; margin:0 0 12px 4px;">try 2 8 4 6 1 7 for success · any other 6 digits shows the error · or tap “autofill from messages”</div>
+      <div data-screen-label="OTP verification (dark)" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(20,14,34,0.4); background:radial-gradient(110% 90% at 18% 12%,#3A2D4C 0%,rgba(58,45,76,0) 55%),radial-gradient(90% 80% at 85% 22%,#5A3D62 0%,rgba(90,61,98,0) 55%),radial-gradient(120% 100% at 60% 100%,#241A3E 0%,rgba(36,26,62,0) 60%),linear-gradient(160deg,#1A1726,#2E2440);">
+
+        <!-- purple + gold aurora glow -->
+        <div style="position:absolute; top:-40px; left:-30px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle,rgba(155,107,208,0.34),rgba(155,107,208,0) 70%); filter:blur(40px);"></div>
+        <div style="position:absolute; bottom:30px; right:-50px; width:250px; height:250px; border-radius:50%; background:radial-gradient(circle,rgba(201,168,106,0.22),rgba(201,168,106,0) 70%); filter:blur(44px);"></div>
+
+        <!-- faint motif -->
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:60%; transform:translate(-50%,-50%); width:300px; height:480px; opacity:0.04;" fill="none" stroke="#E8E5F0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" />
+          <path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" />
+        </svg>
+
+        <!-- grain -->
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n4'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n4)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <!-- content -->
+        <div style="position:absolute; inset:0; padding:60px 30px 28px; display:flex; flex-direction:column; animation:slideInRight 0.5s cubic-bezier(0.22,0.61,0.36,1) both;">
+
+          <!-- back arrow -->
+          <button onClick="{{ onOtpDBack }}" style="width:38px; height:38px; margin:0 0 28px -6px; border:none; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#A8A4B5; font:400 30px/1 'Plus Jakarta Sans',sans-serif; border-radius:50%;" style-active="transform:scale(0.9)" style-hover="background:rgba(255,255,255,0.06)">‹</button>
+
+          <!-- heading -->
+          <h1 style="font:500 26px/1.25 'Fraunces',serif; color:#E8E5F0; margin:0 0 8px; text-align:center;">Check your inbox</h1>
+          <p style="font:400 15px/1.5 'Plus Jakarta Sans',sans-serif; color:#A8A4B5; margin:0 0 34px; text-align:center;">We sent a 6-digit code to <span style="color:#A88FD0;">{{ otpDEmail }}</span></p>
+
+          <!-- OTP boxes -->
+          <div onClick="{{ onOtpDRowClick }}" style="position:relative; display:flex; gap:10px; justify-content:center; cursor:text; animation:{{ otpDRowAnim }};">
+            <input ref="{{ otpDInputRef }}" value="{{ otpDVal }}" onInput="{{ onOtpDInput }}" onKeyDown="{{ onOtpDKey }}" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="position:absolute; inset:0; width:100%; height:100%; opacity:0; border:none; background:none; cursor:text; font-size:16px;" />
+            <sc-for list="{{ otpDBoxes }}" as="box" hint-placeholder-count="6">
+              <div style="{{ box.style }}">
+                <span style="font:400 24px/1 'Plus Jakarta Sans',sans-serif; color:{{ box.txtColor }};">{{ box.char }}</span>
+                <sc-if value="{{ box.cursor }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute; width:2px; height:24px; background:{{ box.cursorColor }}; border-radius:2px; animation:blink 1.1s step-start infinite;"></div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- status zone -->
+          <div style="min-height:30px; margin-top:22px; display:flex; align-items:center; justify-content:center; gap:9px;">
+            <sc-if value="{{ otpDVerifying }}" hint-placeholder-val="{{ false }}">
+              <div style="width:17px; height:17px; border-radius:50%; border:2px solid rgba(168,143,208,0.28); border-top-color:#A88FD0; animation:spin 0.7s linear infinite;"></div>
+              <span style="font:400 14px 'Plus Jakarta Sans',sans-serif; color:#A8A4B5;">verifying…</span>
+            </sc-if>
+            <sc-if value="{{ otpDSuccess }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; align-items:center; gap:8px; animation:dropIn 0.34s cubic-bezier(0.22,0.61,0.36,1) both;">
+                <div style="width:24px; height:24px; border-radius:50%; background:#A88FD0; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(168,143,208,0.45);">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A1726" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+                </div>
+                <span style="font:400 14.5px 'Plus Jakarta Sans',sans-serif; color:#C9B6E8;">you're in</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ otpDErrored }}" hint-placeholder-val="{{ false }}">
+              <span style="font:400 13.5px 'Plus Jakarta Sans',sans-serif; color:#D87A7A; animation:dropIn 0.34s cubic-bezier(0.22,0.61,0.36,1) both;">That code didn't match. Try again.</span>
+            </sc-if>
+          </div>
+
+          <!-- resend -->
+          <div style="text-align:center; margin-top:6px; font:400 13px/1.5 'Plus Jakarta Sans',sans-serif; color:#6E6A7C;">
+            Didn't get it? <span onClick="{{ onResendD }}" style="color:{{ resendDColor }}; cursor:{{ resendDCursor }};">{{ resendDText }}</span>
+          </div>
+
+          <!-- autofill affordance (frosted glass) -->
+          <div style="display:flex; justify-content:center; margin-top:22px;">
+            <button onClick="{{ onAutofillD }}" style="display:flex; align-items:center; gap:8px; height:40px; padding:0 18px; border-radius:999px; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.07); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); cursor:pointer; font:400 13.5px 'Plus Jakarta Sans',sans-serif; color:#A8A4B5; transition:box-shadow 0.25s ease, transform 0.12s ease;" style-active="transform:scale(0.96)" style-hover="box-shadow:0 6px 20px rgba(155,107,208,0.22)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A88FD0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12" /><path d="M7 11l5 5 5-5" /><path d="M5 20h14" /></svg>
+              autofill from messages
+            </button>
+          </div>
+
+          <div style="flex:1;"></div>
+          <div style="text-align:center; font:400 13px 'Plus Jakarta Sans',sans-serif; color:#6E6A7C;">Wrong email? <span onClick="{{ onOtpDBack }}" style="color:#A8A4B5; cursor:pointer;">Go back</span></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:876,&quot;height&quot;:940},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { email: '', focused: false, error: null, success: false, slid: false, shake: false,
+            otpVal: '', otpStatus: 'idle', otpPop: -1, otpResend: 30,
+            otpDVal: '', otpDStatus: 'idle', otpDPop: -1, otpDResend: 30 };
+
+  CORRECT = '284617';
+  otpInputRef = React.createRef();
+  otpDInputRef = React.createRef();
+  _t = {};
+
+  componentDidMount() {
+    this._tick = setInterval(() => {
+      this.setState(s => ({
+        otpResend: s.otpResend > 0 ? s.otpResend - 1 : 0,
+        otpDResend: s.otpDResend > 0 ? s.otpDResend - 1 : 0,
+      }));
+    }, 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this._tick);
+    Object.values(this._t).forEach(arr => arr.forEach(clearTimeout));
+  }
+
+  otpInputG(key, v) {
+    const st = this.state[key + 'Status'];
+    if (st === 'verifying' || st === 'success') return;
+    const digits = (v || '').replace(/\D/g, '').slice(0, 6);
+    this.setState({ [key + 'Val']: digits, [key + 'Status']: 'idle', [key + 'Pop']: digits.length - 1 });
+    if (digits.length === 6) setTimeout(() => this.otpVerifyG(key, digits), 160);
+  }
+
+  otpVerifyG(key, code) {
+    if (code === this.CORRECT) {
+      this.setState({ [key + 'Status']: 'verifying' });
+      setTimeout(() => this.setState({ [key + 'Status']: 'success' }), 1000);
+    } else {
+      this.setState({ [key + 'Status']: 'error' });
+      setTimeout(() => this.setState({ [key + 'Val']: '', [key + 'Status']: 'idle', [key + 'Pop']: -1 }), 700);
+    }
+  }
+
+  otpAutofillG(key) {
+    (this._t[key] || []).forEach(clearTimeout);
+    this._t[key] = [];
+    this.setState({ [key + 'Val']: '', [key + 'Status']: 'idle', [key + 'Pop']: -1 });
+    for (let i = 0; i < 6; i++) {
+      this._t[key].push(setTimeout(() => {
+        this.setState({ [key + 'Val']: this.CORRECT.slice(0, i + 1), [key + 'Pop']: i });
+      }, 180 + i * 95));
+    }
+    this._t[key].push(setTimeout(() => this.otpVerifyG(key, this.CORRECT), 180 + 6 * 95 + 220));
+  }
+
+  otpResendG(key) {
+    if (this.state[key + 'Resend'] > 0) return;
+    this.setState({ [key + 'Resend']: 30, [key + 'Val']: '', [key + 'Status']: 'idle', [key + 'Pop']: -1 });
+  }
+
+  otpBackG(key) {
+    (this._t[key] || []).forEach(clearTimeout);
+    this.setState({ [key + 'Val']: '', [key + 'Status']: 'idle', [key + 'Pop']: -1, [key + 'Resend']: 30 });
+  }
+
+  otpView(key, dark) {
+    const s = this.state;
+    const val = s[key + 'Val'], st = s[key + 'Status'], pop = s[key + 'Pop'], resend = s[key + 'Resend'];
+    const P = dark ? '#A88FD0' : '#8439C9';
+    const ERR = dark ? '#D87A7A' : '#C85A5A';
+    const boxBg = dark ? 'rgba(33,30,44,0.66)' : '#EFE7DA';
+    const baseBorder = dark ? '#332F40' : '#E0D6C8';
+    const filledBorder = dark ? '#403B52' : '#D8CBB8';
+    const idleGlow = dark ? 'inset 0 1px 0 rgba(255,255,255,0.04)' : 'inset 0 1px 2px rgba(36,26,62,0.05)';
+    const txt = dark ? '#E8E5F0' : '#3D3A44';
+    const pGlow = dark ? '0 6px 20px rgba(168,143,208,0.32)' : '0 8px 22px rgba(132,57,201,0.22)';
+    const eGlow = dark ? '0 6px 18px rgba(216,122,122,0.22)' : '0 6px 16px rgba(200,90,90,0.16)';
+    const boxes = [];
+    for (let i = 0; i < 6; i++) {
+      const filled = i < val.length;
+      const active = (i === val.length) && st === 'idle';
+      let border = baseBorder, glow = idleGlow;
+      if (st === 'error') { border = ERR; glow = eGlow; }
+      else if (st === 'verifying' || st === 'success') { border = P; glow = pGlow; }
+      else if (active) { border = P; glow = pGlow; }
+      else if (filled) { border = filledBorder; }
+      const anim = (i === pop) ? 'otpPop 0.24s ease' : 'none';
+      boxes.push({
+        char: val[i] || '',
+        cursor: active,
+        cursorColor: P,
+        txtColor: txt,
+        style: 'position:relative; width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; '
+             + (dark ? '-webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); ' : '')
+             + 'background:' + boxBg + '; border:1.5px solid ' + border + '; box-shadow:' + glow + '; '
+             + 'animation:' + anim + '; transition:border-color 0.25s ease, box-shadow 0.25s ease;',
+      });
+    }
+    const resendReady = resend <= 0;
+    return {
+      val, boxes, status: st,
+      rowAnim: st === 'error' ? 'shakeX 0.5s ease both' : 'none',
+      verifying: st === 'verifying', success: st === 'success', errored: st === 'error',
+      resendText: resendReady ? 'Resend code' : ('Resend in 0:' + String(resend).padStart(2, '0')),
+      resendReady,
+    };
+  }
+
+  PERSONAL = ['gmail.com','googlemail.com','yahoo.com','yahoo.co.in','yahoo.in','outlook.com','hotmail.com','hotmail.co.uk','icloud.com','me.com','mac.com','proton.me','protonmail.com','aol.com','live.com','msn.com','ymail.com','rediffmail.com','mail.com','gmx.com','zoho.com'];
+
+  isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v || '').trim()); }
+  domain(v) { return ((v || '').split('@')[1] || '').toLowerCase().trim(); }
+  isWork(v) { return this.isEmail(v) && !this.PERSONAL.includes(this.domain(v)); }
+
+  fail(msg) {
+    this.setState({ error: msg, shake: true });
+    setTimeout(() => this.setState({ shake: false }), 430);
+  }
+
+  submit() {
+    if (this.state.success) return;
+    const v = (this.state.email || '').trim();
+    if (!this.isEmail(v)) { this.fail("That doesn't look like an email"); return; }
+    if (this.PERSONAL.includes(this.domain(v))) {
+      this.fail('Please use your work email — BackWithBrain is offered through your company.');
+      return;
+    }
+    this.setState({ error: null, success: true });
+    setTimeout(() => this.setState({ slid: true }), 480);
+  }
+
+  back() { this.setState({ slid: false, success: false }); }
+
+  renderVals() {
+    const s = this.state;
+    const border = s.error ? '#C85A5A' : (s.focused ? '#8439C9' : '#E0D6C8');
+    const glow = s.error
+      ? '0 6px 18px rgba(200,90,90,0.16)'
+      : (s.focused ? '0 8px 22px rgba(132,57,201,0.22)' : 'inset 0 1px 2px rgba(36,26,62,0.05)');
+    const ready = this.isWork(s.email);
+
+    const L = this.otpView('otp', false);
+    const D = this.otpView('otpD', true);
+    const otpEmail = (s.email || '').trim() || 'you@company.com';
+
+    return {
+      rm: this.props.reduceMotion ? '1' : '0',
+      email: s.email,
+      onInput: (e) => this.setState({ email: e.target.value, error: null }),
+      onFocus: () => this.setState({ focused: true }),
+      onBlur: () => this.setState({ focused: false }),
+      onKey: (e) => { if (e.key === 'Enter') this.submit(); },
+      onSubmit: () => this.submit(),
+      onBack: () => this.back(),
+      fieldBorder: border,
+      fieldGlow: glow,
+      fieldShift: 'translateX(0)',
+      fieldAnim: s.shake ? 'shakeX 0.42s ease both' : 'none',
+      btnOpacity: ready ? '1' : '0.5',
+      btnShadow: ready
+        ? '0 12px 30px rgba(36,26,62,0.42), inset 0 1px 0 rgba(255,255,255,0.16)'
+        : '0 6px 16px rgba(36,26,62,0.18), inset 0 1px 0 rgba(255,255,255,0.10)',
+      checkOpacity: s.success ? '1' : '0',
+      errText: s.error || '',
+      errOpacity: s.error ? '1' : '0',
+      errShift: s.error ? 'translateY(0)' : 'translateY(-6px)',
+      contentShift: s.slid ? 'translateX(-18%)' : 'translateX(0)',
+      contentOpacity: s.slid ? '0' : '1',
+      otpShift: s.slid ? 'translateX(0)' : 'translateX(100%)',
+      otpEmail,
+
+      // light OTP (screen 3)
+      otpVal: L.val,
+      otpBoxes: L.boxes,
+      otpInputRef: this.otpInputRef,
+      onOtpInput: (e) => this.otpInputG('otp', e.target.value),
+      onOtpKey: (e) => { if (e.key === 'Backspace' && !s.otpVal) e.preventDefault(); },
+      onOtpRowClick: () => { this.otpInputRef.current && this.otpInputRef.current.focus(); },
+      onAutofill: () => this.otpAutofillG('otp'),
+      onResend: () => this.otpResendG('otp'),
+      onOtpBack: () => this.otpBackG('otp'),
+      otpRowAnim: L.rowAnim,
+      otpVerifying: L.verifying,
+      otpSuccess: L.success,
+      otpErrored: L.errored,
+      resendText: L.resendText,
+      resendColor: L.resendReady ? '#6B2BA8' : '#9A95A0',
+      resendCursor: L.resendReady ? 'pointer' : 'default',
+
+      // dark OTP (screen 4)
+      otpDEmail: otpEmail,
+      otpDVal: D.val,
+      otpDBoxes: D.boxes,
+      otpDInputRef: this.otpDInputRef,
+      onOtpDInput: (e) => this.otpInputG('otpD', e.target.value),
+      onOtpDKey: (e) => { if (e.key === 'Backspace' && !s.otpDVal) e.preventDefault(); },
+      onOtpDRowClick: () => { this.otpDInputRef.current && this.otpDInputRef.current.focus(); },
+      onAutofillD: () => this.otpAutofillG('otpD'),
+      onResendD: () => this.otpResendG('otpD'),
+      onOtpDBack: () => this.otpBackG('otpD'),
+      otpDRowAnim: D.rowAnim,
+      otpDVerifying: D.verifying,
+      otpDSuccess: D.success,
+      otpDErrored: D.errored,
+      resendDText: D.resendText,
+      resendDColor: D.resendReady ? '#A88FD0' : '#6E6A7C',
+      resendDCursor: D.resendReady ? 'pointer' : 'default',
+    };
+  }
+}
+</script>
+</body>
+</html>

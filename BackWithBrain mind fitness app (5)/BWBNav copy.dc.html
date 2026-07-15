@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400;9..144,1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+</helmet>
+
+<nav style="position:sticky; top:0; z-index:50; height:74px; display:flex; align-items:center; background:rgba(250,246,238,0.82); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-bottom:1px solid rgba(224,214,200,0.7); font-family:'Plus Jakarta Sans',sans-serif;">
+  <div style="max-width:1280px; margin:0 auto; padding:0 48px; width:100%; display:flex; align-items:center; justify-content:space-between;">
+    <a href="BackWithBrain Marketing Site.dc.html" style="display:flex; align-items:center; gap:11px; text-decoration:none;">
+      <svg width="30" height="30" viewBox="0 0 40 40" fill="none"><path d="M20 33 C20 22 13 17 7 16 C8 24 13 31 20 33Z" fill="#8439C9" opacity="0.9"/><path d="M20 33 C20 22 27 17 33 16 C32 24 27 31 20 33Z" fill="#E8A04C" opacity="0.88"/><path d="M20 34 C18 23 20 13 20 7 C20 13 22 23 20 34Z" fill="#9DB890" opacity="0.95"/></svg>
+      <span style="font:500 20px 'Fraunces',serif; color:#3D3A44; letter-spacing:-0.01em;">BackWithBrain</span>
+    </a>
+
+    <div style="display:flex; align-items:center; gap:4px; font:500 14.5px 'Plus Jakarta Sans',sans-serif;">
+      <div onMouseEnter="{{ enterCompanies }}" onMouseLeave="{{ leaveMenu }}" style="position:relative;">
+        <div style="display:flex; align-items:center; gap:5px; padding:9px 14px; border-radius:999px; color:#3D3A44; cursor:pointer;"><span>For companies</span><i class="ph ph-caret-down" style="font-size:13px; transition:transform .3s ease; transform:{{ companiesCaret }};"></i></div>
+        <div style="position:absolute; top:calc(100% + 14px); left:-20px; width:760px; padding:22px; border-radius:22px; background:rgba(255,255,255,0.97); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); border:1px solid rgba(224,214,200,0.8); box-shadow:0 24px 60px rgba(36,26,62,0.16); transition:opacity .28s cubic-bezier(0.22,0.61,0.36,1), transform .28s cubic-bezier(0.22,0.61,0.36,1); {{ companiesPanel }}">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <div>
+              <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; letter-spacing:0.1em; color:#9A95A0; text-transform:uppercase; margin:4px 0 8px 10px;">Platform</div>
+              <a href="Marketing - For Employers.dc.html" style="display:flex; align-items:flex-start; gap:12px; padding:11px 10px; border-radius:14px; cursor:pointer; text-decoration:none; transition:background .2s ease;" style-hover="background:rgba(132,57,201,0.05)"><div style="flex:none; width:40px; height:40px; border-radius:12px; background:rgba(132,57,201,0.12); display:flex; align-items:center; justify-content:center;"><i class="ph ph-buildings" style="font-size:20px; color:#8439C9;"></i></div><div><div style="font:500 14.5px 'Fraunces',serif; color:#3D3A44;">For employers</div><div style="font:400 12.5px/1.45 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin-top:2px;">Explore the platform for your company</div></div></a>
+              <a href="Marketing - For Employees.dc.html" style="display:flex; align-items:flex-start; gap:12px; padding:11px 10px; border-radius:14px; cursor:pointer; text-decoration:none; transition:background .2s ease;" style-hover="background:rgba(232,160,76,0.06)"><div style="flex:none; width:40px; height:40px; border-radius:12px; background:rgba(232,160,76,0.15); display:flex; align-items:center; justify-content:center;"><i class="ph ph-user-circle" style="font-size:20px; color:#C98A33;"></i></div><div><div style="font:500 14.5px 'Fraunces',serif; color:#3D3A44;">For employees</div><div style="font:400 12.5px/1.45 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin-top:2px;">What your team experiences day to day</div></div></a>
+            </div>
+            <div>
+              <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; letter-spacing:0.1em; color:#9A95A0; text-transform:uppercase; margin:4px 0 8px 10px;">Programs</div>
+              <a href="Marketing - Daily Detox.dc.html" style="display:flex; align-items:flex-start; gap:12px; padding:11px 10px; border-radius:14px; cursor:pointer; text-decoration:none; transition:background .2s ease;" style-hover="background:rgba(132,57,201,0.05)"><div style="flex:none; width:40px; height:40px; border-radius:12px; background:rgba(132,57,201,0.12); display:flex; align-items:center; justify-content:center;"><i class="ph ph-sun-dim" style="font-size:20px; color:#8439C9;"></i></div><div><div style="font:500 14.5px 'Fraunces',serif; color:#3D3A44;">Daily Detox &amp; meditation</div><div style="font:400 12.5px/1.45 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin-top:2px;">The 15-minute daily mind workout</div></div></a>
+              <a href="Marketing - Guided Programs.dc.html" style="display:flex; align-items:flex-start; gap:12px; padding:11px 10px; border-radius:14px; cursor:pointer; text-decoration:none; transition:background .2s ease;" style-hover="background:rgba(232,160,76,0.06)"><div style="flex:none; width:40px; height:40px; border-radius:12px; background:rgba(232,160,76,0.15); display:flex; align-items:center; justify-content:center;"><i class="ph ph-compass" style="font-size:20px; color:#C98A33;"></i></div><div><div style="font:500 14.5px 'Fraunces',serif; color:#3D3A44;">Guided programs</div><div style="font:400 12.5px/1.45 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin-top:2px;">FCTC, focus, sleep &amp; more</div></div></a>
+            </div>
+            <div>
+              <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; letter-spacing:0.1em; color:#9A95A0; text-transform:uppercase; margin:4px 0 8px 10px;">Explore</div>
+              <a href="Marketing - The Science.dc.html" style="display:flex; align-items:flex-start; gap:12px; padding:11px 10px; border-radius:14px; cursor:pointer; text-decoration:none; transition:background .2s ease;" style-hover="background:rgba(157,184,144,0.1)"><div style="flex:none; width:40px; height:40px; border-radius:12px; background:rgba(157,184,144,0.18); display:flex; align-items:center; justify-content:center;"><i class="ph ph-flask" style="font-size:20px; color:#6E8C58;"></i></div><div><div style="font:500 14.5px 'Fraunces',serif; color:#3D3A44;">The science</div><div style="font:400 12.5px/1.45 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin-top:2px;">Why before how — the evidence</div></div></a>
+              <a href="Marketing - Practise Together.dc.html" style="display:flex; align-items:flex-start; gap:12px; padding:11px 10px; border-radius:14px; cursor:pointer; text-decoration:none; transition:background .2s ease;" style-hover="background:rgba(132,57,201,0.05)"><div style="flex:none; width:40px; height:40px; border-radius:12px; background:rgba(132,57,201,0.12); display:flex; align-items:center; justify-content:center;"><i class="ph ph-users-three" style="font-size:20px; color:#8439C9;"></i></div><div><div style="font:500 14.5px 'Fraunces',serif; color:#3D3A44;">Practise together</div><div style="font:400 12.5px/1.45 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin-top:2px;">Buddies, teams &amp; company streaks</div></div></a>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px; padding:14px 12px 4px; border-top:1px solid rgba(224,214,200,0.7);">
+            <span style="font:400 13px 'Plus Jakarta Sans',sans-serif; color:#6B6770;">Simple, transparent plans for every team size.</span>
+            <div style="display:flex; align-items:center; gap:18px;"><a style="font:500 13.5px 'Plus Jakarta Sans',sans-serif; color:#6B6770; text-decoration:none; cursor:pointer;">FAQ</a><span style="display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:999px; background:rgba(196,154,76,0.16); color:#A77A2C; font:500 13.5px 'Plus Jakarta Sans',sans-serif; cursor:pointer;">Pricing &rarr;</span></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="Marketing - Daily Detox.dc.html" style="padding:9px 14px; border-radius:999px; color:{{ featuresColor }}; text-decoration:none; cursor:pointer;">Features</a>
+      <a href="Marketing - The Science.dc.html" style="padding:9px 14px; border-radius:999px; color:{{ scienceColor }}; text-decoration:none; cursor:pointer;">Science</a>
+      <a style="padding:9px 14px; border-radius:999px; color:#3D3A44; text-decoration:none; cursor:pointer;">Pricing</a>
+
+      <div onMouseEnter="{{ enterAbout }}" onMouseLeave="{{ leaveMenu }}" style="position:relative;">
+        <div style="display:flex; align-items:center; gap:5px; padding:9px 14px; border-radius:999px; color:#3D3A44; cursor:pointer;"><span>About</span><i class="ph ph-caret-down" style="font-size:13px; transition:transform .3s ease; transform:{{ aboutCaret }};"></i></div>
+        <div style="position:absolute; top:calc(100% + 14px); right:-20px; width:560px; padding:22px; border-radius:22px; background:rgba(255,255,255,0.97); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); border:1px solid rgba(224,214,200,0.8); box-shadow:0 24px 60px rgba(36,26,62,0.16); transition:opacity .28s cubic-bezier(0.22,0.61,0.36,1), transform .28s cubic-bezier(0.22,0.61,0.36,1); {{ aboutPanel }}">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+            <div>
+              <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; letter-spacing:0.1em; color:#9A95A0; text-transform:uppercase; margin:4px 0 8px 10px;">Company</div>
+              <a style="display:flex; align-items:flex-start; gap:12px; padding:11px 10px; border-radius:14px; cursor:pointer; text-decoration:none; transition:background .2s ease;" style-hover="background:rgba(132,57,201,0.05)"><div style="flex:none; width:40px; height:40px; border-radius:12px; background:rgba(132,57,201,0.12); display:flex; align-items:center; justify-content:center;"><i class="ph ph-lotus" style="font-size:20px; color:#8439C9;"></i></div><div><div style="font:500 14.5px 'Fraunces',serif; color:#3D3A44;">About us</div><div style="font:400 12.5px/1.45 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin-top:2px;">Our mission &amp; story</div></div></a>
+              <a style="display:flex; align-items:flex-start; gap:12px; padding:11px 10px; border-radius:14px; cursor:pointer; text-decoration:none; transition:background .2s ease;" style-hover="background:rgba(157,184,144,0.1)"><div style="flex:none; width:40px; height:40px; border-radius:12px; background:rgba(157,184,144,0.18); display:flex; align-items:center; justify-content:center;"><i class="ph ph-briefcase" style="font-size:20px; color:#6E8C58;"></i></div><div><div style="font:500 14.5px 'Fraunces',serif; color:#3D3A44;">Careers</div><div style="font:400 12.5px/1.45 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin-top:2px;">Help build calmer workplaces</div></div></a>
+            </div>
+            <div>
+              <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; letter-spacing:0.1em; color:#9A95A0; text-transform:uppercase; margin:4px 0 8px 4px;">Updates</div>
+              <div style="border-radius:16px; overflow:hidden; border:1px solid rgba(224,214,200,0.8); cursor:pointer; transition:transform .25s ease;" style-hover="transform:translateY(-3px)">
+                <div style="height:96px; background:radial-gradient(80% 90% at 25% 20%,rgba(132,57,201,0.32),rgba(132,57,201,0) 60%),radial-gradient(80% 90% at 85% 80%,rgba(232,160,76,0.3),rgba(232,160,76,0) 60%),linear-gradient(150deg,#2E2440,#3A2D5C); display:flex; align-items:center; justify-content:center;"><i class="ph ph-lotus" style="font-size:34px; color:rgba(255,255,255,0.85);"></i></div>
+                <div style="padding:12px 13px 14px;"><div style="font:500 11px 'Plus Jakarta Sans',sans-serif; letter-spacing:0.08em; color:#A77A2C; text-transform:uppercase;">News</div><div style="font:500 14px/1.4 'Fraunces',serif; color:#3D3A44; margin-top:4px;">BackWithBrain partners with Lumina to bring mind fitness to 4,000 employees 🌱</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:18px;">
+      <a style="font:500 14.5px 'Plus Jakarta Sans',sans-serif; color:#3D3A44; text-decoration:none; cursor:pointer;">Login</a>
+      <button style="border:none; display:inline-flex; align-items:center; height:44px; padding:0 22px; border-radius:999px; background:linear-gradient(180deg,#3A2D5C,#241A3E); color:#F2EEFA; font:500 14.5px 'Plus Jakarta Sans',sans-serif; box-shadow:0 8px 22px rgba(36,26,62,0.3), inset 0 1px 0 rgba(255,255,255,0.14); cursor:pointer; transition:transform .16s ease, box-shadow .2s ease;" style-hover="transform:translateY(-2px); box-shadow:0 12px 28px rgba(36,26,62,0.38), inset 0 1px 0 rgba(255,255,255,0.18)" style-active="transform:scale(0.97)">Get started free</button>
+    </div>
+  </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:74},&quot;active&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { openMenu: null };
+  enterCompanies = () => this.setState({ openMenu: 'companies' });
+  enterAbout = () => this.setState({ openMenu: 'about' });
+  leaveMenu = () => this.setState({ openMenu: null });
+  renderVals() {
+    const active = this.props.active || '';
+    return {
+      enterCompanies: this.enterCompanies, enterAbout: this.enterAbout, leaveMenu: this.leaveMenu,
+      companiesPanel: this.state.openMenu === 'companies' ? 'opacity:1; visibility:visible; transform:translateY(0);' : 'opacity:0; visibility:hidden; transform:translateY(10px); pointer-events:none;',
+      aboutPanel: this.state.openMenu === 'about' ? 'opacity:1; visibility:visible; transform:translateY(0);' : 'opacity:0; visibility:hidden; transform:translateY(10px); pointer-events:none;',
+      companiesCaret: this.state.openMenu === 'companies' ? 'rotate(180deg)' : 'rotate(0deg)',
+      aboutCaret: this.state.openMenu === 'about' ? 'rotate(180deg)' : 'rotate(0deg)',
+      featuresColor: active === 'features' ? '#8439C9' : '#3D3A44',
+      scienceColor: active === 'science' ? '#8439C9' : '#3D3A44',
+    };
+  }
+}
+</script>
+</body>
+</html>

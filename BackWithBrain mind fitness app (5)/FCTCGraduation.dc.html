@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  @keyframes gd_blobA { 0%,100%{ transform:translate(0,0) scale(1) } 50%{ transform:translate(26px,-22px) scale(1.12) } }
+  @keyframes gd_blobB { 0%,100%{ transform:translate(0,0) scale(1.05) } 50%{ transform:translate(-24px,22px) scale(0.92) } }
+  @keyframes gd_glow { 0%,100%{ transform:translate(-50%,-50%) scale(0.95); opacity:0.55 } 50%{ transform:translate(-50%,-50%) scale(1.1); opacity:0.95 } }
+  @keyframes gd_rise { from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:translateY(0) } }
+  @keyframes gd_grow { 0%{ transform:scaleY(0.4); opacity:0 } 60%{ opacity:1 } 100%{ transform:scaleY(1); opacity:1 } }
+  @keyframes gd_spark { 0%{ opacity:0; transform:translateY(0) scale(.4) } 24%{ opacity:1 } 100%{ opacity:0; transform:translateY(-150px) scale(1.1) } }
+  @keyframes gd_unlock { 0%{ transform:scale(0.7); opacity:0 } 60%{ transform:scale(1.12) } 100%{ transform:scale(1); opacity:1 } }
+</style>
+</helmet>
+
+<div data-screen-label="FCTC graduation" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; background:radial-gradient(74% 50% at 26% 16%,rgba(155,107,208,0.34),rgba(155,107,208,0) 60%),radial-gradient(66% 48% at 80% 66%,rgba(240,200,104,0.18),rgba(240,200,104,0) 62%),linear-gradient(160deg,#1E1830 0%,#352A50 52%,#2A2042 100%); font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <div style="position:absolute; left:-60px; top:40px; width:280px; height:280px; border-radius:50%; pointer-events:none; filter:blur(56px); background:radial-gradient(circle,rgba(155,107,208,0.5),rgba(155,107,208,0) 70%); animation:gd_blobA 18s ease-in-out infinite;"></div>
+  <div style="position:absolute; right:-70px; top:200px; width:300px; height:300px; border-radius:50%; pointer-events:none; filter:blur(60px); background:radial-gradient(circle,rgba(240,200,104,0.26),rgba(240,200,104,0) 70%); animation:gd_blobB 21s ease-in-out infinite;"></div>
+  <div style="position:absolute; inset:0; pointer-events:none; opacity:0.05; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gdg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gdg)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <!-- sparkles -->
+  <div style="position:absolute; inset:0; pointer-events:none; z-index:6;">
+    <sc-for list="{{ sparks }}" as="s" hint-placeholder-count="0"><div style="{{ s.style }}">✦</div></sc-for>
+  </div>
+
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; padding:62px 28px 34px; z-index:8;">
+
+    <div style="font:500 11px 'Plus Jakarta Sans'; letter-spacing:0.14em; color:rgba(232,229,240,0.5); animation:gd_rise .6s cubic-bezier(0.22,0.61,0.36,1) .1s both;">DAY 7 · COMPLETE</div>
+
+    <!-- sapling -->
+    <div style="position:relative; width:150px; height:170px; margin-top:18px; display:flex; align-items:flex-end; justify-content:center;">
+      <div style="position:absolute; left:50%; top:46%; width:190px; height:190px; border-radius:50%; background:radial-gradient(circle,rgba(157,184,144,0.4),rgba(240,200,104,0.12) 45%,rgba(157,184,144,0) 70%); filter:blur(14px); animation:gd_glow 4.5s ease-in-out infinite;"></div>
+      <svg viewBox="0 0 130 170" width="150" height="170" fill="none" style="position:relative; transform-origin:bottom center; animation:gd_grow 1.7s cubic-bezier(0.22,0.61,0.36,1) 0.4s both;">
+        <path d="M65,170 L65,66" stroke="#9DB890" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M65,104 C42,100 26,82 23,58 C48,60 64,78 65,102 Z" fill="rgba(157,184,144,0.32)" stroke="#9DB890" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M65,86 C88,82 104,64 107,40 C82,42 66,60 65,84 Z" fill="rgba(157,184,144,0.32)" stroke="#9DB890" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M65,64 C52,58 46,44 49,30 C62,34 68,48 65,62 Z" fill="rgba(240,200,104,0.28)" stroke="#C9B26A" stroke-width="2.2" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div style="font:400 26px/1.3 'Fraunces',serif; color:#F4EFFA; text-align:center; margin-top:18px; text-wrap:pretty; animation:gd_rise .7s cubic-bezier(0.22,0.61,0.36,1) .6s both;">You've completed<br>your 7 days 🌱</div>
+    <div style="font:400 13.5px/1.55 'Plus Jakarta Sans'; color:#C2A6E8; text-align:center; margin-top:12px; max-width:280px; text-wrap:pretty; animation:gd_rise .7s cubic-bezier(0.22,0.61,0.36,1) .75s both;">340 colleagues practise daily — you're one of them now.</div>
+
+    <div style="flex:1; min-height:18px;"></div>
+
+    <!-- intention lock -->
+    <div onClick="{{ toggleIntention }}" style="width:100%; display:flex; align-items:center; gap:13px; padding:15px 16px; border-radius:18px; cursor:pointer; background:rgba(255,255,255,0.06); border:1px solid {{ intentionBorder }}; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); animation:gd_rise .7s cubic-bezier(0.22,0.61,0.36,1) .92s both; transition:border-color .3s ease, background .3s ease;">
+      <div style="width:30px; height:30px; border-radius:50%; flex:none; display:grid; place-items:center; background:{{ checkBg }}; border:1.5px solid {{ checkBorder }}; transition:all .3s cubic-bezier(0.34,1.4,0.6,1);"><i class="ph-bold ph-check" style="font-size:16px; color:#1E1830; opacity:{{ checkOp }}; transition:opacity .25s ease;"></i></div>
+      <div style="flex:1;"><div style="font:500 14px 'Fraunces',serif; color:#F4EFFA;">I'll show up for a few minutes a day</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:rgba(232,229,240,0.5); margin-top:2px;">a quiet promise to yourself</div></div>
+    </div>
+
+    <!-- tabs that unlock -->
+    <div style="display:flex; gap:10px; width:100%; margin-top:16px; animation:gd_rise .7s cubic-bezier(0.22,0.61,0.36,1) 1.05s both;">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+        <div style="{{ t.wrap }}"><i class="{{ t.icon }}" style="font-size:21px; color:{{ t.iconColor }}; transition:color .4s ease;"></i><i class="{{ t.lockIcon }}" style="{{ t.lockStyle }}"></i><span style="font:400 10px 'Plus Jakarta Sans'; color:{{ t.labelColor }}; margin-top:5px; transition:color .4s ease;">{{ t.name }}</span></div>
+      </sc-for>
+    </div>
+
+    <!-- unlock button -->
+    <div onClick="{{ unlock }}" style="width:100%; height:54px; margin-top:18px; border-radius:999px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; background:{{ btnBg }}; border:1px solid {{ btnBorder }}; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); color:{{ btnText }}; font:500 15.5px 'Plus Jakarta Sans'; box-shadow:{{ btnShadow }}; animation:gd_rise .7s cubic-bezier(0.22,0.61,0.36,1) 1.18s both; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1);" style-active="transform:scale(0.97)">{{ btnLabel }} <span style="color:#FFE9B0;">{{ btnIcon }}</span></div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { intention: false, unlocked: false, sparks: [] }; }
+
+  componentDidMount() {
+    const sparks = Array.from({ length: 10 }).map(() => ({
+      x: (18 + Math.random() * 64).toFixed(0),
+      top: (18 + Math.random() * 26).toFixed(0),
+      s: (10 + Math.random() * 11).toFixed(0),
+      d: (0.7 + Math.random() * 1.4).toFixed(2),
+      dur: (2 + Math.random() * 1).toFixed(2),
+    }));
+    this.setState({ sparks });
+  }
+
+  toggleIntention = () => { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(6); this.setState((s) => ({ intention: !s.intention })); };
+  unlock = () => {
+    if (this.state.unlocked) return;
+    if (!this.state.intention) { this.setState({ intention: true }); }
+    if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([10, 30, 14]);
+    this.setState({ unlocked: true });
+  };
+
+  renderVals() {
+    const u = this.state.unlocked;
+    const sparks = this.state.sparks.map((s) => ({
+      style: 'position:absolute; left:' + s.x + '%; top:' + s.top + '%; font-size:' + s.s + 'px; color:#F0C868; text-shadow:0 0 8px rgba(240,200,104,0.8); animation:gd_spark ' + s.dur + 's cubic-bezier(0.22,0.61,0.36,1) ' + s.d + 's infinite;',
+    }));
+
+    const tabDefs = [
+      { name: 'Practice', icon: 'ph ph-pulse', color: '#B8A0E0' },
+      { name: 'Learn', icon: 'ph ph-book-open', color: '#E8B763' },
+      { name: 'Buddy', icon: 'ph ph-users-three', color: '#9DB890' },
+      { name: 'Me', icon: 'ph ph-user', color: '#8DA3C4' },
+    ];
+    const tabs = tabDefs.map((t, i) => ({
+      name: t.name, icon: t.icon,
+      wrap: 'flex:1; display:flex; flex-direction:column; align-items:center; padding:14px 6px; border-radius:16px; position:relative; background:' + (u ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.03)') + '; border:1px solid ' + (u ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.07)') + '; transition:all .4s cubic-bezier(0.22,0.61,0.36,1) ' + (i * 0.09) + 's;',
+      iconColor: u ? t.color : '#56526E',
+      labelColor: u ? 'rgba(232,229,240,0.85)' : '#56526E',
+      lockIcon: u ? 'ph-fill ph-check-circle' : 'ph-fill ph-lock-simple',
+      lockStyle: 'position:absolute; top:9px; right:10px; font-size:12px; color:' + (u ? '#9DB890' : '#56526E') + '; transition:color .4s ease ' + (i * 0.09) + 's; ' + (u ? 'animation:gd_unlock .5s cubic-bezier(0.34,1.5,0.6,1) ' + (0.1 + i * 0.09) + 's both;' : ''),
+    }));
+
+    return {
+      sparks,
+      intentionBorder: this.state.intention ? 'rgba(157,184,144,0.5)' : 'rgba(255,255,255,0.12)',
+      checkBg: this.state.intention ? '#9DB890' : 'transparent',
+      checkBorder: this.state.intention ? '#9DB890' : 'rgba(232,229,240,0.4)',
+      checkOp: this.state.intention ? '1' : '0',
+      tabs,
+      btnBg: u ? 'rgba(157,184,144,0.2)' : 'rgba(240,200,104,0.16)',
+      btnBorder: u ? 'rgba(157,184,144,0.5)' : 'rgba(240,200,104,0.45)',
+      btnText: u ? '#EAF1E4' : '#FFE9B0',
+      btnShadow: u ? '0 12px 32px rgba(157,184,144,0.3), inset 0 1px 0 rgba(255,255,255,0.18)' : '0 12px 30px rgba(240,200,104,0.28), inset 0 1px 0 rgba(255,255,255,0.18)',
+      btnLabel: u ? 'Welcome to your full practice' : 'Unlock the full app',
+      btnIcon: u ? '🌱' : '✦',
+      toggleIntention: this.toggleIntention, unlock: this.unlock,
+    };
+  }
+}
+</script>
+</body>
+</html>

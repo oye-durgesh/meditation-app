@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/typography.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/effects.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .bwb-scroll::-webkit-scrollbar { height: 0; width: 0; }
+  .bwb-scroll { scrollbar-width: none; }
+  @keyframes riseUp { from{transform:translateY(18px)} to{transform:translateY(0)} }
+  @keyframes fadeIn { from{transform:translateY(-8px)} to{transform:translateY(0)} }
+  @keyframes pokeRipple { from{transform:scale(0.5);opacity:0.55} to{transform:scale(2.7);opacity:0} }
+  @keyframes toastIn { from{opacity:0; transform:translate(-50%,14px)} to{opacity:1; transform:translate(-50%,0)} }
+  @keyframes goldBreathe { 0%,100%{filter:drop-shadow(0 0 2px rgba(217,188,120,0.25))} 50%{filter:drop-shadow(0 0 9px rgba(217,188,120,0.6))} }
+  @keyframes plantSway { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+  @keyframes navGlow { 0%,100%{box-shadow:0 8px 22px rgba(132,57,201,0.4)} 50%{box-shadow:0 8px 30px rgba(132,57,201,0.62)} }
+  [data-rm="true"] * { animation: none !important; }
+</style>
+</helmet>
+
+<div data-rm="{{ rm }}" ref="{{ rootRef }}" style="width:max-content; min-width:100%; min-height:100vh; box-sizing:border-box; padding:48px; background:#e7e5df; font-family:'Plus Jakarta Sans',sans-serif;">
+  <div style="display:flex; gap:48px; align-items:flex-start;">
+
+    <!-- ░░░░░░░░░░ LIGHT THEME ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px; letter-spacing:0.02em;">light · the social accountability hub · tabs &amp; poke are live</div>
+      <div data-screen-label="Together — light" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(36,26,62,0.22); background:radial-gradient(120% 80% at 86% 6%,#F7E6CC 0%,rgba(247,230,204,0) 55%),radial-gradient(110% 80% at 6% 16%,#F3E8FB 0%,rgba(243,232,251,0) 52%),linear-gradient(160deg,#FAF6EE,#F4E4CC);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.04;" fill="none" stroke="#3D3A44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gl'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gl)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column;">
+          <!-- header -->
+          <div style="padding:52px 22px 0;">
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; animation:fadeIn .5s ease .05s both;">
+              <div>
+                <h1 style="font:400 28px/1 'Fraunces',serif; color:#3D3A44; margin:0;">Together</h1>
+                <div style="font:400 12.5px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; margin-top:5px;">you're not alone in this 🌱</div>
+              </div>
+              <i class="ph ph-users-three" style="font-size:23px; color:#B6A8C8; margin-bottom:3px;"></i>
+            </div>
+            <!-- tab switcher -->
+            <div style="display:flex; gap:4px; margin-top:16px; padding:4px; border-radius:999px; background:#FFFFFF; border:1px solid #E7DDCD; box-shadow:0 4px 14px rgba(36,26,62,0.06);">
+              <sc-for list="{{ tabsL }}" as="t" hint-placeholder-count="3"><div onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</div></sc-for>
+            </div>
+          </div>
+
+          <!-- sliding viewport -->
+          <div style="flex:1; position:relative; overflow:hidden; margin-top:14px;">
+            <div style="display:flex; width:300%; height:100%; transform:{{ trackL }}; transition:transform .42s cubic-bezier(0.22,0.61,0.36,1);">
+
+              <!-- COMMUNITY -->
+              <div class="bwb-scroll" style="flex:0 0 33.3333%; height:100%; overflow-y:auto; padding:6px 22px 26px;">
+                <div style="background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; box-shadow:0 6px 20px rgba(36,26,62,0.07); padding:20px 18px; margin-bottom:14px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .08s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; letter-spacing:0.05em; margin-bottom:14px;">YOUR POD</div>
+                  <div style="display:flex; gap:14px; justify-content:center; margin-bottom:18px;">
+                    <sc-for list="{{ podL }}" as="a" hint-placeholder-count="4">
+                      <div style="text-align:center;">
+                        <div style="width:54px; height:54px; border-radius:50%; padding:2.5px; border:2px solid {{ a.ring }}; {{ a.glow }} display:grid; place-items:center;"><div style="width:100%; height:100%; border-radius:50%; background:{{ a.grad }}; display:grid; place-items:center; font:500 16px 'Plus Jakarta Sans',sans-serif; color:#fff;">{{ a.ini }}</div></div>
+                        <div style="font:400 10.5px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; margin-top:5px;">{{ a.name }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:11px; padding-top:15px; border-top:1px solid #F0E9DC;">
+                    <div style="width:38px; height:38px; border-radius:12px; flex:none; background:rgba(157,184,144,0.18); display:grid; place-items:center;"><i class="ph-fill ph-plant" style="font-size:21px; color:#76916A; animation:plantSway 5s ease-in-out infinite; transform-origin:bottom center;"></i></div>
+                    <div style="font:400 16px/1.35 'Fraunces',serif; color:#3D3A44;">Your pod · <span style="color:#C49A4C;"><span data-num="pod">{{ cPod }}</span></span>-day streak together 🌱</div>
+                  </div>
+                </div>
+
+                <div style="background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; box-shadow:0 6px 20px rgba(36,26,62,0.07); padding:8px 18px 14px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .16s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; letter-spacing:0.05em; padding:14px 0 4px;">TODAY</div>
+                  <sc-for list="{{ memL }}" as="m" hint-placeholder-count="4">
+                    <div style="display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid #F0E9DC;">
+                      <div style="width:42px; height:42px; border-radius:50%; padding:2px; border:2px solid {{ m.ring }}; {{ m.glow }} flex:none; display:grid; place-items:center;"><div style="width:100%; height:100%; border-radius:50%; background:{{ m.grad }}; display:grid; place-items:center; font:500 13px 'Plus Jakarta Sans',sans-serif; color:#fff;">{{ m.ini }}</div></div>
+                      <div style="flex:1;"><div style="font:400 14.5px 'Plus Jakarta Sans',sans-serif; color:#3D3A44;">{{ m.name }}</div><div style="font:400 12px 'Plus Jakarta Sans',sans-serif; color:{{ m.statusColor }}; margin-top:2px;">{{ m.status }}</div></div>
+                      <sc-if value="{{ m.pending }}" hint-placeholder-val="{{ false }}">
+                        <div onClick="{{ m.onPoke }}" style="{{ m.pokeStyle }}" style-active="transform:scale(0.96)">{{ m.pokeLabel }}<sc-if value="{{ m.poked }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; inset:0; border-radius:999px; background:rgba(157,184,144,0.5); animation:pokeRipple .65s ease-out forwards; pointer-events:none;"></span></sc-if></div>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <!-- TEAM -->
+              <div class="bwb-scroll" style="flex:0 0 33.3333%; height:100%; overflow-y:auto; padding:6px 22px 26px;">
+                <div style="position:relative; overflow:hidden; border-radius:24px; padding:20px; margin-bottom:14px; background:linear-gradient(160deg,#FFFFFF,#F7F0FB); border:1px solid #E9DCF4; box-shadow:0 10px 28px rgba(132,57,201,0.12); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .08s both;">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <div style="width:48px; height:48px; border-radius:15px; flex:none; background:rgba(157,184,144,0.18); display:grid; place-items:center;"><i class="ph-fill ph-tree" style="font-size:26px; color:#76916A; animation:plantSway 6s ease-in-out infinite; transform-origin:bottom center;"></i></div>
+                    <div><div style="font:400 13px 'Plus Jakarta Sans',sans-serif; color:#6B6770;">Marketing team</div><div style="font:400 24px/1.1 'Fraunces',serif; color:#3D3A44; margin-top:2px;"><span style="color:#C49A4C;"><span data-num="team">{{ cTeam }}</span></span>-day streak</div></div>
+                  </div>
+                </div>
+
+                <div style="background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; box-shadow:0 6px 20px rgba(36,26,62,0.07); padding:18px; margin-bottom:14px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .16s both;">
+                  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:11px;"><span style="font:400 15px 'Fraunces',serif; color:#3D3A44;"><span data-num="pract">{{ cPractised }}</span> of 24 practised today</span><span style="font:400 12px 'Plus Jakarta Sans',sans-serif; color:#76916A;"><span data-num="practpct">{{ practPctL }}</span></span></div>
+                  <div style="height:9px; border-radius:999px; background:#F0E9DC; overflow:hidden;"><div data-bar="pract" style="height:100%; width:{{ practBarW }}; border-radius:999px; background:linear-gradient(90deg,#A9C39B,#76916A); transition:width .6s ease;"></div></div>
+                </div>
+
+                <div style="background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; box-shadow:0 6px 20px rgba(36,26,62,0.07); padding:8px 18px 16px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .24s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; letter-spacing:0.05em; padding:14px 0 6px;">MOST CONSISTENT</div>
+                  <sc-for list="{{ teamL }}" as="r" hint-placeholder-count="5">
+                    <div style="display:flex; align-items:center; gap:11px; padding:9px 10px; margin:2px -10px 0; border-radius:14px; background:{{ r.rowBg }};">
+                      <span style="font:400 13px 'Fraunces',serif; color:#B6A8C8; width:14px;">{{ r.rank }}</span>
+                      <div style="width:36px; height:36px; border-radius:50%; flex:none; background:{{ r.grad }}; display:grid; place-items:center; font:500 12px 'Plus Jakarta Sans',sans-serif; color:#fff;">{{ r.ini }}</div>
+                      <div style="flex:1; min-width:0;"><div style="font:400 13.5px 'Plus Jakarta Sans',sans-serif; color:#3D3A44;">{{ r.name }}</div><div style="height:5px; border-radius:999px; background:#F0E9DC; margin-top:5px; overflow:hidden;"><div style="height:100%; width:{{ r.barW }}; border-radius:999px; background:#9DB890;"></div></div></div>
+                      <span style="font:400 13px 'Fraunces',serif; color:#C49A4C; flex:none;">{{ r.metric }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <!-- ORG -->
+              <div class="bwb-scroll" style="flex:0 0 33.3333%; height:100%; overflow-y:auto; padding:6px 22px 26px;">
+                <div style="position:relative; overflow:hidden; text-align:center; border-radius:24px; padding:24px 20px; margin-bottom:14px; background:linear-gradient(160deg,#FFFFFF,#FBF3E6); border:1px solid #F1E2C9; box-shadow:0 10px 28px rgba(196,154,76,0.15); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .08s both;">
+                  <div style="font:400 13px 'Plus Jakarta Sans',sans-serif; color:#6B6770;">BackWithBrain @ Acme</div>
+                  <div style="font:500 58px/1 'Fraunces',serif; color:#C49A4C; margin:8px 0 4px; letter-spacing:-0.01em;"><span data-num="org">{{ cOrg }}</span></div>
+                  <div style="font:400 14px 'Plus Jakarta Sans',sans-serif; color:#6B6770;">people practising 🌱</div>
+                </div>
+
+                <div style="background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; box-shadow:0 6px 20px rgba(36,26,62,0.07); padding:8px 18px 16px; margin-bottom:14px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .16s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; color:#9A95A0; letter-spacing:0.05em; padding:14px 0 6px;">TEAMS BY CONSISTENCY</div>
+                  <sc-for list="{{ orgL }}" as="r" hint-placeholder-count="5">
+                    <div style="display:flex; align-items:center; gap:11px; padding:10px; margin:2px -10px 0; border-radius:14px; background:{{ r.rowBg }};">
+                      <span style="font:400 13px 'Fraunces',serif; color:#B6A8C8; width:14px;">{{ r.rank }}</span>
+                      <div style="flex:1; min-width:0;"><div style="font:400 14px 'Plus Jakarta Sans',sans-serif; color:#3D3A44;">{{ r.name }}</div><div style="height:5px; border-radius:999px; background:#F0E9DC; margin-top:6px; overflow:hidden;"><div style="height:100%; width:{{ r.barW }}; border-radius:999px; background:linear-gradient(90deg,#A9C39B,#76916A);"></div></div></div>
+                      <span style="font:400 14px 'Fraunces',serif; color:#C49A4C; flex:none;">{{ r.metric }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+
+                <div style="position:relative; overflow:hidden; border-radius:24px; padding:20px; background:rgba(157,184,144,0.12); border:1px solid rgba(157,184,144,0.3); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .24s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; color:#76916A; letter-spacing:0.05em; margin-bottom:8px;">TOGETHER, THIS MONTH</div>
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <div style="flex:1;"><div style="font:400 19px/1.3 'Fraunces',serif; color:#3D3A44;"><span style="color:#C49A4C;"><span data-num="sessions">{{ cSessions }}</span></span> sessions</div><div style="font:400 16px/1.3 'Fraunces',serif; color:#3D3A44; margin-top:4px;"><span style="color:#5E7B52;"><span data-num="trees">{{ cTrees }}</span></span> real trees planted 🌳</div></div>
+                    <div style="width:52px; height:52px; border-radius:16px; flex:none; background:rgba(157,184,144,0.22); display:grid; place-items:center;"><i class="ph-fill ph-tree" style="font-size:28px; color:#5E7B52; animation:plantSway 6.5s ease-in-out infinite; transform-origin:bottom center;"></i></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- bottom nav -->
+          <div style="height:76px; background:rgba(255,255,255,0.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-top:1px solid #E7DDCD; display:flex; align-items:center; padding:0 16px 12px; flex:none;">
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-pulse" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Practice</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-book-open" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Learn</span></div>
+            <button style="width:58px; height:58px; border-radius:50%; border:none; cursor:pointer; flex:none; margin:-24px 8px 0; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; box-shadow:0 8px 22px rgba(132,57,201,0.4); animation:navGlow 4s ease-in-out infinite; transition:transform .12s ease;" style-active="transform:scale(0.94)"><i class="ph-fill ph-play" style="font-size:24px; color:#fff;"></i></button>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#8439C9;"><i class="ph-fill ph-users-three" style="font-size:22px;"></i><span style="font:500 10px 'Plus Jakarta Sans';">Together</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-user" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Me</span></div>
+          </div>
+        </div>
+
+        <!-- toast -->
+        <sc-if value="{{ showToastL }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute; left:50%; bottom:94px; transform:translateX(-50%); padding:11px 20px; border-radius:999px; background:#FFFFFF; border:1px solid #E7DDCD; box-shadow:0 10px 28px rgba(36,26,62,0.18); font:400 13.5px 'Plus Jakarta Sans',sans-serif; color:#3D3A44; white-space:nowrap; animation:toastIn .3s cubic-bezier(0.22,0.61,0.36,1) both; z-index:20;">{{ toastL }}</div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- ░░░░░░░░░░ DARK THEME ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px; letter-spacing:0.02em;">dark · jamun dusk · same flow, communal under a dusk sky</div>
+      <div data-screen-label="Together — dark" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(12,8,22,0.45); background:radial-gradient(80% 55% at 22% 12%,rgba(155,107,208,0.34) 0%,rgba(155,107,208,0) 60%),radial-gradient(70% 50% at 84% 28%,rgba(201,168,106,0.2) 0%,rgba(201,168,106,0) 60%),linear-gradient(160deg,#1A1726,#2E2440);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.05;" fill="none" stroke="#E8E5F0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.05; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gd)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column;">
+          <div style="padding:52px 22px 0;">
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; animation:fadeIn .5s ease .05s both;">
+              <div>
+                <h1 style="font:400 28px/1 'Fraunces',serif; color:#E8E5F0; margin:0;">Together</h1>
+                <div style="font:400 12.5px 'Plus Jakarta Sans',sans-serif; color:#A8A4B5; margin-top:5px;">you're not alone in this 🌱</div>
+              </div>
+              <i class="ph ph-users-three" style="font-size:23px; color:#8E84A8; margin-bottom:3px;"></i>
+            </div>
+            <div style="display:flex; gap:4px; margin-top:16px; padding:4px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);">
+              <sc-for list="{{ tabsD }}" as="t" hint-placeholder-count="3"><div onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</div></sc-for>
+            </div>
+          </div>
+
+          <div style="flex:1; position:relative; overflow:hidden; margin-top:14px;">
+            <div style="display:flex; width:300%; height:100%; transform:{{ trackD }}; transition:transform .42s cubic-bezier(0.22,0.61,0.36,1);">
+
+              <!-- COMMUNITY -->
+              <div class="bwb-scroll" style="flex:0 0 33.3333%; height:100%; overflow-y:auto; padding:6px 22px 26px;">
+                <div style="background:rgba(168,143,208,0.1); border:1px solid rgba(184,160,224,0.22); border-radius:24px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4), inset 0 1px 0 rgba(255,255,255,0.06); padding:20px 18px; margin-bottom:14px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .08s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; color:#A8A4B5; letter-spacing:0.05em; margin-bottom:14px;">YOUR POD</div>
+                  <div style="display:flex; gap:14px; justify-content:center; margin-bottom:18px;">
+                    <sc-for list="{{ podD }}" as="a" hint-placeholder-count="4">
+                      <div style="text-align:center;">
+                        <div style="width:54px; height:54px; border-radius:50%; padding:2.5px; border:2px solid {{ a.ring }}; {{ a.glow }} display:grid; place-items:center;"><div style="width:100%; height:100%; border-radius:50%; background:{{ a.grad }}; display:grid; place-items:center; font:500 16px 'Plus Jakarta Sans',sans-serif; color:#fff;">{{ a.ini }}</div></div>
+                        <div style="font:400 10.5px 'Plus Jakarta Sans',sans-serif; color:#A8A4B5; margin-top:5px;">{{ a.name }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:11px; padding-top:15px; border-top:1px solid rgba(255,255,255,0.1);">
+                    <div style="width:38px; height:38px; border-radius:12px; flex:none; background:rgba(157,184,144,0.18); display:grid; place-items:center;"><i class="ph-fill ph-plant" style="font-size:21px; color:#B5CCA8; animation:plantSway 5s ease-in-out infinite; transform-origin:bottom center;"></i></div>
+                    <div style="font:400 16px/1.35 'Fraunces',serif; color:#E8E5F0;">Your pod · <span style="color:#D9BC78; animation:goldBreathe 4.5s ease-in-out infinite;"><span data-num="pod">{{ cPod }}</span></span>-day streak together 🌱</div>
+                  </div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); padding:8px 18px 14px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .16s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; color:#A8A4B5; letter-spacing:0.05em; padding:14px 0 4px;">TODAY</div>
+                  <sc-for list="{{ memD }}" as="m" hint-placeholder-count="4">
+                    <div style="display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid rgba(255,255,255,0.08);">
+                      <div style="width:42px; height:42px; border-radius:50%; padding:2px; border:2px solid {{ m.ring }}; {{ m.glow }} flex:none; display:grid; place-items:center;"><div style="width:100%; height:100%; border-radius:50%; background:{{ m.grad }}; display:grid; place-items:center; font:500 13px 'Plus Jakarta Sans',sans-serif; color:#fff;">{{ m.ini }}</div></div>
+                      <div style="flex:1;"><div style="font:400 14.5px 'Plus Jakarta Sans',sans-serif; color:#E8E5F0;">{{ m.name }}</div><div style="font:400 12px 'Plus Jakarta Sans',sans-serif; color:{{ m.statusColor }}; margin-top:2px;">{{ m.status }}</div></div>
+                      <sc-if value="{{ m.pending }}" hint-placeholder-val="{{ false }}">
+                        <div onClick="{{ m.onPoke }}" style="{{ m.pokeStyle }}" style-active="transform:scale(0.96)">{{ m.pokeLabel }}<sc-if value="{{ m.poked }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; inset:0; border-radius:999px; background:rgba(157,184,144,0.5); animation:pokeRipple .65s ease-out forwards; pointer-events:none;"></span></sc-if></div>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <!-- TEAM -->
+              <div class="bwb-scroll" style="flex:0 0 33.3333%; height:100%; overflow-y:auto; padding:6px 22px 26px;">
+                <div style="position:relative; overflow:hidden; border-radius:24px; padding:20px; margin-bottom:14px; background:rgba(141,163,196,0.16); border:1px solid rgba(141,163,196,0.32); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 12px 38px rgba(91,127,184,0.26), inset 0 1px 0 rgba(255,255,255,0.12); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .08s both;">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <div style="width:48px; height:48px; border-radius:15px; flex:none; background:rgba(157,184,144,0.2); display:grid; place-items:center;"><i class="ph-fill ph-tree" style="font-size:26px; color:#B5CCA8; animation:plantSway 6s ease-in-out infinite; transform-origin:bottom center;"></i></div>
+                    <div><div style="font:400 13px 'Plus Jakarta Sans',sans-serif; color:#C7C3D2;">Marketing team</div><div style="font:400 24px/1.1 'Fraunces',serif; color:#E8E5F0; margin-top:2px;"><span style="color:#D9BC78; animation:goldBreathe 4.5s ease-in-out infinite;"><span data-num="team">{{ cTeam }}</span></span>-day streak</div></div>
+                  </div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); padding:18px; margin-bottom:14px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .16s both;">
+                  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:11px;"><span style="font:400 15px 'Fraunces',serif; color:#E8E5F0;"><span data-num="pract">{{ cPractised }}</span> of 24 practised today</span><span style="font:400 12px 'Plus Jakarta Sans',sans-serif; color:#B5CCA8;"><span data-num="practpct">{{ practPctL }}</span></span></div>
+                  <div style="height:9px; border-radius:999px; background:rgba(255,255,255,0.1); overflow:hidden;"><div data-bar="pract" style="height:100%; width:{{ practBarW }}; border-radius:999px; background:linear-gradient(90deg,#A9C39B,#7E9C70); box-shadow:0 0 10px rgba(157,184,144,0.5); transition:width .6s ease;"></div></div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); padding:8px 18px 16px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .24s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; color:#A8A4B5; letter-spacing:0.05em; padding:14px 0 6px;">MOST CONSISTENT</div>
+                  <sc-for list="{{ teamD }}" as="r" hint-placeholder-count="5">
+                    <div style="display:flex; align-items:center; gap:11px; padding:9px 10px; margin:2px -10px 0; border-radius:14px; background:{{ r.rowBg }};">
+                      <span style="font:400 13px 'Fraunces',serif; color:#8E84A8; width:14px;">{{ r.rank }}</span>
+                      <div style="width:36px; height:36px; border-radius:50%; flex:none; background:{{ r.grad }}; display:grid; place-items:center; font:500 12px 'Plus Jakarta Sans',sans-serif; color:#fff;">{{ r.ini }}</div>
+                      <div style="flex:1; min-width:0;"><div style="font:400 13.5px 'Plus Jakarta Sans',sans-serif; color:#E8E5F0;">{{ r.name }}</div><div style="height:5px; border-radius:999px; background:rgba(255,255,255,0.1); margin-top:5px; overflow:hidden;"><div style="height:100%; width:{{ r.barW }}; border-radius:999px; background:#9DB890;"></div></div></div>
+                      <span style="font:400 13px 'Fraunces',serif; color:#D9BC78; flex:none;">{{ r.metric }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <!-- ORG -->
+              <div class="bwb-scroll" style="flex:0 0 33.3333%; height:100%; overflow-y:auto; padding:6px 22px 26px;">
+                <div style="position:relative; overflow:hidden; text-align:center; border-radius:24px; padding:24px 20px; margin-bottom:14px; background:rgba(201,168,106,0.14); border:1px solid rgba(217,188,120,0.3); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 10px 34px rgba(201,168,106,0.22), inset 0 1px 0 rgba(255,255,255,0.08); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .08s both;">
+                  <div style="font:400 13px 'Plus Jakarta Sans',sans-serif; color:#C7C3D2;">BackWithBrain @ Acme</div>
+                  <div style="font:500 58px/1 'Fraunces',serif; color:#D9BC78; margin:8px 0 4px; letter-spacing:-0.01em; animation:goldBreathe 4.5s ease-in-out infinite;"><span data-num="org">{{ cOrg }}</span></div>
+                  <div style="font:400 14px 'Plus Jakarta Sans',sans-serif; color:#C7C3D2;">people practising 🌱</div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); padding:8px 18px 16px; margin-bottom:14px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .16s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; color:#A8A4B5; letter-spacing:0.05em; padding:14px 0 6px;">TEAMS BY CONSISTENCY</div>
+                  <sc-for list="{{ orgD }}" as="r" hint-placeholder-count="5">
+                    <div style="display:flex; align-items:center; gap:11px; padding:10px; margin:2px -10px 0; border-radius:14px; background:{{ r.rowBg }};">
+                      <span style="font:400 13px 'Fraunces',serif; color:#8E84A8; width:14px;">{{ r.rank }}</span>
+                      <div style="flex:1; min-width:0;"><div style="font:400 14px 'Plus Jakarta Sans',sans-serif; color:#E8E5F0;">{{ r.name }}</div><div style="height:5px; border-radius:999px; background:rgba(255,255,255,0.1); margin-top:6px; overflow:hidden;"><div style="height:100%; width:{{ r.barW }}; border-radius:999px; background:linear-gradient(90deg,#A9C39B,#7E9C70);"></div></div></div>
+                      <span style="font:400 14px 'Fraunces',serif; color:#D9BC78; flex:none;">{{ r.metric }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+
+                <div style="position:relative; overflow:hidden; border-radius:24px; padding:20px; background:rgba(157,184,144,0.14); border:1px solid rgba(157,184,144,0.3); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 10px 30px rgba(91,127,184,0.18); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .24s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans',sans-serif; color:#B5CCA8; letter-spacing:0.05em; margin-bottom:8px;">TOGETHER, THIS MONTH</div>
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <div style="flex:1;"><div style="font:400 19px/1.3 'Fraunces',serif; color:#E8E5F0;"><span style="color:#D9BC78;"><span data-num="sessions">{{ cSessions }}</span></span> sessions</div><div style="font:400 16px/1.3 'Fraunces',serif; color:#E8E5F0; margin-top:4px;"><span style="color:#B5CCA8;"><span data-num="trees">{{ cTrees }}</span></span> real trees planted 🌳</div></div>
+                    <div style="width:52px; height:52px; border-radius:16px; flex:none; background:rgba(157,184,144,0.22); display:grid; place-items:center;"><i class="ph-fill ph-tree" style="font-size:28px; color:#B5CCA8; animation:plantSway 6.5s ease-in-out infinite; transform-origin:bottom center;"></i></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div style="height:76px; background:rgba(22,20,30,0.72); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-top:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; padding:0 16px 12px; flex:none;">
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C;"><i class="ph ph-pulse" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Practice</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C;"><i class="ph ph-book-open" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Learn</span></div>
+            <button style="width:58px; height:58px; border-radius:50%; border:none; cursor:pointer; flex:none; margin:-24px 8px 0; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; box-shadow:0 8px 26px rgba(132,57,201,0.55); animation:navGlow 4s ease-in-out infinite; transition:transform .12s ease;" style-active="transform:scale(0.94)"><i class="ph-fill ph-play" style="font-size:24px; color:#fff;"></i></button>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#C4A9E8;"><i class="ph-fill ph-users-three" style="font-size:22px;"></i><span style="font:500 10px 'Plus Jakarta Sans';">Together</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C;"><i class="ph ph-user" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Me</span></div>
+          </div>
+        </div>
+
+        <sc-if value="{{ showToastD }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute; left:50%; bottom:94px; transform:translateX(-50%); padding:11px 20px; border-radius:999px; background:rgba(46,38,64,0.92); border:1px solid rgba(184,160,224,0.32); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 10px 30px rgba(12,8,22,0.5); font:400 13.5px 'Plus Jakarta Sans',sans-serif; color:#E8E5F0; white-space:nowrap; animation:toastIn .3s cubic-bezier(0.22,0.61,0.36,1) both; z-index:20;">{{ toastD }}</div>
+        </sc-if>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:960,&quot;height&quot;:1000},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;startTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;community&quot;,&quot;team&quot;,&quot;org&quot;],&quot;default&quot;:&quot;team&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;podStreakDays&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1067,&quot;min&quot;:1,&quot;max&quot;:60,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  G = {
+    purple: 'linear-gradient(135deg,#9B52D8,#7331B8)',
+    saffron: 'linear-gradient(135deg,#E8A04C,#C47E2E)',
+    sage: 'linear-gradient(135deg,#A9C39B,#6F8C62)',
+    terra: 'linear-gradient(135deg,#E0856B,#C4604A)',
+    blue: 'linear-gradient(135deg,#7E9CCB,#5B7FB8)',
+  };
+
+  pod = [
+    { id: 'aarti', name: 'Aarti', ini: 'AT', grad: this.G.saffron, done: true, time: '7:40 AM' },
+    { id: 'rahul', name: 'Rahul', ini: 'RH', grad: this.G.terra, done: false },
+    { id: 'meera', name: 'Meera', ini: 'ME', grad: this.G.sage, done: true, time: '9:00 AM' },
+    { id: 'vikram', name: 'Vikram', ini: 'VK', grad: this.G.blue, done: false },
+  ];
+
+  teamData = [
+    { name: 'Priya', ini: 'PR', grad: this.G.blue, days: 31 },
+    { name: 'Arjun', ini: 'AR', grad: this.G.saffron, days: 27 },
+    { name: 'You', ini: 'DU', grad: this.G.purple, days: 23, me: true },
+    { name: 'Sneha', ini: 'SN', grad: this.G.terra, days: 19 },
+    { name: 'Karan', ini: 'KA', grad: this.G.sage, days: 14 },
+  ];
+
+  orgData = [
+    { name: 'Design', pct: 94 },
+    { name: 'Marketing', pct: 89, me: true },
+    { name: 'Engineering', pct: 86 },
+    { name: 'Sales', pct: 81 },
+    { name: 'Operations', pct: 77 },
+  ];
+
+  state = {
+    tabL: 0,
+    tabD: 0,
+    pokedL: {},
+    pokedD: {},
+    toastL: '', toastLk: 0,
+    toastD: '', toastDk: 0,
+  };
+
+  componentDidMount() {
+    const tabIdx = { community: 0, team: 1, org: 2 }[this.props.startTab] || 0;
+    if (tabIdx) this.setState({ tabL: tabIdx, tabD: tabIdx });
+    this.startCountUp();
+  }
+
+  // Count-up writes textContent directly via the root ref (NO setState, so entry
+  // animations never restart). Holes render the FINAL values, so if the timeline is
+  // paused (hidden/background tab) the numbers stay final and visible — we only animate
+  // up from 0 when the page is actually visible.
+  startCountUp() {
+    if (this.props.reduceMotion || !this._root) return;
+    if (typeof document !== 'undefined' && document.hidden) {
+      const onVis = () => {
+        if (!document.hidden) { document.removeEventListener('visibilitychange', onVis); this.runCountUp(); }
+      };
+      document.addEventListener('visibilitychange', onVis);
+      return;
+    }
+    this.runCountUp();
+  }
+
+  runCountUp() {
+    const root = this._root;
+    if (!root || this._counting) return;
+    this._counting = true;
+    const podTarget = this.props.podStreakDays ?? 8;
+    const nums = [
+      { sel: 'pod', to: podTarget },
+      { sel: 'team', to: 23 },
+      { sel: 'pract', to: 18 },
+      { sel: 'org', to: 340 },
+      { sel: 'trees', to: 12 },
+      { sel: 'sessions', to: 2400, comma: true },
+    ];
+    const apply = (e) => {
+      nums.forEach(s => {
+        const v = Math.round(s.to * e);
+        const txt = s.comma ? v.toLocaleString() : String(v);
+        root.querySelectorAll('[data-num="' + s.sel + '"]').forEach(n => { n.textContent = txt; });
+      });
+      const pr = Math.round(18 * e);
+      root.querySelectorAll('[data-num="practpct"]').forEach(n => { n.textContent = Math.round(pr / 24 * 100) + '%'; });
+      root.querySelectorAll('[data-bar="pract"]').forEach(n => { n.style.width = (pr / 24 * 100).toFixed(1) + '%'; });
+    };
+    apply(0);
+    const start = performance.now();
+    const dur = 1150;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      apply(e);
+      if (p < 1) this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+
+  componentWillUnmount() { if (this._raf) cancelAnimationFrame(this._raf); }
+
+  poke(side, id) {
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    const pk = side === 'L' ? 'pokedL' : 'pokedD';
+    const tk = side === 'L' ? 'toastL' : 'toastD';
+    const kk = side === 'L' ? 'toastLk' : 'toastDk';
+    const next = { ...this.state[pk], [id]: true };
+    const n = (this.state[kk] || 0) + 1;
+    this.setState({ [pk]: next, [tk]: 'poke sent 🌱', [kk]: n });
+    setTimeout(() => { if (this.state[kk] === n) this.setState({ [tk]: '' }); }, 1900);
+  }
+
+  buildTabs(side) {
+    const labels = ['Community', 'Team', 'Org'];
+    const active = side === 'L' ? this.state.tabL : this.state.tabD;
+    const base = 'flex:1; height:36px; border-radius:999px; display:grid; place-items:center; cursor:pointer; font:500 13px \'Plus Jakarta Sans\',sans-serif; letter-spacing:0.01em; transition:background .3s ease, color .3s ease, box-shadow .3s ease;';
+    return labels.map((label, i) => {
+      const on = active === i;
+      let style;
+      if (side === 'L') {
+        style = base + (on
+          ? 'background:#8439C9; color:#FFFFFF; box-shadow:0 4px 14px rgba(132,57,201,0.34);'
+          : 'background:transparent; color:#7A7580;');
+      } else {
+        style = base + (on
+          ? 'background:rgba(155,107,208,0.42); color:#F4EEFC; box-shadow:0 4px 16px rgba(132,57,201,0.4), inset 0 1px 0 rgba(255,255,255,0.16);'
+          : 'background:transparent; color:#9A95A8;');
+      }
+      return { label, style, onClick: () => this.setState(side === 'L' ? { tabL: i } : { tabD: i }) };
+    });
+  }
+
+  buildPod(side) {
+    const light = side === 'L';
+    return this.pod.map(p => {
+      const ring = p.done ? '#9DB890' : (light ? '#DCD2C2' : 'rgba(255,255,255,0.2)');
+      const glow = (p.done && !light) ? 'box-shadow:0 0 10px rgba(157,184,144,0.6);' : '';
+      return { ini: p.ini, name: p.name, grad: p.grad, ring, glow };
+    });
+  }
+
+  buildMembers(side) {
+    const light = side === 'L';
+    const poked = side === 'L' ? this.state.pokedL : this.state.pokedD;
+    return this.pod.map(p => {
+      const pending = !p.done;
+      const isPoked = !!poked[p.id];
+      const ring = p.done ? '#9DB890' : (light ? '#DCD2C2' : 'rgba(255,255,255,0.2)');
+      const glow = (p.done && !light) ? 'box-shadow:0 0 9px rgba(157,184,144,0.55);' : '';
+      const statusColor = p.done ? (light ? '#6E8A5E' : '#B5CCA8') : (light ? '#A8A29A' : '#8A85A0');
+      const status = p.done ? ('done · ' + p.time) : 'not yet today';
+      const pbase = 'display:inline-flex; align-items:center; gap:5px; height:34px; padding:0 16px; border-radius:999px; font:500 12.5px \'Plus Jakarta Sans\',sans-serif; position:relative; overflow:hidden; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1);';
+      let pokeStyle;
+      if (isPoked) {
+        pokeStyle = pbase + 'cursor:default; ' + (light
+          ? 'background:rgba(157,184,144,0.18); color:#5E7B52; border:1px solid rgba(157,184,144,0.34);'
+          : 'background:rgba(157,184,144,0.2); color:#C2D6B6; border:1px solid rgba(157,184,144,0.36);');
+      } else {
+        pokeStyle = pbase + 'cursor:pointer; ' + (light
+          ? 'background:rgba(132,57,201,0.1); color:#6B2BA8; border:1px solid rgba(132,57,201,0.22);'
+          : 'background:rgba(168,143,208,0.2); color:#D7C8EC; border:1px solid rgba(184,160,224,0.34); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);');
+      }
+      return {
+        ini: p.ini, name: p.name, grad: p.grad, ring, glow, statusColor, status, pending,
+        poked: isPoked,
+        pokeLabel: isPoked ? 'poked 🌱' : 'poke',
+        pokeStyle,
+        onPoke: isPoked ? null : () => this.poke(side, p.id),
+      };
+    });
+  }
+
+  buildTeam(side) {
+    const light = side === 'L';
+    const max = 31;
+    return this.teamData.map((r, i) => ({
+      rank: i + 1,
+      ini: r.ini, name: r.name, grad: r.grad,
+      metric: r.days + 'd',
+      barW: (r.days / max * 100).toFixed(0) + '%',
+      rowBg: r.me ? (light ? 'rgba(132,57,201,0.07)' : 'rgba(168,143,208,0.14)') : 'transparent',
+    }));
+  }
+
+  buildOrg(side) {
+    const light = side === 'L';
+    return this.orgData.map((r, i) => ({
+      rank: i + 1,
+      name: r.name,
+      metric: r.pct + '%',
+      barW: r.pct + '%',
+      rowBg: r.me ? (light ? 'rgba(132,57,201,0.07)' : 'rgba(168,143,208,0.14)') : 'transparent',
+    }));
+  }
+
+  renderVals() {
+    const podTarget = this.props.podStreakDays ?? 8;
+    return {
+      rm: this.props.reduceMotion ? 'true' : 'false',
+      rootRef: (el) => { if (el) this._root = el; },
+      trackL: 'translateX(-' + (this.state.tabL * 33.3333) + '%)',
+      trackD: 'translateX(-' + (this.state.tabD * 33.3333) + '%)',
+      tabsL: this.buildTabs('L'), tabsD: this.buildTabs('D'),
+      podL: this.buildPod('L'), podD: this.buildPod('D'),
+      memL: this.buildMembers('L'), memD: this.buildMembers('D'),
+      teamL: this.buildTeam('L'), teamD: this.buildTeam('D'),
+      orgL: this.buildOrg('L'), orgD: this.buildOrg('D'),
+      cPod: String(podTarget),
+      cTeam: '23',
+      cPractised: '18',
+      practPctL: '75%',
+      practBarW: '75%',
+      cOrg: '340',
+      cSessions: (2400).toLocaleString(),
+      cTrees: '12',
+      showToastL: !!this.state.toastL, toastL: this.state.toastL,
+      showToastD: !!this.state.toastD, toastD: this.state.toastD,
+    };
+  }
+}
+</script>
+</body>
+</html>

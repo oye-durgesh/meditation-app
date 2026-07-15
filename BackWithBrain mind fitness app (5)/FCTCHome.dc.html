@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  @keyframes fc_rise { from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:translateY(0) } }
+  @keyframes fc_ring { from{ stroke-dashoffset:333 } }
+  .fc-scroll::-webkit-scrollbar { width:0; }
+  .fc-scroll { scrollbar-width:none; }
+</style>
+</helmet>
+
+<div data-screen-label="FCTC home" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; background:{{ bg }}; font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:{{ lotusOp }}; pointer-events:none;" fill="none" stroke="{{ lotus }}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+  <div style="position:absolute; inset:0; pointer-events:none; opacity:0.045; mix-blend-mode:{{ grainBlend }}; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='fcg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fcg)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <div class="fc-scroll" style="position:absolute; inset:0; overflow-y:auto; padding:54px 20px 100px; display:flex; flex-direction:column;">
+
+    <!-- header -->
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:22px; animation:fc_rise .55s cubic-bezier(0.22,0.61,0.36,1) .05s both;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:7px; padding:4px 12px; border-radius:999px; background:{{ chipBg }}; margin-bottom:9px;"><i class="ph-fill ph-sun-horizon" style="font-size:13px; color:#E8A04C;"></i><span style="font:500 11px 'Plus Jakarta Sans'; letter-spacing:0.04em; color:{{ chipText }};">FCTC · 7-DAY JOURNEY</span></div>
+        <div style="font:500 25px/1.1 'Fraunces',serif; color:{{ text }};">From Chaos<br>to Clarity</div>
+        <div style="font:400 13.5px 'Plus Jakarta Sans'; color:{{ sub }}; margin-top:7px;">Day 3 of 7</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; margin-top:4px;"><i class="ph-fill ph-plant" style="font-size:18px; color:#9DB890;"></i><span style="font:500 17px 'Fraunces',serif; color:{{ streakColor }};">3</span></div>
+    </div>
+
+    <!-- 7-day dots -->
+    <div style="display:flex; gap:7px; margin-bottom:18px; animation:fc_rise .55s cubic-bezier(0.22,0.61,0.36,1) .1s both;">
+      <sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><div style="{{ d.style }}">{{ d.n }}</div></sc-for>
+    </div>
+
+    <!-- saffron hero -->
+    <div style="position:relative; overflow:hidden; border-radius:24px; padding:22px; margin-bottom:16px; background:{{ heroBg }}; border:1px solid {{ heroBorder }}; box-shadow:{{ heroShadow }}; animation:fc_rise .6s cubic-bezier(0.22,0.61,0.36,1) .18s both;">
+      <div style="position:absolute; right:-30px; top:-30px; width:140px; height:140px; border-radius:50%; background:radial-gradient(circle,rgba(232,160,76,0.3),rgba(232,160,76,0) 70%); pointer-events:none;"></div>
+      <div style="position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+        <div style="flex:1;">
+          <span style="display:inline-block; padding:4px 11px; border-radius:999px; background:rgba(232,160,76,0.18); color:{{ heroChip }}; font:500 11px 'Plus Jakarta Sans'; letter-spacing:0.02em;">today's session</span>
+          <div style="font:500 23px/1.18 'Fraunces',serif; color:{{ heroTitle }}; margin:12px 0 6px;">Naming the storm</div>
+          <div style="font:400 13px/1.5 'Plus Jakarta Sans'; color:{{ heroSub }};">Today's focus: catching a feeling before it catches you.</div>
+        </div>
+        <div style="position:relative; width:72px; height:72px; flex:none; display:grid; place-items:center;">
+          <svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="{{ ringTrack }}" stroke-width="5" /><circle cx="36" cy="36" r="30" fill="none" stroke="#E8A04C" stroke-width="5" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="80.8" transform="rotate(-90 36 36)" style="filter:drop-shadow(0 0 5px rgba(232,160,76,0.5));" /></svg>
+          <div style="position:absolute; text-align:center;"><div style="font:500 15px 'Fraunces',serif; color:{{ heroTitle }};">3</div><div style="font:400 9px 'Plus Jakarta Sans'; color:{{ heroSub }}; margin-top:-1px;">of 7</div></div>
+        </div>
+      </div>
+      <div onClick="{{ begin }}" style="position:relative; width:100%; height:52px; margin-top:18px; border-radius:999px; cursor:pointer; display:flex; align-items:center; justify-content:center; background:{{ heroBtnBg }}; border:{{ heroBtnBorder }}; color:{{ heroBtnText }}; font:500 15px 'Plus Jakarta Sans'; box-shadow:{{ heroBtnShadow }}; transition:transform .13s cubic-bezier(0.22,0.61,0.36,1);" style-active="transform:scale(0.97)">Begin Day 3</div>
+    </div>
+
+    <!-- science insight -->
+    <div style="display:flex; align-items:flex-start; gap:13px; padding:15px 16px; border-radius:18px; background:{{ sciBg }}; border:1px solid {{ sciBorder }}; margin-bottom:16px; animation:fc_rise .55s cubic-bezier(0.22,0.61,0.36,1) .28s both;">
+      <div style="width:40px; height:40px; border-radius:13px; flex:none; background:{{ sciIconBg }}; display:grid; place-items:center;"><i class="ph ph-flask" style="font-size:21px; color:{{ sciIcon }};"></i></div>
+      <div style="flex:1;"><div style="font:500 11px 'Plus Jakarta Sans'; letter-spacing:0.05em; color:{{ sciLabel }}; margin-bottom:3px;">TODAY'S WHY</div><div style="font:400 14px/1.5 'Plus Jakarta Sans'; color:{{ text }};">Emotions pass in about 90 seconds. The rest is the story we keep telling.</div></div>
+    </div>
+
+    <!-- Day 4 peek (optional) -->
+    <div style="display:flex; align-items:center; gap:11px; padding:12px 15px; border-radius:16px; background:{{ peekBg }}; border:1px dashed {{ peekBorder }}; margin-bottom:22px; animation:fc_rise .55s cubic-bezier(0.22,0.61,0.36,1) .34s both;">
+      <i class="ph ph-sparkle" style="font-size:17px; color:{{ peekIcon }};"></i>
+      <div style="flex:1; font:400 13px 'Plus Jakarta Sans'; color:{{ sub }};">Tomorrow you can peek at a <span style="color:{{ peekIcon }};">Daily Detox</span></div>
+    </div>
+
+    <!-- locked tabs -->
+    <div style="font:400 12px 'Plus Jakarta Sans'; color:{{ faint }}; margin-bottom:11px; letter-spacing:0.02em;">The rest of your practice</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; animation:fc_rise .55s cubic-bezier(0.22,0.61,0.36,1) .42s both;">
+      <sc-for list="{{ locked }}" as="l" hint-placeholder-count="4">
+        <div style="{{ l.cardStyle }}">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:9px;"><i class="{{ l.icon }}" style="font-size:21px; color:{{ lockIcon }};"></i><i class="ph ph-lock-simple" style="font-size:14px; color:{{ lockIcon }};"></i></div>
+          <div style="font:500 14px 'Fraunces',serif; color:{{ lockText }};">{{ l.name }}</div>
+          <div style="font:400 10.5px 'Plus Jakarta Sans'; color:{{ faint }}; margin-top:3px;">Unlocks after FCTC 🌱</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- bottom nav (locked) -->
+  <div style="position:absolute; left:0; right:0; bottom:0; height:80px; background:{{ navBg }}; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-top:1px solid {{ navBorder }}; display:flex; align-items:center; padding:0 16px 14px;">
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:{{ navLocked }}; position:relative;"><i class="ph ph-pulse" style="font-size:22px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Practice</span><i class="ph-fill ph-lock-simple" style="position:absolute; top:-2px; right:24px; font-size:10px;"></i></div>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:{{ navLocked }}; position:relative;"><i class="ph ph-book-open" style="font-size:22px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Learn</span><i class="ph-fill ph-lock-simple" style="position:absolute; top:-2px; right:22px; font-size:10px;"></i></div>
+    <div style="width:60px; height:60px; border-radius:50%; flex:none; margin:-26px 8px 0; background:linear-gradient(135deg,#EAB05E,#D08A36); display:grid; place-items:center; box-shadow:0 8px 24px rgba(232,160,76,0.5);"><i class="ph-fill ph-sun-horizon" style="font-size:25px; color:#fff;"></i></div>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:{{ navLocked }}; position:relative;"><i class="ph ph-users-three" style="font-size:22px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Buddy</span><i class="ph-fill ph-lock-simple" style="position:absolute; top:-2px; right:20px; font-size:10px;"></i></div>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:{{ navLocked }}; position:relative;"><i class="ph ph-user" style="font-size:22px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Me</span><i class="ph-fill ph-lock-simple" style="position:absolute; top:-2px; right:28px; font-size:10px;"></i></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  THEME() {
+    const dark = this.props.theme !== 'light';
+    if (dark) return {
+      dark: true,
+      bg: 'radial-gradient(80% 55% at 22% 12%,rgba(232,160,76,0.18),rgba(232,160,76,0) 58%),radial-gradient(70% 50% at 86% 26%,rgba(155,107,208,0.22),rgba(155,107,208,0) 60%),linear-gradient(160deg,#1A1726,#2E2440)',
+      lotus: '#E8E5F0', lotusOp: '0.045', grainBlend: 'overlay',
+      text: '#E8E5F0', sub: '#A8A4B5', faint: '#6E6A7C',
+      chipBg: 'rgba(232,160,76,0.16)', chipText: '#E8B763', streakColor: '#D9BC78',
+      heroBg: 'rgba(232,160,76,0.14)', heroBorder: 'rgba(232,160,76,0.32)', heroShadow: '0 12px 36px rgba(232,160,76,0.18), inset 0 1px 0 rgba(255,255,255,0.1)',
+      heroChip: '#E8B763', heroTitle: '#F4EFE6', heroSub: '#D8CFC0', ringTrack: 'rgba(255,255,255,0.14)',
+      heroBtnBg: 'rgba(232,160,76,0.2)', heroBtnBorder: '1px solid rgba(232,160,76,0.5)', heroBtnText: '#FFE9C2',
+      heroBtnShadow: '0 10px 28px rgba(232,160,76,0.3), inset 0 1px 0 rgba(255,255,255,0.18)',
+      sciBg: 'rgba(255,255,255,0.06)', sciBorder: 'rgba(255,255,255,0.12)', sciIconBg: 'rgba(157,184,144,0.2)', sciIcon: '#B5CCA8', sciLabel: '#9DB890',
+      peekBg: 'rgba(155,107,208,0.12)', peekBorder: 'rgba(168,143,208,0.4)', peekIcon: '#B8A0E0',
+      navBg: 'rgba(22,20,30,0.74)', navBorder: 'rgba(255,255,255,0.08)', navLocked: '#56526260',
+      lockCardBg: 'rgba(255,255,255,0.04)', lockCardBorder: 'rgba(255,255,255,0.08)', lockIcon: '#6E6A7C', lockText: '#8A85A0',
+    };
+    return {
+      dark: false,
+      bg: 'radial-gradient(110% 75% at 86% 6%,#F7E6CC,rgba(247,230,204,0) 55%),radial-gradient(100% 75% at 6% 14%,#F3E8FB,rgba(243,232,251,0) 52%),linear-gradient(160deg,#FAF6EE,#F4E4CC)',
+      lotus: '#3D3A44', lotusOp: '0.04', grainBlend: 'multiply',
+      text: '#3D3A44', sub: '#6B6770', faint: '#9A95A0',
+      chipBg: 'rgba(232,160,76,0.16)', chipText: '#8E591C', streakColor: '#C49A4C',
+      heroBg: 'linear-gradient(160deg,#FFFFFF,#FCF1E2)', heroBorder: '#F1E2C9', heroShadow: '0 10px 30px rgba(196,126,46,0.16)',
+      heroChip: '#8E591C', heroTitle: '#3D3A44', heroSub: '#6B6770', ringTrack: '#FBF1E0',
+      heroBtnBg: 'linear-gradient(180deg,#3A2D5C,#241A3E)', heroBtnBorder: 'none', heroBtnText: '#F2EEFA',
+      heroBtnShadow: '0 8px 22px rgba(36,26,62,0.32), inset 0 1px 0 rgba(255,255,255,0.14)',
+      sciBg: 'rgba(157,184,144,0.12)', sciBorder: 'rgba(157,184,144,0.26)', sciIconBg: 'rgba(157,184,144,0.22)', sciIcon: '#76916A', sciLabel: '#5E7B52',
+      peekBg: 'rgba(132,57,201,0.07)', peekBorder: 'rgba(132,57,201,0.28)', peekIcon: '#8439C9',
+      navBg: 'rgba(255,255,255,0.88)', navBorder: '#E7DDCD', navLocked: '#C2BCB0',
+      lockCardBg: 'rgba(255,255,255,0.5)', lockCardBorder: '#E7DDCD', lockIcon: '#B7B0A4', lockText: '#9A95A0',
+    };
+  }
+
+  begin = () => { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(8); };
+
+  renderVals() {
+    const T = this.THEME();
+    const dayDot = (n, st) => {
+      const base = 'width:38px; height:34px; border-radius:11px; display:flex; align-items:center; justify-content:center; font:500 12px \'Plus Jakarta Sans\'; flex:1;';
+      if (st === 'done') return base + 'background:rgba(232,160,76,0.9); color:#fff; box-shadow:0 3px 10px rgba(232,160,76,0.3);';
+      if (st === 'today') return base + 'background:transparent; color:#E8A04C; border:1.5px solid #E8A04C;';
+      return base + 'background:' + (T.dark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)') + '; color:' + T.faint + ';';
+    };
+    const days = [1, 2, 3, 4, 5, 6, 7].map((n) => ({
+      n: n === 1 || n === 2 ? '✓' : String(n),
+      style: dayDot(n, n < 3 ? 'done' : n === 3 ? 'today' : 'upcoming'),
+    }));
+
+    const lockBase = 'border-radius:18px; padding:15px 15px 14px; background:' + T.lockCardBg + '; border:1px solid ' + T.lockCardBorder + '; opacity:0.78;';
+    const locked = [
+      { name: 'Practice', icon: 'ph ph-pulse' },
+      { name: 'Learn', icon: 'ph ph-book-open' },
+      { name: 'Buddy', icon: 'ph ph-users-three' },
+      { name: 'Me', icon: 'ph ph-user' },
+    ].map((l) => ({ name: l.name, icon: l.icon, cardStyle: lockBase }));
+
+    return {
+      bg: T.bg, lotus: T.lotus, lotusOp: T.lotusOp, grainBlend: T.grainBlend,
+      text: T.text, sub: T.sub, faint: T.faint,
+      chipBg: T.chipBg, chipText: T.chipText, streakColor: T.streakColor,
+      days,
+      heroBg: T.heroBg, heroBorder: T.heroBorder, heroShadow: T.heroShadow,
+      heroChip: T.heroChip, heroTitle: T.heroTitle, heroSub: T.heroSub, ringTrack: T.ringTrack,
+      heroBtnBg: T.heroBtnBg, heroBtnBorder: T.heroBtnBorder, heroBtnText: T.heroBtnText, heroBtnShadow: T.heroBtnShadow, begin: this.begin,
+      sciBg: T.sciBg, sciBorder: T.sciBorder, sciIconBg: T.sciIconBg, sciIcon: T.sciIcon, sciLabel: T.sciLabel,
+      peekBg: T.peekBg, peekBorder: T.peekBorder, peekIcon: T.peekIcon,
+      locked, lockIcon: T.lockIcon, lockText: T.lockText,
+      navBg: T.navBg, navBorder: T.navBorder, navLocked: T.navLocked,
+    };
+  }
+}
+</script>
+</body>
+</html>

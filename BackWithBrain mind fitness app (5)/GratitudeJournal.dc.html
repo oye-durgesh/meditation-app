@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  .gj-scroll::-webkit-scrollbar { width:0; height:0; }
+  .gj-scroll { scrollbar-width:none; }
+  .gj-ta { width:100%; border:none; outline:none; resize:none; background:transparent; display:block; overflow:hidden; }
+  @keyframes gj_breathe { 0%,100%{ transform:translate(-50%,-50%) scale(0.84); opacity:0.45 } 50%{ transform:translate(-50%,-50%) scale(1.12); opacity:0.8 } }
+  @keyframes gj_openerIn { 0%{ opacity:0; transform:translateY(10px); filter:blur(4px) } 100%{ opacity:1; transform:translateY(0); filter:blur(0) } }
+  @keyframes gj_settle { 0%{ opacity:0; transform:translateY(-16px) scale(0.94); max-height:0; margin-bottom:0; padding-top:0; padding-bottom:0 } 55%{ opacity:1; transform:translateY(3px) scale(1.015) } 100%{ opacity:1; transform:translateY(0) scale(1); max-height:240px; margin-bottom:11px; padding-top:15px; padding-bottom:15px } }
+  @keyframes gj_savePop { 0%{ opacity:0; transform:translateX(-50%) translateY(8px) scale(.82) } 60%{ opacity:1; transform:translateX(-50%) translateY(0) scale(1.05) } 100%{ opacity:1; transform:translateX(-50%) translateY(0) scale(1) } }
+  @keyframes gj_plantGlow { 0%,100%{ transform:scale(1); filter:drop-shadow(0 0 0 rgba(157,184,144,0)) } 40%{ transform:scale(1.28); filter:drop-shadow(0 0 13px rgba(157,184,144,0.95)) } }
+  @keyframes gj_spark { 0%{ opacity:0; transform:translateY(4px) scale(.5) } 26%{ opacity:1 } 100%{ opacity:0; transform:translateY(-92px) scale(1.18) } }
+</style>
+</helmet>
+
+<div data-screen-label="Gratitude journal" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(20,14,34,0.4); background:{{ bg }}; font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <!-- breathing circle behind content -->
+  <div style="position:absolute; left:50%; top:50%; width:340px; height:340px; border-radius:50%; pointer-events:none; background:{{ breathBg }}; animation:gj_breathe 11s ease-in-out infinite;"></div>
+
+  <!-- lotus motif -->
+  <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:58%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:{{ lotusOp }}; pointer-events:none;" fill="none" stroke="{{ lotus }}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /><path d="M100,310 L100,40" /></svg>
+
+  <!-- grain -->
+  <div style="position:absolute; inset:0; pointer-events:none; opacity:0.05; mix-blend-mode:{{ grainBlend }}; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gjg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gjg)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <div class="gj-scroll" style="position:absolute; inset:0; overflow-y:auto; padding:52px 22px 120px; display:flex; flex-direction:column;">
+
+    <!-- header -->
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:22px;">
+      <i class="ph ph-caret-left" style="font-size:25px; color:{{ icon }}; cursor:pointer;"></i>
+      <div style="font:500 19px 'Fraunces',serif; color:{{ text }};">Gratitude</div>
+      <div style="font:500 13px 'Plus Jakarta Sans',sans-serif; color:{{ date }};">Wed · May 27</div>
+    </div>
+
+    <!-- rotating opener -->
+    <div style="font:400 22px/1.42 'Fraunces',serif; color:{{ openerColor }}; margin-bottom:20px; text-wrap:pretty; opacity:{{ openerOpacity }}; transform:{{ openerTransform }}; filter:{{ openerBlur }}; transition:opacity 1.1s cubic-bezier(0.22,0.61,0.36,1), transform 1.1s cubic-bezier(0.22,0.61,0.36,1), filter 1.1s ease;">{{ opener }}</div>
+
+    <!-- writing area -->
+    <div style="position:relative; border-radius:22px; padding:18px 18px 16px; background:{{ writeBg }}; border:1px solid {{ writeBorder }}; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:{{ writeGlow }}; transition:box-shadow .5s cubic-bezier(0.22,0.61,0.36,1), border-color .5s ease;">
+      <textarea class="gj-ta" placeholder="Write freely… even one line is enough." value="{{ draftText }}" onInput="{{ onType }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" ref="{{ taRef }}" style="min-height:{{ taMin }}; font:400 16px/1.7 'Plus Jakarta Sans',sans-serif; color:{{ text }}; caret-color:{{ caret }}; transition:min-height .42s cubic-bezier(0.22,0.61,0.36,1);"></textarea>
+      <div style="position:absolute; right:16px; bottom:12px; font:400 11.5px 'Plus Jakarta Sans',sans-serif; color:{{ faint }}; opacity:{{ countOp }}; transition:opacity .3s ease; pointer-events:none;">{{ wordCount }}</div>
+    </div>
+
+    <!-- sparks -->
+    <div style="margin-top:16px;">
+      <div style="font:400 12.5px 'Plus Jakarta Sans',sans-serif; color:{{ faint }}; margin-bottom:10px;">Stuck? Start with a spark</div>
+      <div style="display:flex; flex-wrap:wrap; gap:9px;">
+        <sc-for list="{{ sparks }}" as="s" hint-placeholder-count="3"><div onClick="{{ s.onClick }}" style="{{ s.style }}"><i class="ph ph-sparkle" style="font-size:13px; opacity:0.8;"></i>{{ s.label }}</div></sc-for>
+      </div>
+    </div>
+
+    <!-- gratitude garden -->
+    <div style="margin-top:30px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+        <i class="ph-fill ph-plant" style="font-size:17px; color:{{ plantColor }}; animation:{{ plantAnim }};"></i>
+        <div style="font:500 16px 'Fraunces',serif; color:{{ text }};">Your gratitude garden</div>
+      </div>
+      <sc-for list="{{ entries }}" as="e" hint-placeholder-count="3">
+        <div style="{{ e.style }}">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:7px;">
+            <span style="font:500 11px 'Plus Jakarta Sans',sans-serif; letter-spacing:0.04em; color:{{ e.dateColor }};">{{ e.date }}</span>
+            <i class="ph-fill ph-leaf" style="font-size:13px; color:{{ e.leafColor }};"></i>
+          </div>
+          <div style="font:400 13.5px/1.55 'Plus Jakarta Sans',sans-serif; color:{{ e.textColor }}; text-wrap:pretty;">{{ e.text }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- save particles -->
+  <sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; inset:0; pointer-events:none; z-index:40;">
+      <sc-for list="{{ particles }}" as="p" hint-placeholder-count="0"><div style="{{ p.style }}">{{ p.char }}</div></sc-for>
+    </div>
+  </sc-if>
+
+  <!-- bottom save bar -->
+  <div style="position:absolute; left:0; right:0; bottom:0; padding:14px 22px 30px; background:{{ barFade }}; pointer-events:none;">
+    <div onClick="{{ save }}" style="pointer-events:auto; height:54px; border-radius:999px; display:flex; align-items:center; justify-content:center; gap:9px; cursor:pointer; background:{{ saveBg }}; border:1px solid {{ saveBorder }}; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); color:{{ saveText }}; font:500 15.5px 'Plus Jakarta Sans',sans-serif; box-shadow:{{ saveGlow }}; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1);" style-active="transform:scale(0.97)">{{ saveLabel }} <span style="animation:{{ saveLeafAnim }}; display:inline-block;">🌱</span></div>
+  </div>
+
+  <!-- saved confirmation -->
+  <sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; left:50%; bottom:100px; z-index:45; display:flex; align-items:center; gap:7px; padding:11px 20px; border-radius:999px; background:{{ savedPillBg }}; color:{{ savedPillText }}; font:500 14px 'Plus Jakarta Sans',sans-serif; box-shadow:0 10px 30px rgba(36,26,62,0.34); animation:gj_savePop .5s cubic-bezier(0.34,1.56,0.64,1);">Saved 🌱</div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this._openers = [
+      "End your day soft. What\u2019s one thing that went right?",
+      "Before sleep \u2014 what\u2019s one small thing you\u2019re grateful for tonight?",
+      "No rush. What warmed you, even a little, today?",
+      "What\u2019s one moment from today you\u2019d want to keep?",
+      "Wind down. Who or what made today feel a bit lighter?",
+    ];
+    this.state = {
+      text: '',
+      focused: false,
+      openerIdx: Math.floor(Math.random() * this._openers.length),
+      saved: false,
+      particles: [],
+      plantPulse: false,
+      revealed: false,
+      entries: [
+        { id: 's1', date: 'TUE · MAY 26', text: 'The chai my mum made before the call. Small, but it held the whole morning together.' },
+        { id: 's2', date: 'MON · MAY 25', text: 'Finished the thing I\u2019d been dreading. Felt lighter all evening for it.' },
+        { id: 's3', date: 'SUN · MAY 24', text: 'A long walk with no phone. The sky did most of the talking.' },
+      ],
+      newId: null,
+    };
+  }
+
+  THEME() {
+    const dark = this.props.theme !== 'light';
+    if (dark) return {
+      dark: true,
+      bg: 'radial-gradient(78% 50% at 22% 10%,rgba(155,107,208,0.30),rgba(155,107,208,0) 60%),radial-gradient(66% 46% at 86% 20%,rgba(232,160,76,0.16),rgba(232,160,76,0) 62%),radial-gradient(60% 50% at 60% 96%,rgba(157,184,144,0.14),rgba(157,184,144,0) 60%),linear-gradient(165deg,#1A1726,#2E2440)',
+      breathBg: 'radial-gradient(circle,rgba(157,184,144,0.16),rgba(157,184,144,0.04) 45%,rgba(157,184,144,0) 70%)',
+      lotus: '#E8E5F0', lotusOp: '0.05', grainBlend: 'overlay',
+      text: '#E8E5F0', sub: '#A8A4B5', faint: 'rgba(232,229,240,0.46)', icon: 'rgba(232,229,240,0.72)',
+      date: '#A8BBA0', openerColor: '#E8E5F0', caret: '#9DB890',
+      writeBg: 'rgba(157,184,144,0.07)', writeBorder: 'rgba(157,184,144,0.20)',
+      writeRest: '0 6px 22px rgba(12,8,22,0.28), inset 0 1px 0 rgba(255,255,255,0.05)',
+      writeFocus: '0 0 0 1.5px rgba(157,184,144,0.5), 0 10px 34px rgba(157,184,144,0.30), inset 0 1px 0 rgba(255,255,255,0.07)',
+      sparkBg: 'rgba(157,184,144,0.10)', sparkBorder: 'rgba(157,184,144,0.26)', sparkText: '#C6D6BC',
+      plantColor: '#9DB890',
+      entryBg: 'rgba(157,184,144,0.09)', entryBorder: 'rgba(157,184,144,0.18)', entryDate: '#A8BBA0', entryLeaf: 'rgba(157,184,144,0.7)', entryText: '#D6D2E0',
+      barFade: 'linear-gradient(180deg,rgba(26,23,38,0) 0%,rgba(26,23,38,0.82) 38%,#221E30 100%)',
+      saveBg: 'rgba(157,184,144,0.18)', saveBorder: 'rgba(157,184,144,0.42)', saveText: '#EAF1E4',
+      saveGlow: '0 12px 32px rgba(157,184,144,0.32), inset 0 1px 0 rgba(255,255,255,0.18)',
+      savedPillBg: 'rgba(34,30,46,0.94)', savedPillText: '#E8E5F0',
+    };
+    return {
+      dark: false,
+      bg: 'radial-gradient(120% 78% at 86% 4%,#F7E6CC,rgba(247,230,204,0) 54%),radial-gradient(108% 78% at 6% 12%,#F1E8DA,rgba(241,232,218,0) 52%),radial-gradient(80% 60% at 64% 98%,rgba(157,184,144,0.18),rgba(157,184,144,0) 58%),linear-gradient(165deg,#FAF6EE,#F4E4CC)',
+      breathBg: 'radial-gradient(circle,rgba(157,184,144,0.18),rgba(157,184,144,0.05) 45%,rgba(157,184,144,0) 70%)',
+      lotus: '#3D3A44', lotusOp: '0.04', grainBlend: 'multiply',
+      text: '#3D3A44', sub: '#6B6770', faint: '#9A95A0', icon: '#6B6770',
+      date: '#9DB890', openerColor: '#3D3A44', caret: '#9DB890',
+      writeBg: 'rgba(255,255,255,0.78)', writeBorder: 'rgba(157,184,144,0.34)',
+      writeRest: '0 5px 18px rgba(36,26,62,0.07), inset 0 1px 0 rgba(255,255,255,0.6)',
+      writeFocus: '0 0 0 1.5px rgba(157,184,144,0.6), 0 10px 30px rgba(157,184,144,0.32), inset 0 1px 0 rgba(255,255,255,0.7)',
+      sparkBg: 'rgba(157,184,144,0.14)', sparkBorder: 'rgba(157,184,144,0.4)', sparkText: '#5E7850',
+      plantColor: '#7E9C70',
+      entryBg: 'rgba(255,255,255,0.66)', entryBorder: 'rgba(157,184,144,0.32)', entryDate: '#7E9C70', entryLeaf: 'rgba(157,184,144,0.85)', entryText: '#54515C',
+      barFade: 'linear-gradient(180deg,rgba(250,246,238,0) 0%,rgba(250,246,238,0.82) 38%,#F6E8D0 100%)',
+      saveBg: 'linear-gradient(180deg,#3A2D5C,#241A3E)', saveBorder: 'rgba(36,26,62,0.2)', saveText: '#F2EEFA',
+      saveGlow: '0 12px 28px rgba(36,26,62,0.32), inset 0 1px 0 rgba(255,255,255,0.14)',
+      savedPillBg: '#FFFFFF', savedPillText: '#3D3A44',
+    };
+  }
+
+  _grow = (el) => {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = Math.max(el.scrollHeight, 0) + 'px';
+  };
+
+  taRef = (el) => { this._ta = el; };
+
+  onType = (e) => { this.setState({ text: e.target.value }); this._grow(e.target); };
+  onFocus = () => this.setState({ focused: true });
+  onBlur = () => this.setState({ focused: false });
+
+  addSpark = (starter) => {
+    let t = this.state.text;
+    if (t && !/\s$/.test(t)) t += '\n';
+    t += starter;
+    this.setState({ text: t, focused: true });
+    if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(5);
+    requestAnimationFrame(() => { if (this._ta) { this._ta.focus(); this._grow(this._ta); this._ta.selectionStart = this._ta.selectionEnd = this._ta.value.length; } });
+  };
+
+  save = () => {
+    const body = this.state.text.trim() || 'A calm night. Grateful just to be winding down. \uD83C\uDF31';
+    const id = 'e' + Date.now();
+    const parts = Array.from({ length: 9 }).map(() => ({
+      char: Math.random() < 0.5 ? '\uD83C\uDF31' : '\u2726',
+      x: (12 + Math.random() * 76).toFixed(0),
+      s: (15 + Math.random() * 13).toFixed(0),
+      d: (Math.random() * 0.34).toFixed(2),
+      dur: (1.3 + Math.random() * 0.55).toFixed(2),
+    }));
+    if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([10, 28, 12]);
+    this.setState({
+      entries: [{ id, date: 'WED · MAY 27', text: body }].concat(this.state.entries),
+      newId: id,
+      text: '',
+      focused: false,
+      saved: true,
+      particles: parts,
+      plantPulse: true,
+    });
+    if (this._ta) { this._ta.style.height = 'auto'; }
+    clearTimeout(this._tSave); clearTimeout(this._tPlant);
+    this._tSave = setTimeout(() => this.setState({ saved: false }), 2100);
+    this._tPlant = setTimeout(() => this.setState({ plantPulse: false }), 1000);
+  };
+
+  componentDidMount() { this._tReveal = setTimeout(() => this.setState({ revealed: true }), 80); }
+  componentWillUnmount() { clearTimeout(this._tSave); clearTimeout(this._tPlant); clearTimeout(this._tReveal); }
+
+  renderVals() {
+    const T = this.THEME();
+    const grown = this.state.focused || this.state.text.length > 0;
+    const words = this.state.text.trim() ? this.state.text.trim().split(/\s+/).length : 0;
+
+    const sparkBase = 'display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:999px; font:400 13px \'Plus Jakarta Sans\',sans-serif; cursor:pointer; background:' + T.sparkBg + '; border:1px solid ' + T.sparkBorder + '; color:' + T.sparkText + '; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1), background .2s ease;';
+    const sparkDefs = [
+      { label: 'a small win', starter: 'A small win today \u2014 ' },
+      { label: 'someone kind', starter: 'I\u2019m grateful for ' },
+      { label: 'a quiet moment', starter: 'A quiet moment I noticed \u2014 ' },
+    ];
+    const sparks = sparkDefs.map((s) => ({ label: s.label, style: sparkBase, onClick: () => this.addSpark(s.starter) }));
+
+    const entryBase = 'border-radius:18px; padding:15px 16px; background:' + T.entryBg + '; border:1px solid ' + T.entryBorder + '; cursor:pointer; overflow:hidden; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1);';
+    const entries = this.state.entries.map((e) => ({
+      date: e.date, text: e.text,
+      dateColor: T.entryDate, leafColor: T.entryLeaf, textColor: T.entryText,
+      style: entryBase + 'margin-bottom:11px;' + (e.id === this.state.newId ? ' animation:gj_settle .85s cubic-bezier(0.22,0.61,0.36,1) both;' : ''),
+    }));
+
+    const particles = this.state.particles.map((p) => ({
+      char: p.char,
+      style: 'position:absolute; bottom:120px; left:' + p.x + '%; font-size:' + p.s + 'px; animation:gj_spark ' + p.dur + 's cubic-bezier(0.22,0.61,0.36,1) ' + p.d + 's both;',
+    }));
+
+    return {
+      bg: T.bg, breathBg: T.breathBg, lotus: T.lotus, lotusOp: T.lotusOp, grainBlend: T.grainBlend,
+      text: T.text, faint: T.faint, icon: T.icon, date: T.date,
+      opener: this._openers[this.state.openerIdx], openerColor: T.openerColor,
+      openerOpacity: this.state.revealed ? '1' : '0',
+      openerTransform: this.state.revealed ? 'translateY(0)' : 'translateY(10px)',
+      openerBlur: this.state.revealed ? 'blur(0)' : 'blur(4px)',
+
+      writeBg: T.writeBg, writeBorder: this.state.focused ? T.sparkBorder : T.writeBorder,
+      writeGlow: this.state.focused ? T.writeFocus : T.writeRest,
+      taMin: grown ? '156px' : '88px', caret: T.caret,
+      wordCount: words > 0 ? (words + (words === 1 ? ' word' : ' words')) : '',
+      countOp: words > 2 ? '1' : '0',
+      draftText: this.state.text, onType: this.onType, onFocus: this.onFocus, onBlur: this.onBlur, taRef: this.taRef,
+
+      sparks,
+      plantColor: T.plantColor,
+      plantAnim: this.state.plantPulse ? 'gj_plantGlow 1s cubic-bezier(0.34,1.56,0.64,1)' : 'none',
+      entries,
+
+      barFade: T.barFade, saveBg: T.saveBg, saveBorder: T.saveBorder, saveText: T.saveText, saveGlow: T.saveGlow,
+      saveLabel: 'Save tonight\u2019s reflection',
+      saveLeafAnim: this.state.plantPulse ? 'gj_plantGlow 1s cubic-bezier(0.34,1.56,0.64,1)' : 'none',
+      save: this.save,
+      saved: this.state.saved, particles,
+      savedPillBg: T.savedPillBg, savedPillText: T.savedPillText,
+    };
+  }
+}
+</script>
+</body>
+</html>

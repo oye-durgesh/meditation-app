@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; }
+  .bg-scroll::-webkit-scrollbar { width:0; }
+  .bg-scroll { scrollbar-width:none; }
+  @keyframes bg_rise { from{ opacity:0; transform:translateY(16px) } to{ opacity:1; transform:translateY(0) } }
+  @keyframes bg_navGlow { 0%,100%{ box-shadow:0 8px 24px rgba(132,57,201,0.5) } 50%{ box-shadow:0 8px 34px rgba(132,57,201,0.75) } }
+  @keyframes bg_dailyGlow { 0%,100%{ box-shadow:0 12px 34px rgba(132,57,201,0.28), inset 0 1px 0 rgba(255,255,255,0.14) } 50%{ box-shadow:0 12px 46px rgba(132,57,201,0.5), inset 0 1px 0 rgba(255,255,255,0.18) } }
+  @keyframes bg_breathe { 0%,100%{ transform:translate(-50%,-50%) scale(0.72); box-shadow:0 0 40px 6px rgba(155,107,208,0.35) } 50%{ transform:translate(-50%,-50%) scale(1.12); box-shadow:0 0 72px 16px rgba(155,107,208,0.6) } }
+  @keyframes bg_ring { 0%,100%{ transform:translate(-50%,-50%) scale(0.7); opacity:0.5 } 50%{ transform:translate(-50%,-50%) scale(1.16); opacity:1 } }
+  @keyframes bg_drift { 0%{ transform:translate(-120px,40px) } 25%{ transform:translate(60px,-30px) } 50%{ transform:translate(120px,50px) } 75%{ transform:translate(-40px,20px) } 100%{ transform:translate(-120px,40px) } }
+  @keyframes bg_dotpulse { 0%,100%{ transform:scale(0.85); opacity:0.85 } 50%{ transform:scale(1.15); opacity:1 } }
+  @keyframes bg_mazepulse { 0%,100%{ background:rgba(157,184,144,0.05) } 50%{ background:rgba(157,184,144,0.13) } }
+  @keyframes bg_plantpop { 0%{ transform:scale(0.4); opacity:0 } 60%{ transform:scale(1.12) } 100%{ transform:scale(1); opacity:1 } }
+  @keyframes bg_shimmer { 0%{ opacity:0; transform:scale(0.9) } 40%{ opacity:1 } 100%{ opacity:0; transform:scale(1.5) } }
+  @keyframes bg_fadeup { from{ opacity:0; transform:translateY(22px) } to{ opacity:1; transform:translateY(0) } }
+  @keyframes bg_distract { 0%{ opacity:0; transform:scale(0.6) } 30%{ opacity:0.7 } 70%{ opacity:0.7 } 100%{ opacity:0; transform:scale(1.1) } }
+</style>
+</helmet>
+
+<div data-screen-label="Brain games" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(12,8,22,0.45); background:radial-gradient(80% 55% at 20% 12%,rgba(155,107,208,0.32),rgba(155,107,208,0) 60%),radial-gradient(70% 50% at 86% 26%,rgba(201,168,106,0.16),rgba(201,168,106,0) 60%),linear-gradient(160deg,#1A1726,#2E2440); font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.045; pointer-events:none;" fill="none" stroke="#E8E5F0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+  <div style="position:absolute; inset:0; pointer-events:none; opacity:0.05; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='bgg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23bgg)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <!-- ═══════════ HUB ═══════════ -->
+  <sc-if value="{{ isHub }}" hint-placeholder-val="{{ true }}">
+    <div class="bg-scroll" style="position:absolute; inset:0; overflow-y:auto; padding:54px 20px 96px;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; animation:bg_rise .5s cubic-bezier(0.22,0.61,0.36,1) both;">
+        <div>
+          <div style="font:500 28px 'Fraunces',serif; color:#E8E5F0;">Brain games</div>
+          <div style="font:400 14px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:4px;">A few playful minutes to sharpen your mind 🧠</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; margin-top:4px;"><i class="ph-fill ph-plant" style="font-size:18px; color:#9DB890;"></i><span style="font:500 17px 'Fraunces',serif; color:#D9BC78;">{{ streak }}</span></div>
+      </div>
+      <div style="display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:5px 12px; border-radius:999px; background:rgba(157,184,144,0.16); border:1px solid rgba(157,184,144,0.28); animation:bg_rise .5s cubic-bezier(0.22,0.61,0.36,1) .06s both;"><i class="ph ph-check-circle" style="font-size:14px; color:#B5CCA8;"></i><span style="font:400 12px 'Plus Jakarta Sans'; color:#C2D6B6;">counts for your streak 🌱</span></div>
+
+      <!-- daily workout -->
+      <div onClick="{{ daily.onTap }}" style="margin-top:22px; position:relative; overflow:hidden; border-radius:24px; padding:22px; cursor:pointer; background:radial-gradient(120% 120% at 82% 0%,rgba(155,107,208,0.4),rgba(155,107,208,0) 60%),linear-gradient(155deg,#3A2D5C,#241A3E); border:1px solid rgba(184,160,224,0.3); animation:bg_dailyGlow 4.5s ease-in-out infinite, bg_rise .55s cubic-bezier(0.22,0.61,0.36,1) .12s both; transition:transform .14s ease;" style-active="transform:scale(0.98)">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span style="display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:rgba(255,255,255,0.14); font:500 10.5px 'Plus Jakarta Sans'; letter-spacing:0.04em; color:#E8D9F0;"><i class="ph-fill ph-sparkle" style="font-size:12px;"></i>DAILY BRAIN WORKOUT</span>
+          <span style="font:400 12px 'Plus Jakarta Sans'; color:#C7C3D2;">today</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px; margin-top:16px;">
+          <div style="flex:none; width:56px; height:56px; border-radius:18px; background:rgba(255,255,255,0.12); display:grid; place-items:center;"><i class="{{ daily.icon }}" style="font-size:28px; color:#E8D9F0;"></i></div>
+          <div style="flex:1;"><div style="font:500 21px 'Fraunces',serif; color:#F2EEFA;">{{ daily.title }}</div><div style="font:400 12.5px 'Plus Jakarta Sans'; color:#C7C3D2; margin-top:3px;">{{ daily.desc }}</div></div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:18px;">
+          <span style="font:400 12px 'Plus Jakarta Sans'; color:#C7C3D2;">Recommended for you · 2 min</span>
+          <span style="display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 18px; border-radius:999px; background:rgba(255,255,255,0.92); font:500 13px 'Plus Jakarta Sans'; color:#3A2D5C;"><i class="ph-fill ph-play" style="font-size:12px;"></i>Play</span>
+        </div>
+      </div>
+
+      <!-- groups -->
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+        <div style="margin-top:26px; animation:bg_rise .5s cubic-bezier(0.22,0.61,0.36,1) both;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+            <span style="width:8px; height:8px; border-radius:50%; background:{{ g.dot }};"></span>
+            <span style="font:500 16px 'Fraunces',serif; color:#E8E5F0;">{{ g.label }}</span>
+            <span style="font:400 12px 'Plus Jakarta Sans'; color:#8A85A0;">{{ g.sub }}</span>
+          </div>
+          <div class="bg-scroll" style="display:flex; gap:12px; overflow-x:auto; padding:2px 2px 6px; scroll-snap-type:x mandatory;">
+            <sc-for list="{{ g.cards }}" as="c" hint-placeholder-count="3">
+              <div onClick="{{ c.onTap }}" style="scroll-snap-align:start; flex:none; width:158px; position:relative; overflow:hidden; border-radius:16px; padding:15px; cursor:pointer; background:{{ c.bg }}; border:1px solid {{ c.border }}; transition:transform .14s ease;" style-active="transform:scale(0.97)">
+                <div style="position:absolute; inset:0; pointer-events:none; opacity:0.06; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='cg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cg)'/%3E%3C/svg%3E&quot;);"></div>
+                <div style="position:relative; width:100%; height:76px; border-radius:12px; background:{{ c.previewBg }}; display:grid; place-items:center; overflow:hidden;">{{ c.preview }}</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+                  <span style="font:500 15px 'Fraunces',serif; color:#E8E5F0;">{{ c.title }}</span>
+                  <span style="font:400 10.5px 'Plus Jakarta Sans'; color:{{ c.tag }}; padding:2px 8px; border-radius:999px; background:{{ c.tagBg }};">2 min</span>
+                </div>
+                <div style="font:400 11.5px/1.4 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:5px;">{{ c.desc }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- ═══════════ BOTTOM NAV with Brain Games center button ═══════════ -->
+    <div style="position:absolute; left:0; right:0; bottom:0; height:86px; background:rgba(22,20,30,0.74); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-top:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; padding:0 16px 14px;">
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C; cursor:pointer;"><i class="ph ph-pulse" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Practice</span></div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C; cursor:pointer;"><i class="ph ph-book-open" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Learn</span></div>
+      <div style="flex:none; display:flex; flex-direction:column; align-items:center; gap:5px; margin:0 8px;">
+        <button style="width:60px; height:60px; border-radius:50%; border:none; cursor:pointer; margin-top:-30px; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; animation:bg_navGlow 3.6s ease-in-out infinite; transition:transform .12s ease;" style-active="transform:scale(0.93)"><i class="ph ph-puzzle-piece" style="font-size:27px; color:#fff;"></i></button>
+        <span style="font:500 10.5px 'Plus Jakarta Sans'; color:#C4A9E8; margin-top:-2px;">Games</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C; cursor:pointer;"><i class="ph ph-users-three" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Buddy</span></div>
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C; cursor:pointer;"><i class="ph ph-user" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Me</span></div>
+    </div>
+  </sc-if>
+
+  <!-- ═══════════ GAME SCREEN ═══════════ -->
+  <sc-if value="{{ inGame }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; inset:0; background:{{ game.screenBg }};">
+      <div style="position:absolute; inset:0; pointer-events:none; opacity:0.05; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gsg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gsg)'/%3E%3C/svg%3E&quot;);"></div>
+
+      <!-- header -->
+      <div style="position:absolute; top:0; left:0; right:0; padding:52px 20px 0; display:flex; align-items:center; justify-content:space-between; z-index:5;">
+        <i onClick="{{ goHub }}" class="ph ph-caret-left" style="font-size:24px; color:rgba(232,229,240,0.8); cursor:pointer;"></i>
+        <span style="font:500 15px 'Fraunces',serif; color:#E8E5F0;">{{ game.title }}</span>
+        <span style="font:500 14px 'Plus Jakarta Sans'; color:{{ game.accentSoft }}; min-width:24px; text-align:right;">{{ timeLabel }}</span>
+      </div>
+
+      <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:96px 24px 40px;">
+        <div style="font:400 15px 'Plus Jakarta Sans'; color:#C7C3D2; text-align:center; margin-bottom:26px; min-height:20px;">{{ game.prompt }}</div>
+
+        <!-- BREATH PACER -->
+        <sc-if value="{{ game.isBreath }}" hint-placeholder-val="{{ false }}">
+          <div onPointerDown="{{ breathHold }}" onPointerUp="{{ breathRelease }}" style="position:relative; width:300px; height:300px; display:grid; place-items:center; touch-action:none; cursor:pointer;">
+            <div style="position:absolute; left:50%; top:50%; width:180px; height:180px; border-radius:50%; border:2px solid {{ breathRingColor }}; animation:bg_ring 8s ease-in-out infinite; box-shadow:0 0 24px {{ breathRingColor }};"></div>
+            <div style="position:absolute; left:50%; top:50%; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle,#C9A6F0,#8439C9); animation:bg_breathe 8s ease-in-out infinite;"></div>
+            <div style="position:relative; font:400 15px 'Fraunces',serif; color:#F2EEFA; z-index:2;">{{ breathPhase }}</div>
+          </div>
+          <div style="width:220px; height:6px; border-radius:999px; background:rgba(255,255,255,0.12); margin-top:34px; overflow:hidden;"><div style="height:100%; width:{{ syncPct }}; background:linear-gradient(90deg,#9B52D8,#C9A6F0); border-radius:999px; box-shadow:0 0 10px rgba(155,107,208,0.7); transition:width .3s ease;"></div></div>
+          <div style="font:400 12px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:10px;">Hold as it grows · release as it shrinks</div>
+        </sc-if>
+
+        <!-- FOCUS DOT -->
+        <sc-if value="{{ game.isFocus }}" hint-placeholder-val="{{ false }}">
+          <div onPointerDown="{{ focusStart }}" onPointerUp="{{ focusStop }}" onPointerLeave="{{ focusStop }}" style="position:relative; width:320px; height:340px; border-radius:24px; background:rgba(132,57,201,0.08); border:1px solid rgba(132,57,201,0.2); overflow:hidden; touch-action:none; cursor:pointer;">
+            <span style="position:absolute; top:40px; right:30px; width:26px; height:26px; border-radius:8px; background:rgba(255,255,255,0.12); animation:bg_distract 5s ease-in-out infinite;"></span>
+            <span style="position:absolute; bottom:60px; left:28px; width:20px; height:20px; border-radius:50%; background:rgba(255,255,255,0.1); animation:bg_distract 6.5s ease-in-out 1.5s infinite;"></span>
+            <span style="position:absolute; top:120px; left:40px; width:16px; height:16px; border-radius:4px; background:rgba(255,255,255,0.1); animation:bg_distract 5.8s ease-in-out 2.8s infinite;"></span>
+            <div style="position:absolute; left:50%; top:50%; width:180px; height:180px; margin:-90px 0 0 -90px; animation:bg_drift 11s ease-in-out infinite;"><div style="width:34px; height:34px; border-radius:50%; background:radial-gradient(circle,#E8D9F0,#9B52D8); box-shadow:0 0 22px rgba(155,107,208,0.8); animation:bg_dotpulse 3s ease-in-out infinite;"></div></div>
+          </div>
+          <div style="width:220px; height:6px; border-radius:999px; background:rgba(255,255,255,0.12); margin-top:26px; overflow:hidden;"><div style="height:100%; width:{{ focusPct }}; background:linear-gradient(90deg,#9B52D8,#C9A6F0); border-radius:999px; box-shadow:0 0 10px rgba(155,107,208,0.7); transition:width .25s ease;"></div></div>
+          <div style="font:400 12px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:10px;">Hold on the dot to hold your focus</div>
+        </sc-if>
+
+        <!-- COLOR CALM -->
+        <sc-if value="{{ game.isColor }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:24px;"><span style="font:400 13px 'Plus Jakarta Sans'; color:#A8A4B5;">Match this tone</span><span style="width:38px; height:38px; border-radius:12px; background:{{ colorTarget }}; box-shadow:0 0 16px {{ colorTarget }};"></span></div>
+          <div style="display:grid; grid-template-columns:repeat(3,88px); gap:12px;">
+            <sc-for list="{{ swatches }}" as="s" hint-placeholder-count="9">
+              <div onClick="{{ s.onTap }}" style="height:76px; border-radius:14px; cursor:pointer; background:{{ s.color }}; opacity:{{ s.opacity }}; border:2px solid {{ s.ring }}; box-shadow:{{ s.glow }}; transition:opacity .4s ease, box-shadow .3s ease, transform .12s ease;" style-active="transform:scale(0.95)"></div>
+            </sc-for>
+          </div>
+          <div style="width:220px; height:6px; border-radius:999px; background:rgba(255,255,255,0.12); margin-top:30px; overflow:hidden;"><div style="height:100%; width:{{ colorPct }}; background:linear-gradient(90deg,#9B52D8,#C9A6F0); border-radius:999px; transition:width .4s ease;"></div></div>
+        </sc-if>
+
+        <!-- PATTERN RECALL -->
+        <sc-if value="{{ game.isPattern }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid; grid-template-columns:repeat(3,84px); gap:14px;">
+            <sc-for list="{{ patternCells }}" as="p" hint-placeholder-count="9">
+              <div onClick="{{ p.onTap }}" style="height:84px; border-radius:16px; cursor:pointer; background:{{ p.bg }}; border:1px solid {{ p.border }}; box-shadow:{{ p.glow }}; transition:background .25s ease, box-shadow .25s ease, transform .1s ease;" style-active="transform:scale(0.95)"></div>
+            </sc-for>
+          </div>
+          <div style="font:400 13px 'Plus Jakarta Sans'; color:#C49A4C; margin-top:24px;">Round {{ patternRound }}</div>
+        </sc-if>
+
+        <!-- CARD PAIRS -->
+        <sc-if value="{{ game.isPairs }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid; grid-template-columns:repeat(4,68px); gap:11px;">
+            <sc-for list="{{ pairCards }}" as="pc" hint-placeholder-count="12">
+              <div onClick="{{ pc.onTap }}" style="height:84px; border-radius:13px; cursor:pointer; display:grid; place-items:center; background:{{ pc.bg }}; border:1px solid {{ pc.border }}; box-shadow:{{ pc.glow }}; transition:transform .18s ease, background .2s ease;" style-active="transform:scale(0.95)"><i class="{{ pc.icon }}" style="font-size:26px; color:{{ pc.iconColor }}; opacity:{{ pc.iconOpacity }};"></i></div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- SEQUENCE -->
+        <sc-if value="{{ game.isSequence }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; gap:12px; margin-bottom:34px; min-height:60px; align-items:center;">
+            <sc-for list="{{ seqDisplay }}" as="d" hint-placeholder-count="4">
+              <div style="width:54px; height:54px; border-radius:15px; display:grid; place-items:center; background:{{ d.bg }}; border:1px solid rgba(232,160,76,0.3); transition:all .3s ease;"><i class="{{ d.icon }}" style="font-size:26px; color:{{ d.color }};"></i></div>
+            </sc-for>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(4,70px); gap:12px;">
+            <sc-for list="{{ seqButtons }}" as="b" hint-placeholder-count="4">
+              <div onClick="{{ b.onTap }}" style="height:70px; border-radius:16px; cursor:pointer; display:grid; place-items:center; background:{{ b.bg }}; border:1px solid rgba(232,160,76,0.28); box-shadow:{{ b.glow }}; transition:transform .1s ease, box-shadow .2s ease;" style-active="transform:scale(0.94)"><i class="{{ b.icon }}" style="font-size:28px; color:#E8A04C;"></i></div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- ZEN TILES -->
+        <sc-if value="{{ game.isZen }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid; grid-template-columns:repeat(3,90px); grid-template-rows:repeat(3,90px); gap:8px; padding:10px; border-radius:20px; background:rgba(157,184,144,0.08); border:1px solid rgba(157,184,144,0.2);">
+            <sc-for list="{{ zenTiles }}" as="z" hint-placeholder-count="9">
+              <div onClick="{{ z.onTap }}" style="border-radius:14px; cursor:{{ z.cursor }}; background:{{ z.bg }}; display:grid; place-items:center; box-shadow:{{ z.glow }}; transition:transform .12s ease;" style-active="transform:scale(0.96)"><i class="{{ z.icon }}" style="font-size:30px; color:{{ z.iconColor }};"></i></div>
+            </sc-for>
+          </div>
+          <div style="font:400 12.5px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:20px;">Tap a tile next to the gap to slide it</div>
+        </sc-if>
+
+        <!-- FLOW CONNECT -->
+        <sc-if value="{{ game.isFlow }}" hint-placeholder-val="{{ false }}">
+          <div style="position:relative; width:300px; height:300px; border-radius:24px; background:rgba(157,184,144,0.06); border:1px solid rgba(157,184,144,0.2);">
+            <svg viewBox="0 0 300 300" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"><polyline points="{{ flowLine }}" fill="none" stroke="#9DB890" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(157,184,144,0.8));"></polyline></svg>
+            <sc-for list="{{ flowDots }}" as="fd" hint-placeholder-count="6">
+              <div onClick="{{ fd.onTap }}" style="position:absolute; left:{{ fd.x }}; top:{{ fd.y }}; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; cursor:pointer; display:grid; place-items:center; background:{{ fd.bg }}; border:2px solid {{ fd.border }}; box-shadow:{{ fd.glow }}; transition:all .2s ease;"><span style="font:500 13px 'Plus Jakarta Sans'; color:{{ fd.numColor }};">{{ fd.label }}</span></div>
+            </sc-for>
+          </div>
+          <div style="font:400 12.5px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:20px;">Tap the dots in order, 1 to 6</div>
+        </sc-if>
+
+        <!-- BREATHING MAZE -->
+        <sc-if value="{{ game.isMaze }}" hint-placeholder-val="{{ false }}">
+          <div style="position:relative; width:300px; height:300px; border-radius:20px; overflow:hidden; animation:bg_mazepulse 8s ease-in-out infinite; border:1px solid rgba(157,184,144,0.24);">
+            <sc-for list="{{ mazeWalls }}" as="w" hint-placeholder-count="10"><div style="position:absolute; left:{{ w.x }}; top:{{ w.y }}; width:{{ w.w }}; height:{{ w.h }}; border-radius:5px; background:rgba(157,184,144,0.28); box-shadow:0 0 10px rgba(157,184,144,0.25);"></div></sc-for>
+            <div style="position:absolute; right:8px; bottom:8px; width:44px; height:44px; border-radius:10px; background:radial-gradient(circle,rgba(157,184,144,0.5),rgba(157,184,144,0.15)); display:grid; place-items:center;"><i class="ph ph-flag" style="font-size:20px; color:#C2D6B6;"></i></div>
+            <div style="position:absolute; left:{{ mazeX }}; top:{{ mazeY }}; width:30px; height:30px; margin:5px; border-radius:50%; background:radial-gradient(circle,#D6E4CE,#9DB890); box-shadow:0 0 16px rgba(157,184,144,0.9); transition:left .18s ease, top .18s ease; animation:bg_dotpulse 4s ease-in-out infinite;"></div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,52px); grid-template-rows:repeat(2,44px); gap:8px; margin-top:20px;">
+            <div></div>
+            <div onClick="{{ mazeUp }}" style="border-radius:12px; background:rgba(157,184,144,0.16); border:1px solid rgba(157,184,144,0.28); display:grid; place-items:center; cursor:pointer;" style-active="transform:scale(0.94)"><i class="ph ph-caret-up" style="font-size:20px; color:#C2D6B6;"></i></div>
+            <div></div>
+            <div onClick="{{ mazeLeft }}" style="border-radius:12px; background:rgba(157,184,144,0.16); border:1px solid rgba(157,184,144,0.28); display:grid; place-items:center; cursor:pointer;" style-active="transform:scale(0.94)"><i class="ph ph-caret-left" style="font-size:20px; color:#C2D6B6;"></i></div>
+            <div onClick="{{ mazeDown }}" style="border-radius:12px; background:rgba(157,184,144,0.16); border:1px solid rgba(157,184,144,0.28); display:grid; place-items:center; cursor:pointer;" style-active="transform:scale(0.94)"><i class="ph ph-caret-down" style="font-size:20px; color:#C2D6B6;"></i></div>
+            <div onClick="{{ mazeRight }}" style="border-radius:12px; background:rgba(157,184,144,0.16); border:1px solid rgba(157,184,144,0.28); display:grid; place-items:center; cursor:pointer;" style-active="transform:scale(0.94)"><i class="ph ph-caret-right" style="font-size:20px; color:#C2D6B6;"></i></div>
+          </div>
+        </sc-if>
+
+      </div>
+
+      <!-- COMPLETION overlay -->
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px; background:radial-gradient(80% 60% at 50% 34%,rgba(155,107,208,0.28),rgba(155,107,208,0) 62%),rgba(20,16,28,0.86); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);">
+          <div style="position:relative; width:130px; height:130px; display:grid; place-items:center; animation:bg_plantpop .8s cubic-bezier(0.22,0.61,0.36,1) both;">
+            <div style="position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle,rgba(157,184,144,0.35),rgba(157,184,144,0) 70%);"></div>
+            <i class="ph-fill ph-plant" style="font-size:64px; color:#9DB890;"></i>
+            <i class="ph-fill ph-sparkle" style="position:absolute; top:6px; right:18px; font-size:20px; color:#D9BC78; animation:bg_shimmer 2.4s ease-in-out infinite;"></i>
+            <i class="ph-fill ph-sparkle" style="position:absolute; bottom:20px; left:14px; font-size:14px; color:#C9A6F0; animation:bg_shimmer 2.4s ease-in-out .8s infinite;"></i>
+          </div>
+          <div style="font:500 26px 'Fraunces',serif; color:#F2EEFA; margin-top:24px; text-align:center; animation:bg_fadeup .6s ease .15s both;">{{ game.doneLine }}</div>
+          <div style="display:inline-flex; align-items:center; gap:7px; margin-top:14px; padding:6px 14px; border-radius:999px; background:rgba(157,184,144,0.16); border:1px solid rgba(157,184,144,0.28); animation:bg_fadeup .6s ease .25s both;"><i class="ph-fill ph-plant" style="font-size:14px; color:#9DB890;"></i><span style="font:400 13px 'Plus Jakarta Sans'; color:#C2D6B6;">counts for your streak · now {{ streak }}</span></div>
+          <div style="display:flex; gap:12px; margin-top:36px; animation:bg_fadeup .6s ease .35s both;">
+            <button onClick="{{ playAgain }}" style="height:48px; padding:0 24px; border-radius:999px; border:1px solid rgba(255,255,255,0.24); background:rgba(255,255,255,0.1); color:#F2EEFA; font:500 14px 'Plus Jakarta Sans'; cursor:pointer; transition:transform .12s ease;" style-active="transform:scale(0.96)">Play again</button>
+            <button onClick="{{ goHub }}" style="height:48px; padding:0 26px; border-radius:999px; border:none; background:linear-gradient(180deg,#9B52D8,#7331B8); color:#fff; font:500 14px 'Plus Jakarta Sans'; box-shadow:0 8px 22px rgba(132,57,201,0.45); cursor:pointer; transition:transform .12s ease;" style-active="transform:scale(0.96)">Back to games</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'hub', streak: 12, done: false,
+    // breath
+    syncPct: 0, breathHolding: false, breathExpanding: true, breathPhase: 'breathe in',
+    // focus
+    focusPct: 0, focusHolding: false,
+    // color
+    colorTarget: '#9B7BD0', colorMatched: 0, swatchState: [],
+    // pattern
+    patternSeq: [], patternInput: 0, patternRound: 1, patternLit: -1, patternShowing: false,
+    // pairs
+    pairs: [], pairFlipped: [], pairLock: false, pairMatched: 0,
+    // sequence
+    seqSeq: [], seqInput: 0, seqShowing: true, seqShowIdx: -1,
+    // zen
+    zen: [], zenGap: 8,
+    // flow
+    flowNext: 1, flowConnected: [],
+    // maze
+    mazeR: 0, mazeC: 0,
+    timeLeft: 120,
+  };
+
+  ICONS = ['ph-fill ph-leaf','ph-fill ph-moon','ph-fill ph-sun','ph-fill ph-drop','ph-fill ph-star','ph-fill ph-heart'];
+  SEQ_ICONS = ['ph-fill ph-leaf','ph-fill ph-moon','ph-fill ph-sun','ph-fill ph-drop'];
+
+  componentDidMount() { this._tick = setInterval(() => this._onTick(), 1000); }
+  componentWillUnmount() { clearInterval(this._tick); if (this._anim) clearInterval(this._anim); if (this._to) clearTimeout(this._to); }
+
+  _haptic() { try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} }
+
+  _onTick() {
+    if (this.state.screen === 'hub' || this.state.done) return;
+    this.setState(s => {
+      const t = Math.max(0, s.timeLeft - 1);
+      return { timeLeft: t };
+    });
+  }
+
+  // ---------- navigation ----------
+  openGame = (key) => {
+    this._haptic();
+    if (this._anim) { clearInterval(this._anim); this._anim = null; }
+    const init = { screen: key, done: false, timeLeft: 120 };
+    if (key === 'breath') { Object.assign(init, { syncPct: 0, breathHolding: false, breathExpanding: true, breathPhase: 'breathe in' }); this._startBreath(); }
+    if (key === 'focus') { Object.assign(init, { focusPct: 0, focusHolding: false }); this._startFocus(); }
+    if (key === 'color') Object.assign(init, this._initColor());
+    if (key === 'pattern') { Object.assign(init, { patternSeq: [], patternInput: 0, patternRound: 1 }); this._to = setTimeout(() => this._patternNext(), 600); }
+    if (key === 'pairs') Object.assign(init, this._initPairs());
+    if (key === 'sequence') { Object.assign(init, { seqSeq: [], seqInput: 0 }); this._to = setTimeout(() => this._seqNext(), 500); }
+    if (key === 'zen') Object.assign(init, this._initZen());
+    if (key === 'flow') Object.assign(init, { flowNext: 1, flowConnected: [] });
+    if (key === 'maze') Object.assign(init, { mazeR: 0, mazeC: 0 });
+    this.setState(init);
+  };
+  goHub = () => { if (this._anim) { clearInterval(this._anim); this._anim = null; } this.setState({ screen: 'hub', done: false }); };
+  playAgain = () => this.openGame(this.state.screen);
+  _finish = () => { if (this._anim) { clearInterval(this._anim); this._anim = null; } this._haptic(); this.setState(s => ({ done: true, streak: s.streak })); };
+
+  // ---------- breath ----------
+  _startBreath() {
+    let phase = 0; // 0..1 across 4s each way
+    this._anim = setInterval(() => {
+      this.setState(s => {
+        if (s.screen !== 'breath' || s.done) return {};
+        // expanding for 4s, contracting 4s — infer from time using Date
+        const expanding = (Math.floor(Date.now() / 4000) % 2) === 0;
+        let sync = s.syncPct;
+        const good = (expanding && s.breathHolding) || (!expanding && !s.breathHolding);
+        sync = Math.max(0, Math.min(100, sync + (good ? 3.4 : -2)));
+        const doneNow = sync >= 100;
+        if (doneNow) this._to = setTimeout(this._finish, 200);
+        return { breathExpanding: expanding, breathPhase: expanding ? 'breathe in' : 'breathe out', syncPct: sync };
+      });
+    }, 250);
+  }
+  breathHold = () => { this._haptic(); this.setState({ breathHolding: true }); };
+  breathRelease = () => this.setState({ breathHolding: false });
+
+  // ---------- focus ----------
+  _startFocus() {
+    this._anim = setInterval(() => {
+      this.setState(s => {
+        if (s.screen !== 'focus' || s.done) return {};
+        let p = s.focusPct + (s.focusHolding ? 2.6 : -1.4);
+        p = Math.max(0, Math.min(100, p));
+        if (p >= 100) this._to = setTimeout(this._finish, 200);
+        return { focusPct: p };
+      });
+    }, 200);
+  }
+  focusStart = () => { this._haptic(); this.setState({ focusHolding: true }); };
+  focusStop = () => this.setState({ focusHolding: false });
+
+  // ---------- color ----------
+  _palette = ['#9B7BD0','#B49BDD','#8461B8','#A88FD0','#C9A6F0','#7A5BA8','#6F4E9E','#BCA6E6','#9E86C8'];
+  _initColor() {
+    const target = this._palette[Math.floor(Math.random() * 3)];
+    // pick 9 swatches, ensure 3 match target
+    const pool = this._palette.slice();
+    const swatches = [];
+    for (let i = 0; i < 9; i++) swatches.push({ color: pool[i % pool.length], matched: false, wrong: false, isTarget: false });
+    // set 3 to target
+    const idx = [0,4,7];
+    idx.forEach(i => { swatches[i].color = target; swatches[i].isTarget = true; });
+    // shuffle
+    for (let i = swatches.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [swatches[i],swatches[j]]=[swatches[j],swatches[i]]; }
+    return { colorTarget: target, swatchState: swatches, colorMatched: 0 };
+  }
+  tapSwatch = (i) => {
+    this.setState(s => {
+      const sw = s.swatchState.slice();
+      const c = sw[i]; if (!c || c.matched) return {};
+      if (c.isTarget) { sw[i] = Object.assign({}, c, { matched: true }); this._haptic();
+        const m = s.colorMatched + 1; if (m >= 3) this._to = setTimeout(this._finish, 400);
+        return { swatchState: sw, colorMatched: m };
+      } else { sw[i] = Object.assign({}, c, { wrong: true }); setTimeout(() => this.setState(st => { const a = st.swatchState.slice(); if (a[i]) a[i] = Object.assign({}, a[i], { wrong:false }); return { swatchState:a }; }), 400); return { swatchState: sw }; }
+    });
+  };
+
+  // ---------- pattern ----------
+  _patternNext() {
+    this.setState(s => {
+      const seq = s.patternSeq.concat([Math.floor(Math.random()*9)]);
+      this._playPattern(seq);
+      return { patternSeq: seq, patternInput: 0, patternShowing: true };
+    });
+  }
+  _playPattern(seq) {
+    let i = 0;
+    const step = () => {
+      if (i >= seq.length) { this.setState({ patternLit: -1, patternShowing: false }); return; }
+      this.setState({ patternLit: seq[i] }); this._haptic();
+      this._to = setTimeout(() => { this.setState({ patternLit: -1 }); this._to = setTimeout(step, 260); }, 520);
+      i++;
+    };
+    this._to = setTimeout(step, 400);
+  }
+  tapPattern = (i) => {
+    if (this.state.patternShowing) return;
+    this.setState(s => {
+      if (s.patternSeq[s.patternInput] === i) {
+        this._haptic();
+        const ni = s.patternInput + 1;
+        this.setState({ patternLit: i }); setTimeout(() => this.setState({ patternLit: -1 }), 180);
+        if (ni >= s.patternSeq.length) {
+          if (s.patternRound >= 4) { this._to = setTimeout(this._finish, 500); return { patternInput: ni }; }
+          this._to = setTimeout(() => this._patternNext(), 700);
+          return { patternInput: ni, patternRound: s.patternRound + 1 };
+        }
+        return { patternInput: ni };
+      } else {
+        // gentle miss: replay same round
+        this._to = setTimeout(() => this._playPattern(s.patternSeq), 500);
+        return { patternInput: 0, patternShowing: true };
+      }
+    });
+  };
+
+  // ---------- pairs ----------
+  _initPairs() {
+    let faces = [0,1,2,3,4,5,0,1,2,3,4,5];
+    for (let i = faces.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [faces[i],faces[j]]=[faces[j],faces[i]]; }
+    const pairs = faces.map(f => ({ face: f, flipped: false, matched: false }));
+    return { pairs, pairFlipped: [], pairLock: false, pairMatched: 0 };
+  }
+  tapPair = (i) => {
+    this.setState(s => {
+      if (s.pairLock) return {};
+      const cards = s.pairs.slice(); const c = cards[i];
+      if (!c || c.flipped || c.matched) return {};
+      cards[i] = Object.assign({}, c, { flipped: true }); this._haptic();
+      const fl = s.pairFlipped.concat([i]);
+      if (fl.length === 2) {
+        const [a,b] = fl;
+        if (cards[a].face === cards[b].face) {
+          cards[a] = Object.assign({}, cards[a], { matched: true });
+          cards[b] = Object.assign({}, cards[b], { matched: true });
+          const m = s.pairMatched + 1; if (m >= 6) this._to = setTimeout(this._finish, 500);
+          return { pairs: cards, pairFlipped: [], pairMatched: m };
+        } else {
+          this._to = setTimeout(() => this.setState(st => { const cc = st.pairs.slice(); cc[a]=Object.assign({},cc[a],{flipped:false}); cc[b]=Object.assign({},cc[b],{flipped:false}); return { pairs: cc, pairFlipped: [], pairLock:false }; }), 800);
+          return { pairs: cards, pairFlipped: fl, pairLock: true };
+        }
+      }
+      return { pairs: cards, pairFlipped: fl };
+    });
+  };
+
+  // ---------- sequence ----------
+  _seqNext() {
+    this.setState(s => {
+      const seq = s.seqSeq.concat([Math.floor(Math.random()*4)]);
+      this._playSeq(seq);
+      return { seqSeq: seq, seqInput: 0, seqShowing: true };
+    });
+  }
+  _playSeq(seq) {
+    let i = 0;
+    const step = () => {
+      if (i >= seq.length) { this.setState({ seqShowIdx: -1, seqShowing: false }); return; }
+      this.setState({ seqShowIdx: i }); this._haptic();
+      this._to = setTimeout(() => { this.setState({ seqShowIdx: -1 }); this._to = setTimeout(step, 240); }, 620);
+      i++;
+    };
+    this._to = setTimeout(step, 400);
+  }
+  tapSeq = (i) => {
+    if (this.state.seqShowing) return;
+    this.setState(s => {
+      if (s.seqSeq[s.seqInput] === i) {
+        this._haptic(); const ni = s.seqInput + 1;
+        if (ni >= s.seqSeq.length) {
+          if (s.seqSeq.length >= 4) { this._to = setTimeout(this._finish, 500); return { seqInput: ni }; }
+          this._to = setTimeout(() => this._seqNext(), 700); return { seqInput: ni };
+        }
+        return { seqInput: ni };
+      } else { this._to = setTimeout(() => this._playSeq(s.seqSeq), 500); return { seqInput: 0, seqShowing: true }; }
+    });
+  };
+
+  // ---------- zen tiles ----------
+  _initZen() {
+    // solved: 0..7 then gap(8). Shuffle with valid moves.
+    let arr = [0,1,2,3,4,5,6,7,8]; let gap = 8;
+    const moves = 40;
+    for (let m = 0; m < moves; m++) {
+      const nb = this._zenNeighbors(gap);
+      const pick = nb[Math.floor(Math.random()*nb.length)];
+      [arr[gap], arr[pick]] = [arr[pick], arr[gap]]; gap = pick;
+    }
+    return { zen: arr, zenGap: gap };
+  }
+  _zenNeighbors(i) { const r = Math.floor(i/3), c = i%3; const n=[]; if(r>0)n.push(i-3); if(r<2)n.push(i+3); if(c>0)n.push(i-1); if(c<2)n.push(i+1); return n; }
+  tapZen = (i) => {
+    this.setState(s => {
+      if (i === s.zenGap) return {};
+      if (this._zenNeighbors(s.zenGap).indexOf(i) === -1) return {};
+      const arr = s.zen.slice(); [arr[s.zenGap], arr[i]] = [arr[i], arr[s.zenGap]]; this._haptic();
+      const solved = arr.every((v, idx) => v === idx);
+      if (solved) this._to = setTimeout(this._finish, 400);
+      return { zen: arr, zenGap: i };
+    });
+  };
+
+  // ---------- flow ----------
+  _flowPts = [ {x:60,y:70},{x:230,y:55},{x:250,y:180},{x:150,y:230},{x:55,y:200},{x:150,y:130} ];
+  tapFlow = (i) => {
+    this.setState(s => {
+      if (i + 1 !== s.flowNext) return {};
+      this._haptic();
+      const conn = s.flowConnected.concat([i]);
+      if (conn.length >= 6) this._to = setTimeout(this._finish, 500);
+      return { flowConnected: conn, flowNext: s.flowNext + 1 };
+    });
+  };
+
+  // ---------- maze ----------
+  // 6x6 grid; walls defined; start top-left (0,0), exit bottom-right (5,5)
+  _mazeBlocked = { '0,2':1,'1,2':1,'2,0':1,'2,1':1,'2,2':1,'2,4':1,'3,4':1,'4,1':1,'4,2':1,'4,4':1,'0,4':1,'1,4':1 };
+  _mazeMove(dr, dc) {
+    this.setState(s => {
+      const nr = s.mazeR + dr, nc = s.mazeC + dc;
+      if (nr < 0 || nr > 5 || nc < 0 || nc > 5) return {};
+      if (this._mazeBlocked[nr + ',' + nc]) return {};
+      this._haptic();
+      if (nr === 5 && nc === 5) this._to = setTimeout(this._finish, 300);
+      return { mazeR: nr, mazeC: nc };
+    });
+  }
+  mazeUp = () => this._mazeMove(-1, 0);
+  mazeDown = () => this._mazeMove(1, 0);
+  mazeLeft = () => this._mazeMove(0, -1);
+  mazeRight = () => this._mazeMove(0, 1);
+
+  // ---------- data ----------
+  _gameMeta = {
+    breath:   { title:'Breath pacer', prompt:'Breathe with the orb.', doneLine:'Nicely synced 🌱', accent:'#9B52D8', accentSoft:'#C4A9E8', screenBg:'radial-gradient(80% 55% at 50% 30%,rgba(155,107,208,0.3),rgba(155,107,208,0) 60%),linear-gradient(160deg,#1A1726,#2E2440)' },
+    focus:    { title:'Focus dot', prompt:'Follow the dot. Let the rest go.', doneLine:'Steady focus 🌱', accent:'#9B52D8', accentSoft:'#C4A9E8', screenBg:'radial-gradient(80% 55% at 50% 34%,rgba(132,57,201,0.26),rgba(132,57,201,0) 60%),linear-gradient(160deg,#1A1726,#2E2440)' },
+    color:    { title:'Color calm', prompt:'Match the calm colors.', doneLine:'Beautifully matched 🌱', accent:'#9B52D8', accentSoft:'#C4A9E8', screenBg:'radial-gradient(80% 55% at 50% 30%,rgba(155,107,208,0.24),rgba(155,107,208,0) 60%),linear-gradient(160deg,#1A1726,#2E2440)' },
+    pattern:  { title:'Pattern recall', prompt:'Watch, then repeat.', doneLine:'Sharp memory 🌱', accent:'#E8A04C', accentSoft:'#E8C48C', screenBg:'radial-gradient(80% 55% at 50% 30%,rgba(232,160,76,0.22),rgba(232,160,76,0) 60%),linear-gradient(160deg,#1A1726,#2E2440)' },
+    pairs:    { title:'Card pairs', prompt:'Find the pairs.', doneLine:'All matched 🌱', accent:'#E8A04C', accentSoft:'#E8C48C', screenBg:'radial-gradient(80% 55% at 50% 30%,rgba(232,160,76,0.2),rgba(232,160,76,0) 60%),linear-gradient(160deg,#1A1726,#2E2440)' },
+    sequence: { title:'Sequence', prompt:'Remember the order.', doneLine:'Well recalled 🌱', accent:'#E8A04C', accentSoft:'#E8C48C', screenBg:'radial-gradient(80% 55% at 50% 30%,rgba(232,160,76,0.2),rgba(232,160,76,0) 60%),linear-gradient(160deg,#1A1726,#2E2440)' },
+    zen:      { title:'Zen tiles', prompt:'Slide the tiles into place.', doneLine:'Peacefully solved 🌱', accent:'#9DB890', accentSoft:'#C2D6B6', screenBg:'radial-gradient(80% 55% at 50% 30%,rgba(157,184,144,0.2),rgba(157,184,144,0) 60%),linear-gradient(160deg,#1A1726,#2E2440)' },
+    flow:     { title:'Flow connect', prompt:'Connect them in one flow.', doneLine:'Beautiful flow 🌱', accent:'#9DB890', accentSoft:'#C2D6B6', screenBg:'radial-gradient(80% 55% at 50% 30%,rgba(157,184,144,0.2),rgba(157,184,144,0) 60%),linear-gradient(160deg,#1A1726,#2E2440)' },
+    maze:     { title:'Breathing maze', prompt:'Find your way, breathe as you go.', doneLine:'Calmly through 🌱', accent:'#9DB890', accentSoft:'#C2D6B6', screenBg:'radial-gradient(80% 55% at 50% 30%,rgba(157,184,144,0.2),rgba(157,184,144,0) 60%),linear-gradient(160deg,#1A1726,#2E2440)' },
+  };
+
+  _miniPreview(kind, accent) {
+    const R = React.createElement;
+    if (kind === 'focus-orb') return R('div', { style:{ width:'26px', height:'26px', borderRadius:'50%', background:'radial-gradient(circle,#E8D9F0,'+accent+')', boxShadow:'0 0 14px '+accent } });
+    if (kind === 'focus-dot') return R('div', { style:{ position:'relative', width:'100%', height:'100%' } }, [
+      R('div',{key:1,style:{position:'absolute',left:'20%',top:'40%',width:'12px',height:'12px',borderRadius:'50%',background:accent,boxShadow:'0 0 10px '+accent}}),
+      R('div',{key:2,style:{position:'absolute',left:'60%',top:'25%',width:'6px',height:'6px',borderRadius:'50%',background:'rgba(255,255,255,0.25)'}}),
+      R('div',{key:3,style:{position:'absolute',left:'72%',top:'62%',width:'6px',height:'6px',borderRadius:'50%',background:'rgba(255,255,255,0.25)'}}),
+    ]);
+    if (kind === 'swatches') return R('div', { style:{ display:'flex', gap:'5px' } }, ['#8461B8','#B49BDD','#C9A6F0'].map((c,i)=>R('div',{key:i,style:{width:'16px',height:'26px',borderRadius:'6px',background:c}})));
+    if (kind === 'grid') return R('div', { style:{ display:'grid', gridTemplateColumns:'repeat(3,10px)', gap:'5px' } }, [0,1,2,3,4,5,6,7,8].map(i=>R('div',{key:i,style:{width:'10px',height:'10px',borderRadius:'3px',background:i===2||i===4?accent:'rgba(255,255,255,0.15)',boxShadow:i===2||i===4?'0 0 8px '+accent:'none'}})));
+    if (kind === 'cards') return R('div', { style:{ display:'grid', gridTemplateColumns:'repeat(3,13px)', gap:'5px' } }, [0,1,2,3,4,5].map(i=>R('div',{key:i,style:{width:'13px',height:'17px',borderRadius:'3px',background:i===1?'transparent':accent,border:i===1?'1px solid '+accent:'none',opacity:0.85}})));
+    if (kind === 'sequence') return R('div', { style:{ display:'flex', gap:'6px', alignItems:'center' } }, [0,1,2].map(i=>R('i',{key:i,className:this.SEQ_ICONS[i],style:{fontSize:'16px',color:accent,opacity:0.5+i*0.2}})));
+    if (kind === 'tiles') return R('div', { style:{ display:'grid', gridTemplateColumns:'repeat(3,12px)', gap:'3px' } }, [0,1,2,3,4,5,6,7,8].map(i=>R('div',{key:i,style:{width:'12px',height:'12px',borderRadius:'3px',background:i===8?'transparent':accent,opacity:i===8?0:0.7}})));
+    if (kind === 'flow') return R('svg',{viewBox:'0 0 60 40',style:{width:'56px',height:'38px'}},[
+      R('polyline',{key:'l',points:'8,30 30,10 52,26',fill:'none',stroke:accent,strokeWidth:2.5,strokeLinecap:'round',strokeLinejoin:'round'}),
+      R('circle',{key:'a',cx:8,cy:30,r:3.5,fill:accent}),R('circle',{key:'b',cx:30,cy:10,r:3.5,fill:accent}),R('circle',{key:'c',cx:52,cy:26,r:3.5,fill:accent}),
+    ]);
+    if (kind === 'maze') return R('svg',{viewBox:'0 0 44 40',style:{width:'44px',height:'38px'}},[
+      R('path',{key:'p',d:'M6 8 H30 M18 8 V30 M18 20 H38 M6 20 V32',stroke:'rgba(157,184,144,0.5)',strokeWidth:2.5,fill:'none',strokeLinecap:'round'}),
+      R('circle',{key:'d',cx:8,cy:12,r:3.5,fill:accent}),
+    ]);
+    return null;
+  }
+
+  renderVals() {
+    const R = React.createElement;
+    const S = this.state;
+    const isHub = S.screen === 'hub';
+    const inGame = !isHub;
+    const meta = this._gameMeta[S.screen] || {};
+
+    // hub data
+    const mk = (key, title, desc, kind) => {
+      const g = this._gameMeta[key];
+      const isP = ['breath','focus','color'].indexOf(key) >= 0;
+      const isM = ['pattern','pairs','sequence'].indexOf(key) >= 0;
+      const accent = g.accent;
+      const bg = isP ? 'rgba(132,57,201,0.12)' : isM ? 'rgba(232,160,76,0.12)' : 'rgba(157,184,144,0.12)';
+      const border = isP ? 'rgba(132,57,201,0.24)' : isM ? 'rgba(232,160,76,0.24)' : 'rgba(157,184,144,0.24)';
+      const previewBg = isP ? 'rgba(132,57,201,0.14)' : isM ? 'rgba(232,160,76,0.14)' : 'rgba(157,184,144,0.14)';
+      const tag = isP ? '#C4A9E8' : isM ? '#E8C48C' : '#C2D6B6';
+      const tagBg = isP ? 'rgba(132,57,201,0.2)' : isM ? 'rgba(232,160,76,0.2)' : 'rgba(157,184,144,0.2)';
+      return { title, desc, bg, border, previewBg, tag, tagBg, preview: this._miniPreview(kind, accent), onTap: () => this.openGame(key) };
+    };
+
+    const groups = [
+      { label:'Focus', sub:'attention & breath', dot:'#9B52D8', cards:[
+        mk('breath','Breath pacer','Match your breath to a gently moving orb','focus-orb'),
+        mk('focus','Focus dot','Follow the dot, ignore distractions','focus-dot'),
+        mk('color','Color calm','Match the soft colors','swatches'),
+      ]},
+      { label:'Memory', sub:'recall & sequence', dot:'#E8A04C', cards:[
+        mk('pattern','Pattern recall','Remember and repeat a soft light pattern','grid'),
+        mk('pairs','Card pairs','Find the matching pairs','cards'),
+        mk('sequence','Sequence','Recall the order','sequence'),
+      ]},
+      { label:'Mindful puzzles', sub:'calm & flow', dot:'#9DB890', cards:[
+        mk('zen','Zen tiles','A calm sliding tile puzzle','tiles'),
+        mk('flow','Flow connect','Connect the dots into one line','flow'),
+        mk('maze','Breathing maze','Solve a gentle maze at your own pace','maze'),
+      ]},
+    ];
+
+    const daily = { title:'Breath pacer', desc:'Today’s pick — settle in with a calm breath', icon:'ph-fill ph-wind', onTap: () => this.openGame('breath') };
+
+    const out = {
+      isHub, inGame, streak: S.streak, done: S.done,
+      groups, daily,
+      goHub: this.goHub, playAgain: this.playAgain,
+      game: Object.assign({}, meta, {
+        isBreath: S.screen==='breath', isFocus: S.screen==='focus', isColor: S.screen==='color',
+        isPattern: S.screen==='pattern', isPairs: S.screen==='pairs', isSequence: S.screen==='sequence',
+        isZen: S.screen==='zen', isFlow: S.screen==='flow', isMaze: S.screen==='maze',
+      }),
+      timeLabel: inGame ? (Math.floor(S.timeLeft/60) + ':' + String(S.timeLeft%60).padStart(2,'0')) : '',
+    };
+
+    // breath
+    out.syncPct = S.syncPct + '%';
+    out.breathPhase = S.breathPhase;
+    out.breathRingColor = S.syncPct > 60 ? 'rgba(155,107,208,0.9)' : 'rgba(155,107,208,0.4)';
+    out.breathHold = this.breathHold; out.breathRelease = this.breathRelease;
+
+    // focus
+    out.focusPct = S.focusPct + '%';
+    out.focusStart = this.focusStart; out.focusStop = this.focusStop;
+
+    // color
+    out.colorTarget = S.colorTarget; out.colorPct = Math.round((S.colorMatched/3)*100) + '%';
+    out.swatches = (S.swatchState||[]).map((c, i) => ({
+      color: c.color,
+      opacity: c.matched ? '0.25' : '1',
+      ring: c.matched ? '#9DB890' : c.wrong ? 'rgba(224,133,107,0.6)' : 'rgba(255,255,255,0.12)',
+      glow: c.matched ? '0 0 16px rgba(157,184,144,0.7)' : 'none',
+      onTap: () => this.tapSwatch(i),
+    }));
+
+    // pattern
+    out.patternRound = S.patternRound;
+    out.patternCells = Array.from({length:9}).map((_, i) => {
+      const lit = S.patternLit === i;
+      return { bg: lit ? 'rgba(232,160,76,0.85)' : 'rgba(232,160,76,0.1)', border: 'rgba(232,160,76,0.24)', glow: lit ? '0 0 22px rgba(232,160,76,0.8)' : 'none', onTap: () => this.tapPattern(i) };
+    });
+
+    // pairs
+    out.pairCards = (S.pairs||[]).map((c, i) => {
+      const show = c.flipped || c.matched;
+      return { bg: show ? 'rgba(232,160,76,0.18)' : 'rgba(255,255,255,0.06)', border: c.matched ? 'rgba(157,184,144,0.6)' : 'rgba(232,160,76,0.2)', glow: c.matched ? '0 0 14px rgba(157,184,144,0.6)' : 'none', icon: this.ICONS[c.face], iconColor: c.matched ? '#B5CCA8' : '#E8C48C', iconOpacity: show ? '1' : '0', onTap: () => this.tapPair(i) };
+    });
+
+    // sequence
+    out.seqDisplay = (S.seqSeq||[]).map((v, i) => ({ icon: this.SEQ_ICONS[v], bg: S.seqShowIdx === i ? 'rgba(232,160,76,0.85)' : 'rgba(232,160,76,0.1)', color: S.seqShowIdx === i ? '#3A2D5C' : 'rgba(232,160,76,0.5)' }));
+    out.seqButtons = this.SEQ_ICONS.map((ic, i) => ({ icon: ic, bg: 'rgba(232,160,76,0.1)', glow: 'none', onTap: () => this.tapSeq(i) }));
+
+    // zen
+    out.zenTiles = (S.zen||[]).map((v, i) => {
+      const isGap = v === 8;
+      const canMove = this._zenNeighbors(S.zenGap).indexOf(i) >= 0;
+      return { bg: isGap ? 'transparent' : 'rgba(157,184,144,0.22)', glow: isGap ? 'none' : '0 2px 8px rgba(12,8,22,0.3)', icon: isGap ? '' : this._zenIcon(v), iconColor:'#C2D6B6', cursor: canMove ? 'pointer' : 'default', onTap: () => this.tapZen(i) };
+    });
+
+    // flow
+    out.flowLine = (S.flowConnected||[]).map(i => this._flowPts[i].x + ',' + this._flowPts[i].y).join(' ');
+    out.flowDots = this._flowPts.map((p, i) => {
+      const connected = (S.flowConnected||[]).indexOf(i) >= 0;
+      const isNext = i + 1 === S.flowNext;
+      return { x: p.x+'px', y: p.y+'px', label: String(i+1), bg: connected ? 'rgba(157,184,144,0.5)' : 'rgba(157,184,144,0.12)', border: isNext ? '#C2D6B6' : 'rgba(157,184,144,0.4)', glow: isNext ? '0 0 16px rgba(157,184,144,0.8)' : 'none', numColor: connected ? '#F2EEFA' : '#C2D6B6', onTap: () => this.tapFlow(i) };
+    });
+
+    // maze
+    const cell = 46, pad = 4;
+    out.mazeX = (S.mazeC * cell + pad) + 'px';
+    out.mazeY = (S.mazeR * cell + pad) + 'px';
+    out.mazeWalls = Object.keys(this._mazeBlocked).map(k => { const [r,c] = k.split(',').map(Number); return { x:(c*cell)+'px', y:(r*cell)+'px', w:cell+'px', h:cell+'px' }; });
+    out.mazeUp = this.mazeUp; out.mazeDown = this.mazeDown; out.mazeLeft = this.mazeLeft; out.mazeRight = this.mazeRight;
+
+    return out;
+  }
+
+  _zenIcon(v) { const ic = ['ph-fill ph-leaf','ph-fill ph-flower-lotus','ph-fill ph-drop','ph-fill ph-moon','ph-fill ph-sun','ph-fill ph-star','ph-fill ph-heart','ph-fill ph-cloud']; return ic[v] || 'ph-fill ph-leaf'; }
+}
+</script>
+</body>
+</html>

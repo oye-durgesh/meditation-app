@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  @keyframes riseUp { from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes ringDraw { from{stroke-dashoffset:175.9} }
+  @keyframes goldBreathe { 0%{filter:drop-shadow(0 0 2px rgba(196,154,76,0.3))} 50%{filter:drop-shadow(0 0 8px rgba(196,154,76,0.65))} 100%{filter:drop-shadow(0 0 2px rgba(196,154,76,0.3))} }
+  @keyframes navGlow { 0%{box-shadow:0 8px 22px rgba(132,57,201,0.4)} 50%{box-shadow:0 8px 30px rgba(132,57,201,0.6)} 100%{box-shadow:0 8px 22px rgba(132,57,201,0.4)} }
+  [data-rm="true"] * { animation: none !important; transition: none !important; }
+</style>
+</helmet>
+
+<div data-rm="{{ rm }}" style="width:max-content; min-width:100%; min-height:100vh; box-sizing:border-box; padding:48px; background:#e7e5df; font-family:'Plus Jakarta Sans',sans-serif;">
+  <div style="display:flex; gap:48px; align-items:flex-start;">
+
+    <!-- ░░░░░░░░░░ V1 — MORNING ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px; letter-spacing:0.02em;">v1 · morning · 6am–12pm</div>
+      <div data-screen-label="Home — morning" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(36,26,62,0.22); background:radial-gradient(120% 80% at 88% 6%,#F7E6CC 0%,rgba(247,230,204,0) 55%),radial-gradient(110% 80% at 6% 14%,#F3E8FB 0%,rgba(243,232,251,0) 52%),linear-gradient(160deg,#FAF6EE,#F4E4CC);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.04;" fill="none" stroke="#3D3A44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='ga'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ga)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; padding:54px 20px 96px; display:flex; flex-direction:column;">
+          <!-- header -->
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .05s both;">
+            <i class="ph ph-airplane-tilt" style="font-size:22px; color:#9A95A0;"></i>
+            <div style="text-align:center;"><div style="font:400 13px 'Fraunces',serif; color:#6B6770;">Good morning,</div><div style="font:500 21px/1.1 'Fraunces',serif; color:#3D3A44; margin-top:2px;">Durgesh</div></div>
+            <div style="display:flex; align-items:center; gap:6px;"><i class="ph-fill ph-plant" style="font-size:18px; color:#9DB890;"></i><span style="font:500 17px 'Fraunces',serif; color:#C49A4C;">12</span></div>
+          </div>
+
+          <!-- calendar -->
+          <div style="background:#FFFFFF; border:1px solid #E7DDCD; border-radius:18px; box-shadow:0 4px 16px rgba(36,26,62,0.06); padding:14px 16px; margin-bottom:14px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .12s both;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span style="font:500 14.5px 'Fraunces',serif; color:#3D3A44;">Today's plan</span><span style="font:400 13px 'Plus Jakarta Sans'; color:#8439C9; cursor:pointer;">+ add</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0;"><div style="width:3px; height:30px; border-radius:2px; background:#8439C9;"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#3D3A44;">Daily Detox</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:1px;">15 min</div></div><span style="display:inline-flex; align-items:center; gap:3px; padding:3px 9px; border-radius:999px; background:rgba(132,57,201,0.10); color:#6B2BA8; font:500 10.5px 'Plus Jakarta Sans';"><i class="ph ph-check" style="font-size:11px;"></i>synced</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0; border-top:1px solid #F0E9DC;"><div style="width:3px; height:30px; border-radius:2px; background:#9DB890;"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#3D3A44;">Gratitude</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:1px;">3 min</div></div><span style="font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0;">anytime</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0; border-top:1px solid #F0E9DC;"><div style="width:3px; height:30px; border-radius:2px; background:#5B7FB8;"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#3D3A44;">Sleep journey</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:1px;">8 min</div></div><span style="font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0;">tonight</span></div>
+          </div>
+
+          <!-- smart banner -->
+          <div style="padding:11px 16px; border-radius:14px; background:rgba(132,57,201,0.08); border:1px solid rgba(132,57,201,0.14); margin-bottom:16px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .2s both;"><span style="font:400 13.5px 'Plus Jakarta Sans'; color:#6B2BA8;">Good morning. Your mind's reset is ready 🌱</span></div>
+
+          <!-- HERO -->
+          <div style="position:relative; overflow:hidden; border-radius:24px; padding:22px; margin-bottom:14px; background:linear-gradient(160deg,#FFFFFF,#F7F0FB); border:1px solid #E9DCF4; box-shadow:0 10px 30px rgba(132,57,201,0.12); animation:riseUp .6s cubic-bezier(0.22,0.61,0.36,1) .28s both;">
+            <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gh'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gh)'/%3E%3C/svg%3E&quot;);"></div>
+            <div style="position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+              <div style="flex:1;"><span style="display:inline-block; padding:4px 11px; border-radius:999px; background:rgba(132,57,201,0.10); color:#6B2BA8; font:500 11px 'Plus Jakarta Sans'; letter-spacing:0.02em;">today's session</span><div style="font:500 24px/1.15 'Fraunces',serif; color:#3D3A44; margin:12px 0 5px;">Daily Detox</div><div style="font:400 13px 'Plus Jakarta Sans'; color:#6B6770;">15 min · after morning chai</div></div>
+              <div style="position:relative; width:68px; height:68px; flex:none; display:grid; place-items:center;"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="28" fill="none" stroke="#F1E8FB" stroke-width="5" /><circle cx="34" cy="34" r="28" fill="none" stroke="#8439C9" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="173" transform="rotate(-90 34 34)" /></svg><i class="ph ph-sparkle" style="position:absolute; font-size:25px; color:#8439C9;"></i></div>
+            </div>
+            <button style="position:relative; width:100%; height:50px; margin-top:18px; border:none; border-radius:999px; cursor:pointer; background:linear-gradient(180deg,#3A2D5C,#241A3E); color:#F2EEFA; font:500 15px 'Plus Jakarta Sans'; box-shadow:0 8px 22px rgba(36,26,62,0.32), inset 0 1px 0 rgba(255,255,255,0.14); transition:transform .12s ease;" style-active="transform:scale(0.96)">Begin</button>
+            <div style="text-align:center; font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:11px;">No time? A 60-sec reset keeps your streak.</div>
+          </div>
+
+          <!-- observation -->
+          <div style="display:flex; align-items:center; gap:12px; padding:13px 15px; border-radius:16px; background:rgba(157,184,144,0.12); border:1px solid rgba(157,184,144,0.28); margin-bottom:14px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .38s both;"><div style="width:38px; height:38px; border-radius:12px; flex:none; background:rgba(157,184,144,0.22); display:grid; place-items:center;"><i class="ph ph-tree" style="font-size:21px; color:#76916A;"></i></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#3D3A44;">Watch a tree for 2 min. Phone down.</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#76916A; margin-top:2px;">counts for streak</div></div></div>
+
+          <!-- buddy -->
+          <div style="display:flex; align-items:center; gap:9px; padding:0 4px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .44s both;"><div style="width:24px; height:24px; border-radius:50%; flex:none; background:linear-gradient(135deg,#E0856B,#C47E2E); display:grid; place-items:center; font:500 11px 'Plus Jakarta Sans'; color:#fff;">R</div><span style="flex:1; font:400 13px 'Plus Jakarta Sans'; color:#6B6770;">Rahul hasn't practiced today</span><span style="font:500 13px 'Plus Jakarta Sans'; color:#8439C9; cursor:pointer;">poke</span></div>
+        </div>
+
+        <!-- nav -->
+        <div style="position:absolute; left:0; right:0; bottom:0; height:80px; background:rgba(255,255,255,0.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-top:1px solid #E7DDCD; display:flex; align-items:center; padding:0 16px 14px;">
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-pulse" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Practice</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-book-open" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Learn</span></div>
+          <div style="flex:none; display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 8px;"><button style="width:60px; height:60px; border-radius:50%; border:none; cursor:pointer; margin-top:-26px; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; box-shadow:0 8px 22px rgba(132,57,201,0.4); animation:navGlow 4s ease-in-out infinite; transition:transform .12s ease;" style-active="transform:scale(0.94)"><i class="ph ph-puzzle-piece" style="font-size:26px; color:#fff;"></i></button><span style="font:500 10px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:-2px;">Games</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-users-three" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Buddy</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-user" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Me</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░░░░░░░░ V2 — AFTERNOON ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px; letter-spacing:0.02em;">v2 · afternoon · 12–6pm</div>
+      <div data-screen-label="Home — afternoon" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(36,26,62,0.22); background:radial-gradient(120% 80% at 86% 6%,#F6D9BE 0%,rgba(246,217,190,0) 55%),radial-gradient(110% 80% at 8% 16%,#F7E2D4 0%,rgba(247,226,212,0) 52%),linear-gradient(160deg,#FBF4EC,#F2D9C4);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.04;" fill="none" stroke="#3D3A44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gb'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gb)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; padding:54px 20px 96px; display:flex; flex-direction:column;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .05s both;">
+            <i class="ph ph-airplane-tilt" style="font-size:22px; color:#9A95A0;"></i>
+            <div style="text-align:center;"><div style="font:400 13px 'Fraunces',serif; color:#6B6770;">Good afternoon,</div><div style="font:500 21px/1.1 'Fraunces',serif; color:#3D3A44; margin-top:2px;">Durgesh</div></div>
+            <div style="display:flex; align-items:center; gap:6px;"><i class="ph-fill ph-plant" style="font-size:18px; color:#9DB890;"></i><span style="font:500 17px 'Fraunces',serif; color:#C49A4C;">12</span></div>
+          </div>
+
+          <div style="background:#FFFDF9; border:1px solid #EDDFCB; border-radius:18px; box-shadow:0 4px 16px rgba(36,26,62,0.06); padding:14px 16px; margin-bottom:14px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .12s both;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span style="font:500 14.5px 'Fraunces',serif; color:#3D3A44;">Today's plan</span><span style="font:400 13px 'Plus Jakarta Sans'; color:#8439C9; cursor:pointer;">+ add</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0;"><div style="width:3px; height:30px; border-radius:2px; background:#8439C9;"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#9A95A0; text-decoration:line-through;">Daily Detox</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#9DB890; margin-top:1px;">done · 9:12 am</div></div><span style="display:inline-flex; align-items:center; gap:3px; padding:3px 9px; border-radius:999px; background:rgba(157,184,144,0.16); color:#5E7B52; font:500 10.5px 'Plus Jakarta Sans';"><i class="ph ph-check" style="font-size:11px;"></i>done</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0; border-top:1px solid #F2EADD;"><div style="width:3px; height:30px; border-radius:2px; background:#9DB890;"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#3D3A44;">Gratitude</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:1px;">3 min</div></div><span style="font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0;">anytime</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0; border-top:1px solid #F2EADD;"><div style="width:3px; height:30px; border-radius:2px; background:#5B7FB8;"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#3D3A44;">Sleep journey</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:1px;">8 min</div></div><span style="font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0;">tonight</span></div>
+          </div>
+
+          <div style="padding:11px 16px; border-radius:14px; background:rgba(232,160,76,0.12); border:1px solid rgba(232,160,76,0.22); margin-bottom:16px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .2s both;"><span style="font:400 13.5px 'Plus Jakarta Sans'; color:#8E591C;">Afternoon dip? A 2-minute reset helps.</span></div>
+
+          <div style="position:relative; overflow:hidden; border-radius:24px; padding:22px; margin-bottom:14px; background:linear-gradient(160deg,#FFFFFF,#FCF1E2); border:1px solid #F1E2C9; box-shadow:0 10px 30px rgba(196,126,46,0.13); animation:riseUp .6s cubic-bezier(0.22,0.61,0.36,1) .28s both;">
+            <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gh2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gh2)'/%3E%3C/svg%3E&quot;);"></div>
+            <div style="position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+              <div style="flex:1;"><span style="display:inline-block; padding:4px 11px; border-radius:999px; background:rgba(232,160,76,0.16); color:#8E591C; font:500 11px 'Plus Jakarta Sans'; letter-spacing:0.02em;">quick reset</span><div style="font:500 24px/1.15 'Fraunces',serif; color:#3D3A44; margin:12px 0 5px;">Afternoon reset</div><div style="font:400 13px 'Plus Jakarta Sans'; color:#6B6770;">2 min · between meetings</div></div>
+              <div style="position:relative; width:68px; height:68px; flex:none; display:grid; place-items:center;"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="28" fill="none" stroke="#FBF1E0" stroke-width="5" /><circle cx="34" cy="34" r="28" fill="none" stroke="#E8A04C" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="173" transform="rotate(-90 34 34)" /></svg><i class="ph ph-wind" style="position:absolute; font-size:25px; color:#C47E2E;"></i></div>
+            </div>
+            <button style="position:relative; width:100%; height:50px; margin-top:18px; border:none; border-radius:999px; cursor:pointer; background:linear-gradient(180deg,#3A2D5C,#241A3E); color:#F2EEFA; font:500 15px 'Plus Jakarta Sans'; box-shadow:0 8px 22px rgba(36,26,62,0.32), inset 0 1px 0 rgba(255,255,255,0.14); transition:transform .12s ease;" style-active="transform:scale(0.96)">Begin</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; padding:13px 15px; border-radius:16px; background:rgba(157,184,144,0.12); border:1px solid rgba(157,184,144,0.28); margin-bottom:14px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .38s both;"><div style="width:38px; height:38px; border-radius:12px; flex:none; background:rgba(157,184,144,0.22); display:grid; place-items:center;"><i class="ph ph-tree" style="font-size:21px; color:#76916A;"></i></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#3D3A44;">Watch a tree for 2 min. Phone down.</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#76916A; margin-top:2px;">counts for streak</div></div></div>
+
+          <div style="display:flex; align-items:center; gap:9px; padding:0 4px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .44s both;"><div style="width:24px; height:24px; border-radius:50%; flex:none; background:linear-gradient(135deg,#E0856B,#C47E2E); display:grid; place-items:center; font:500 11px 'Plus Jakarta Sans'; color:#fff;">R</div><span style="flex:1; font:400 13px 'Plus Jakarta Sans'; color:#6B6770;">Rahul hasn't practiced today</span><span style="font:500 13px 'Plus Jakarta Sans'; color:#8439C9; cursor:pointer;">poke</span></div>
+        </div>
+
+        <div style="position:absolute; left:0; right:0; bottom:0; height:80px; background:rgba(255,255,255,0.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-top:1px solid #EDDFCB; display:flex; align-items:center; padding:0 16px 14px;">
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-pulse" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Practice</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-book-open" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Learn</span></div>
+          <div style="flex:none; display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 8px;"><button style="width:60px; height:60px; border-radius:50%; border:none; cursor:pointer; margin-top:-26px; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; box-shadow:0 8px 22px rgba(132,57,201,0.4); animation:navGlow 4s ease-in-out infinite; transition:transform .12s ease;" style-active="transform:scale(0.94)"><i class="ph ph-puzzle-piece" style="font-size:26px; color:#fff;"></i></button><span style="font:500 10px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:-2px;">Games</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-users-three" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Buddy</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-user" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Me</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░░░░░░░░ V3 — EVENING ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px; letter-spacing:0.02em;">v3 · evening · 6–9pm</div>
+      <div data-screen-label="Home — evening" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(20,14,34,0.32); background:radial-gradient(120% 80% at 84% 6%,#5A4A6E 0%,rgba(90,74,110,0) 55%),radial-gradient(110% 80% at 8% 18%,#3E3454 0%,rgba(62,52,84,0) 52%),linear-gradient(160deg,#2E2640,#4A3A5E);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.045;" fill="none" stroke="#E8E5F0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.045; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gc'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gc)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; padding:54px 20px 96px; display:flex; flex-direction:column;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .05s both;">
+            <i class="ph ph-airplane-tilt" style="font-size:22px; color:#A8A4B5;"></i>
+            <div style="text-align:center;"><div style="font:400 13px 'Fraunces',serif; color:#A8A4B5;">Good evening,</div><div style="font:500 21px/1.1 'Fraunces',serif; color:#E8E5F0; margin-top:2px;">Durgesh</div></div>
+            <div style="display:flex; align-items:center; gap:6px;"><i class="ph-fill ph-plant" style="font-size:18px; color:#9DB890;"></i><span style="font:500 17px 'Fraunces',serif; color:#D9BC78;">12</span></div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:18px; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 8px 28px rgba(20,14,34,0.25); padding:14px 16px; margin-bottom:14px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .12s both;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span style="font:500 14.5px 'Fraunces',serif; color:#E8E5F0;">Today's plan</span><span style="font:400 13px 'Plus Jakarta Sans'; color:#C4A9E8; cursor:pointer;">+ add</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0;"><div style="width:3px; height:30px; border-radius:2px; background:#9DB890; box-shadow:0 0 8px rgba(157,184,144,0.5);"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#E8E5F0;">Gratitude</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:1px;">3 min · ready now</div></div><span style="display:inline-flex; align-items:center; gap:3px; padding:3px 9px; border-radius:999px; background:rgba(157,184,144,0.2); color:#C2D6B6; font:500 10.5px 'Plus Jakarta Sans';">up next</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0; border-top:1px solid rgba(255,255,255,0.08);"><div style="width:3px; height:30px; border-radius:2px; background:#5B7FB8;"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#E8E5F0;">Sleep journey</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:1px;">8 min</div></div><span style="font:400 11.5px 'Plus Jakarta Sans'; color:#A8A4B5;">soon</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0; border-top:1px solid rgba(255,255,255,0.08);"><div style="width:3px; height:30px; border-radius:2px; background:#8439C9;"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#A8A4B5; text-decoration:line-through;">Daily Detox</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#9DB890; margin-top:1px;">done</div></div><span style="font:400 11.5px 'Plus Jakarta Sans'; color:#6E6A7C;">✓</span></div>
+          </div>
+
+          <div style="padding:11px 16px; border-radius:14px; background:rgba(157,184,144,0.14); border:1px solid rgba(157,184,144,0.26); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); margin-bottom:16px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .2s both;"><span style="font:400 13.5px 'Plus Jakarta Sans'; color:#D6E4CE;">Winding down soon? Your sleep journey is ready 🌙</span></div>
+
+          <div style="position:relative; overflow:hidden; border-radius:24px; padding:22px; margin-bottom:14px; background:rgba(157,184,144,0.14); border:1px solid rgba(157,184,144,0.30); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); box-shadow:0 10px 34px rgba(91,127,184,0.22), inset 0 1px 0 rgba(255,255,255,0.12); animation:riseUp .6s cubic-bezier(0.22,0.61,0.36,1) .28s both;">
+            <div style="position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+              <div style="flex:1;"><span style="display:inline-block; padding:4px 11px; border-radius:999px; background:rgba(255,255,255,0.14); color:#D6E4CE; font:500 11px 'Plus Jakarta Sans'; letter-spacing:0.02em;">winding down</span><div style="font:500 24px/1.15 'Fraunces',serif; color:#E8E5F0; margin:12px 0 5px;">Sleep journey</div><div style="font:400 13px 'Plus Jakarta Sans'; color:#C7C3D2;">unlocks your wind-down</div></div>
+              <div style="position:relative; width:68px; height:68px; flex:none; display:grid; place-items:center;"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="28" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="5" /><circle cx="34" cy="34" r="28" fill="none" stroke="#9DB890" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="132" transform="rotate(-90 34 34)" /></svg><i class="ph ph-moon-stars" style="position:absolute; font-size:25px; color:#C2D6B6;"></i></div>
+            </div>
+            <button style="position:relative; width:100%; height:50px; margin-top:18px; border:1px solid rgba(255,255,255,0.28); border-radius:999px; cursor:pointer; background:rgba(255,255,255,0.14); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:#F2EEFA; font:500 15px 'Plus Jakarta Sans'; box-shadow:0 8px 24px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25); transition:transform .12s ease;" style-active="transform:scale(0.96)">Begin</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; padding:13px 15px; border-radius:16px; background:rgba(157,184,144,0.12); border:1px solid rgba(157,184,144,0.24); margin-bottom:14px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .38s both;"><div style="width:38px; height:38px; border-radius:12px; flex:none; background:rgba(157,184,144,0.20); display:grid; place-items:center;"><i class="ph ph-tree" style="font-size:21px; color:#B5CCA8;"></i></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#E8E5F0;">Watch a tree for 2 min. Phone down.</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#B5CCA8; margin-top:2px;">counts for streak</div></div></div>
+
+          <div style="display:flex; align-items:center; gap:9px; padding:0 4px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .44s both;"><div style="width:24px; height:24px; border-radius:50%; flex:none; background:linear-gradient(135deg,#E0856B,#C47E2E); display:grid; place-items:center; font:500 11px 'Plus Jakarta Sans'; color:#fff;">R</div><span style="flex:1; font:400 13px 'Plus Jakarta Sans'; color:#A8A4B5;">Rahul finished his wind-down</span><span style="font:500 13px 'Plus Jakarta Sans'; color:#C4A9E8; cursor:pointer;">cheer</span></div>
+        </div>
+
+        <div style="position:absolute; left:0; right:0; bottom:0; height:80px; background:rgba(46,38,64,0.72); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-top:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; padding:0 16px 14px;">
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#8A85A0;"><i class="ph ph-pulse" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Practice</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#8A85A0;"><i class="ph ph-book-open" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Learn</span></div>
+          <div style="flex:none; display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 8px;"><button style="width:60px; height:60px; border-radius:50%; border:none; cursor:pointer; margin-top:-26px; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; box-shadow:0 8px 24px rgba(132,57,201,0.5); animation:navGlow 4s ease-in-out infinite; transition:transform .12s ease;" style-active="transform:scale(0.94)"><i class="ph ph-puzzle-piece" style="font-size:26px; color:#fff;"></i></button><span style="font:500 10px 'Plus Jakarta Sans'; color:#8A85A0; margin-top:-2px;">Games</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#8A85A0;"><i class="ph ph-users-three" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Buddy</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#8A85A0;"><i class="ph ph-user" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Me</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░░░░░░░░ V4 — NIGHT ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px; letter-spacing:0.02em;">v4 · night · 9pm onwards</div>
+      <div data-screen-label="Home — night" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(12,8,22,0.45); background:radial-gradient(80% 55% at 22% 14%,rgba(155,107,208,0.34) 0%,rgba(155,107,208,0) 60%),radial-gradient(70% 50% at 84% 30%,rgba(201,168,106,0.18) 0%,rgba(201,168,106,0) 60%),linear-gradient(160deg,#1A1726,#2E2440);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.045;" fill="none" stroke="#E8E5F0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.045; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gd)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; padding:54px 20px 96px; display:flex; flex-direction:column;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .05s both;">
+            <i class="ph ph-airplane-tilt" style="font-size:22px; color:#6E6A7C;"></i>
+            <div style="text-align:center;"><div style="font:400 13px 'Fraunces',serif; color:#A8A4B5;">Good night,</div><div style="font:500 21px/1.1 'Fraunces',serif; color:#E8E5F0; margin-top:2px;">Durgesh</div></div>
+            <div style="display:flex; align-items:center; gap:6px;"><i class="ph-fill ph-plant" style="font-size:18px; color:#9DB890; animation:goldBreathe 4.5s ease-in-out infinite;"></i><span style="font:500 17px 'Fraunces',serif; color:#D9BC78; animation:goldBreathe 4.5s ease-in-out infinite;">12</span></div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:18px; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); padding:14px 16px; margin-bottom:14px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .12s both;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span style="font:500 14.5px 'Fraunces',serif; color:#E8E5F0;">Today's plan</span><span style="font:400 13px 'Plus Jakarta Sans'; color:#B8A0E0; cursor:pointer;">+ add</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0;"><div style="width:3px; height:30px; border-radius:2px; background:#9DB890; box-shadow:0 0 8px rgba(157,184,144,0.5);"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#E8E5F0;">Gratitude</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:1px;">1 line · before sleep</div></div><span style="display:inline-flex; align-items:center; gap:3px; padding:3px 9px; border-radius:999px; background:rgba(157,184,144,0.2); color:#C2D6B6; font:500 10.5px 'Plus Jakarta Sans';">now</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0; border-top:1px solid rgba(255,255,255,0.07);"><div style="width:3px; height:30px; border-radius:2px; background:#5B7FB8; box-shadow:0 0 8px rgba(91,127,184,0.5);"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#E8E5F0;">Sleep journey</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:1px;">tonight's session</div></div><span style="font:400 11.5px 'Plus Jakarta Sans'; color:#A8A4B5;">ready</span></div>
+            <div style="display:flex; align-items:center; gap:11px; padding:9px 0; border-top:1px solid rgba(255,255,255,0.07);"><div style="width:3px; height:30px; border-radius:2px; background:#8439C9;"></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#A8A4B5; text-decoration:line-through;">Daily Detox</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#9DB890; margin-top:1px;">done</div></div><span style="font:400 11.5px 'Plus Jakarta Sans'; color:#6E6A7C;">✓</span></div>
+          </div>
+
+          <div style="padding:11px 16px; border-radius:14px; background:rgba(168,143,208,0.16); border:1px solid rgba(184,160,224,0.28); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); margin-bottom:16px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .2s both;"><span style="font:400 13.5px 'Plus Jakarta Sans'; color:#D7C8EC;">Before sleep — one line of gratitude?</span></div>
+
+          <div style="position:relative; overflow:hidden; border-radius:24px; padding:22px; margin-bottom:14px; background:rgba(141,163,196,0.16); border:1px solid rgba(141,163,196,0.32); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); box-shadow:0 12px 38px rgba(91,127,184,0.28), inset 0 1px 0 rgba(255,255,255,0.14); animation:riseUp .6s cubic-bezier(0.22,0.61,0.36,1) .28s both;">
+            <div style="position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+              <div style="flex:1;"><span style="display:inline-block; padding:4px 11px; border-radius:999px; background:rgba(255,255,255,0.14); color:#C8D6E8; font:500 11px 'Plus Jakarta Sans'; letter-spacing:0.02em;">tonight</span><div style="font:500 23px/1.18 'Fraunces',serif; color:#E8E5F0; margin:12px 0 5px;">Tonight's sleep journey</div><div style="font:400 13px 'Plus Jakarta Sans'; color:#C7C3D2;">gratitude → wind-down → sleep</div></div>
+              <div style="position:relative; width:68px; height:68px; flex:none; display:grid; place-items:center;"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="28" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="5" /><circle cx="34" cy="34" r="28" fill="none" stroke="#8DA3C4" stroke-width="5" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="100" transform="rotate(-90 34 34)" /></svg><i class="ph-fill ph-moon-stars" style="position:absolute; font-size:25px; color:#B7C8E0;"></i></div>
+            </div>
+            <button style="position:relative; width:100%; height:50px; margin-top:18px; border:1px solid rgba(255,255,255,0.28); border-radius:999px; cursor:pointer; background:rgba(255,255,255,0.13); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:#F2EEFA; font:500 15px 'Plus Jakarta Sans'; box-shadow:0 8px 24px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.25); transition:transform .12s ease;" style-active="transform:scale(0.96)">Begin</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; padding:13px 15px; border-radius:16px; background:rgba(157,184,144,0.10); border:1px solid rgba(157,184,144,0.22); margin-bottom:14px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .38s both;"><div style="width:38px; height:38px; border-radius:12px; flex:none; background:rgba(157,184,144,0.18); display:grid; place-items:center;"><i class="ph ph-moon" style="font-size:21px; color:#B5CCA8;"></i></div><div style="flex:1;"><div style="font:400 13.5px 'Plus Jakarta Sans'; color:#E8E5F0;">Name one thing that went right today.</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:#B5CCA8; margin-top:2px;">counts for streak</div></div></div>
+
+          <div style="display:flex; align-items:center; gap:9px; padding:0 4px; animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .44s both;"><div style="width:24px; height:24px; border-radius:50%; flex:none; background:linear-gradient(135deg,#6B4A8E,#4A3A5E); display:grid; place-items:center; font:500 11px 'Plus Jakarta Sans'; color:#E8E5F0;">R</div><span style="flex:1; font:400 13px 'Plus Jakarta Sans'; color:#A8A4B5;">Rahul is winding down too</span><span style="font:500 13px 'Plus Jakarta Sans'; color:#B8A0E0; cursor:pointer;">poke</span></div>
+        </div>
+
+        <div style="position:absolute; left:0; right:0; bottom:0; height:80px; background:rgba(22,20,30,0.72); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-top:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; padding:0 16px 14px;">
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C;"><i class="ph ph-pulse" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Practice</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C;"><i class="ph ph-book-open" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Learn</span></div>
+          <div style="flex:none; display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 8px;"><button style="width:60px; height:60px; border-radius:50%; border:none; cursor:pointer; margin-top:-26px; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; box-shadow:0 8px 26px rgba(132,57,201,0.55); animation:navGlow 4s ease-in-out infinite; transition:transform .12s ease;" style-active="transform:scale(0.94)"><i class="ph ph-puzzle-piece" style="font-size:26px; color:#fff;"></i></button><span style="font:500 10px 'Plus Jakarta Sans'; color:#8A85A0; margin-top:-2px;">Games</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C;"><i class="ph ph-users-three" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Buddy</span></div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C;"><i class="ph ph-user" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Me</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1800,&quot;height&quot;:980},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { rm: this.props.reduceMotion ? 'true' : 'false' };
+  }
+}
+</script>
+</body>
+</html>

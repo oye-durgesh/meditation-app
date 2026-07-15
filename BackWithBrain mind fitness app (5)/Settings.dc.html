@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  @keyframes se_slideIn { from{ opacity:0; transform:translateX(22px) } to{ opacity:1; transform:translateX(0) } }
+  @keyframes se_rowIn { from{ opacity:0; transform:translateY(10px) } to{ opacity:1; transform:translateY(0) } }
+  .se-scroll::-webkit-scrollbar { width:0; }
+  .se-scroll { scrollbar-width:none; }
+</style>
+</helmet>
+
+<div data-screen-label="Settings" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; background:{{ bg }}; font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:{{ grainBlend }}; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='seg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23seg)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <div class="se-scroll" key="{{ screenKey }}" style="position:absolute; inset:0; overflow-y:auto; padding:54px 20px 40px; animation:se_slideIn .4s cubic-bezier(0.22,0.61,0.36,1) both;">
+
+    <!-- header -->
+    <div style="display:flex; align-items:center; gap:11px; margin-bottom:22px;">
+      <i class="ph ph-caret-left" style="font-size:24px; color:{{ icon }}; cursor:pointer;"></i>
+      <div style="font:500 26px 'Fraunces',serif; color:{{ text }};">{{ heading }}</div>
+    </div>
+
+    <!-- ===== LIST ===== -->
+    <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex; flex-direction:column; gap:22px;">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+          <div>
+            <div style="font:500 12px 'Plus Jakarta Sans'; letter-spacing:0.05em; color:{{ faint }}; margin:0 4px 10px;">{{ g.label }}</div>
+            <div style="border-radius:18px; overflow:hidden; background:{{ cardBg }}; border:1px solid {{ cardBorder }};">
+              <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+                <div style="{{ r.rowStyle }}" style-active="background:{{ rowPress }}">
+                  <div style="{{ r.iconWrap }}"><i class="{{ r.icon }}" style="font-size:18px; color:{{ r.iconColor }};"></i></div>
+                  <div style="flex:1;"><div style="font:500 14.5px 'Plus Jakarta Sans'; color:{{ text }};">{{ r.title }}</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:{{ faint }}; margin-top:1px;">{{ r.note }}</div></div>
+                  <i class="ph ph-caret-right" style="font-size:16px; color:{{ chevron }};"></i>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== THEME ===== -->
+    <sc-if value="{{ isTheme }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; flex-direction:column; gap:13px;">
+        <sc-for list="{{ themeOpts }}" as="t" hint-placeholder-count="3">
+          <div style="{{ t.cardStyle }}">
+            <div style="{{ t.preview }}"></div>
+            <div style="flex:1;"><div style="display:flex; align-items:center; gap:8px;"><span style="font:500 16px 'Fraunces',serif; color:{{ text }};">{{ t.name }}</span><sc-if value="{{ t.recommended }}" hint-placeholder-val="{{ false }}"><span style="font:500 10px 'Plus Jakarta Sans'; letter-spacing:0.04em; padding:2px 8px; border-radius:999px; background:rgba(157,184,144,0.2); color:{{ sageText }};">RECOMMENDED</span></sc-if></div><div style="font:400 12.5px 'Plus Jakarta Sans'; color:{{ sub }}; margin-top:3px;">{{ t.note }}</div></div>
+            <div style="{{ t.radio }}"><sc-if value="{{ t.selected }}" hint-placeholder-val="{{ false }}"><div style="width:11px; height:11px; border-radius:50%; background:{{ radioFill }};"></div></sc-if></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== QUIET HOURS ===== -->
+    <sc-if value="{{ isQuiet }}" hint-placeholder-val="{{ false }}">
+      <div style="font:400 13.5px/1.6 'Plus Jakarta Sans'; color:{{ sub }}; margin-bottom:18px; text-wrap:pretty;">Notifications pause overnight so your evenings stay calm. We'll never wake you.</div>
+      <div style="border-radius:18px; overflow:hidden; background:{{ cardBg }}; border:1px solid {{ cardBorder }};">
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid {{ divider }};"><span style="font:500 14.5px 'Plus Jakarta Sans'; color:{{ text }};">Do not disturb from</span><div style="padding:8px 16px; border-radius:12px; background:{{ pickerBg }}; font:500 15px 'Plus Jakarta Sans'; color:{{ pickerText }};">10:00 pm</div></div>
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 18px;"><span style="font:500 14.5px 'Plus Jakarta Sans'; color:{{ text }};">to</span><div style="padding:8px 16px; border-radius:12px; background:{{ pickerBg }}; font:500 15px 'Plus Jakarta Sans'; color:{{ pickerText }};">7:00 am</div></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; margin-top:16px; padding:0 4px;"><i class="ph ph-moon-stars" style="font-size:15px; color:{{ purpleIcon }};"></i><span style="font:400 12.5px 'Plus Jakarta Sans'; color:{{ faint }};">Quiet hours are on every night</span></div>
+    </sc-if>
+
+    <!-- ===== CALENDAR SYNC ===== -->
+    <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
+      <div style="font:400 13.5px/1.6 'Plus Jakarta Sans'; color:{{ sub }}; margin-bottom:18px; text-wrap:pretty;">Sync your practice to your calendar so your few minutes are protected like any other meeting.</div>
+      <div style="display:flex; flex-direction:column; gap:11px;">
+        <sc-for list="{{ calendars }}" as="c" hint-placeholder-count="3">
+          <div style="display:flex; align-items:center; gap:13px; padding:15px 17px; border-radius:16px; background:{{ cardBg }}; border:1px solid {{ cardBorder }};">
+            <div style="{{ c.iconWrap }}"><i class="{{ c.icon }}" style="font-size:19px; color:{{ c.iconColor }};"></i></div>
+            <div style="flex:1;"><div style="font:500 14.5px 'Plus Jakarta Sans'; color:{{ text }};">{{ c.name }}</div><sc-if value="{{ c.synced }}" hint-placeholder-val="{{ false }}"><div style="display:flex; align-items:center; gap:5px; margin-top:2px;"><i class="ph-fill ph-check-circle" style="font-size:12px; color:{{ sageText }};"></i><span style="font:400 11.5px 'Plus Jakarta Sans'; color:{{ sageText }};">Synced</span></div></sc-if></div>
+            <div style="{{ c.toggle }}"><div style="{{ c.knob }}"></div></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== NOTIFICATIONS ===== -->
+    <sc-if value="{{ isNotifs }}" hint-placeholder-val="{{ false }}">
+      <div style="border-radius:18px; overflow:hidden; background:{{ cardBg }}; border:1px solid {{ cardBorder }};">
+        <sc-for list="{{ notifToggles }}" as="n" hint-placeholder-count="4">
+          <div style="{{ n.rowStyle }}">
+            <div style="flex:1;"><div style="font:500 14.5px 'Plus Jakarta Sans'; color:{{ text }};">{{ n.title }}</div><div style="font:400 11.5px 'Plus Jakarta Sans'; color:{{ faint }}; margin-top:2px;">{{ n.note }}</div></div>
+            <div style="{{ n.toggle }}"><div style="{{ n.knob }}"></div></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== PRIVACY ===== -->
+    <sc-if value="{{ isPrivacy }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; padding:8px 6px 0;">
+        <div style="width:72px; height:72px; border-radius:22px; display:grid; place-items:center; background:rgba(157,184,144,0.18); margin-bottom:18px;"><i class="ph ph-shield-check" style="font-size:36px; color:{{ sageText }};"></i></div>
+        <div style="font:400 21px/1.35 'Fraunces',serif; color:{{ text }}; text-wrap:pretty;">Your mind is your own</div>
+      </div>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:12px;">
+        <div style="padding:16px 18px; border-radius:16px; background:{{ cardBg }}; border:1px solid {{ cardBorder }};"><div style="font:500 14px 'Plus Jakarta Sans'; color:{{ text }}; margin-bottom:5px;">Private to you</div><div style="font:400 13px/1.55 'Plus Jakarta Sans'; color:{{ sub }};">Your mood and practice data is yours alone. We never sell it, and nobody at your company can see it.</div></div>
+        <div style="padding:16px 18px; border-radius:16px; background:{{ cardBg }}; border:1px solid {{ cardBorder }};"><div style="font:500 14px 'Plus Jakarta Sans'; color:{{ text }}; margin-bottom:5px;">What your company sees</div><div style="font:400 13px/1.55 'Plus Jakarta Sans'; color:{{ sub }};">Only anonymous, aggregate participation — like "62% of the team practised this week." Never your individual data.</div></div>
+      </div>
+      <div style="text-align:center; margin-top:20px;"><span style="font:500 13.5px 'Plus Jakarta Sans'; color:{{ purpleIcon }}; cursor:pointer; border-bottom:1px solid {{ linkUnderline }}; padding-bottom:2px;">Read our privacy promise</span></div>
+    </sc-if>
+
+    <!-- ===== ACCOUNT ===== -->
+    <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; align-items:center; gap:15px; padding:18px; border-radius:18px; background:{{ cardBg }}; border:1px solid {{ cardBorder }}; margin-bottom:18px;">
+        <div style="width:58px; height:58px; border-radius:50%; flex:none; background:linear-gradient(140deg,#9B6BD0,#6E2BB0); display:grid; place-items:center;"><span style="font:400 26px 'Fraunces',serif; color:#F0E4FB;">A</span></div>
+        <div style="flex:1;"><div style="font:500 17px 'Fraunces',serif; color:{{ text }};">Aanya Sharma</div><div style="font:400 12.5px 'Plus Jakarta Sans'; color:{{ faint }}; margin-top:2px;">aanya@company.com</div></div>
+        <i class="ph ph-pencil-simple" style="font-size:18px; color:{{ chevron }}; cursor:pointer;"></i>
+      </div>
+      <div style="border-radius:18px; overflow:hidden; background:{{ cardBg }}; border:1px solid {{ cardBorder }}; margin-bottom:18px;">
+        <sc-for list="{{ accountRows }}" as="a" hint-placeholder-count="3">
+          <div style="{{ a.rowStyle }}"><div style="{{ a.iconWrap }}"><i class="{{ a.icon }}" style="font-size:18px; color:{{ a.iconColor }};"></i></div><div style="flex:1; font:500 14.5px 'Plus Jakarta Sans'; color:{{ text }};">{{ a.title }}</div><i class="ph ph-caret-right" style="font-size:16px; color:{{ chevron }};"></i></div>
+        </sc-for>
+      </div>
+      <div style="height:52px; border-radius:999px; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; background:{{ signOutBg }}; border:1px solid {{ signOutBorder }}; color:{{ signOutText }}; font:500 15px 'Plus Jakarta Sans';" style-active="transform:scale(0.98)"><i class="ph ph-sign-out" style="font-size:17px;"></i>Sign out</div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;screen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;list&quot;,&quot;theme&quot;,&quot;quiet&quot;,&quot;calendar&quot;,&quot;notifications&quot;,&quot;privacy&quot;,&quot;account&quot;],&quot;default&quot;:&quot;list&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  THEME() {
+    const dark = this.props.theme !== 'light';
+    return dark ? {
+      dark: true,
+      bg: 'radial-gradient(80% 44% at 24% 8%,rgba(155,107,208,0.14),rgba(155,107,208,0) 58%),linear-gradient(165deg,#1A1726,#2E2440)',
+      grainBlend: 'overlay', text: '#E8E5F0', sub: '#A8A4B5', faint: '#7E7A8C', icon: 'rgba(232,229,240,0.72)', chevron: '#56526E',
+      cardBg: 'rgba(255,255,255,0.05)', cardBorder: 'rgba(255,255,255,0.1)', divider: 'rgba(255,255,255,0.08)', rowPress: 'rgba(255,255,255,0.08)',
+      sageText: '#9DB890', purpleIcon: '#B8A0E0', linkUnderline: 'rgba(184,160,224,0.4)',
+      pickerBg: 'rgba(155,107,208,0.18)', pickerText: '#C7B0EC',
+      radioBorder: 'rgba(255,255,255,0.3)', radioFill: '#A88FD0', radioOn: '#A88FD0',
+      toggleOn: 'linear-gradient(180deg,#9B6BD0,#6E2BB0)', toggleOff: 'rgba(255,255,255,0.14)',
+      signOutBg: 'rgba(255,255,255,0.05)', signOutBorder: 'rgba(224,133,107,0.34)', signOutText: '#E0856B',
+      previewDark: 'linear-gradient(150deg,#2A2440,#1A1726)', previewLight: 'linear-gradient(150deg,#FAF6EE,#F4E4CC)', previewAuto: 'linear-gradient(120deg,#FAF6EE 0%,#F4E4CC 42%,#2E2440 58%,#1A1726 100%)',
+    } : {
+      dark: false,
+      bg: 'radial-gradient(90% 44% at 84% 4%,#F7E6CC,rgba(247,230,204,0) 52%),linear-gradient(165deg,#FAF6EE,#F4E4CC)',
+      grainBlend: 'multiply', text: '#3D3A44', sub: '#6B6770', faint: '#9A95A0', icon: '#6B6770', chevron: '#C2BCB0',
+      cardBg: 'rgba(255,255,255,0.7)', cardBorder: '#E7DDCD', divider: '#EFE6D6', rowPress: 'rgba(0,0,0,0.03)',
+      sageText: '#5E7B52', purpleIcon: '#8439C9', linkUnderline: 'rgba(132,57,201,0.34)',
+      pickerBg: 'rgba(132,57,201,0.1)', pickerText: '#7A4AB0',
+      radioBorder: 'rgba(61,58,68,0.26)', radioFill: '#8439C9', radioOn: '#8439C9',
+      toggleOn: 'linear-gradient(180deg,#9B6BD0,#6E2BB0)', toggleOff: 'rgba(61,58,68,0.16)',
+      signOutBg: 'rgba(255,255,255,0.6)', signOutBorder: 'rgba(224,133,107,0.4)', signOutText: '#C2543A',
+      previewDark: 'linear-gradient(150deg,#2A2440,#1A1726)', previewLight: 'linear-gradient(150deg,#FAF6EE,#F4E4CC)', previewAuto: 'linear-gradient(120deg,#FAF6EE 0%,#F4E4CC 42%,#2E2440 58%,#1A1726 100%)',
+    };
+  }
+  TINT(name, T) {
+    const m = {
+      purple: { bg: T.dark ? 'rgba(155,107,208,0.16)' : 'rgba(132,57,201,0.1)', icon: T.dark ? '#B8A0E0' : '#8439C9' },
+      sage: { bg: T.dark ? 'rgba(157,184,144,0.16)' : 'rgba(157,184,144,0.2)', icon: T.dark ? '#B5CCA8' : '#76916A' },
+      blue: { bg: T.dark ? 'rgba(91,127,184,0.18)' : 'rgba(91,127,184,0.14)', icon: T.dark ? '#8DAEDC' : '#4F77B0' },
+      gold: { bg: 'rgba(232,160,76,0.16)', icon: '#E8A04C' },
+      terra: { bg: T.dark ? 'rgba(224,133,107,0.16)' : 'rgba(224,133,107,0.14)', icon: '#E0856B' },
+    };
+    return m[name] || m.purple;
+  }
+  toggleEl(on, T) { return 'width:46px; height:27px; border-radius:999px; flex:none; position:relative; background:' + (on ? T.toggleOn : T.toggleOff) + '; box-shadow:inset 0 1px 3px rgba(0,0,0,0.16);'; }
+  knobEl(on) { return 'position:absolute; top:3px; ' + (on ? 'right:3px;' : 'left:3px;') + ' width:21px; height:21px; border-radius:50%; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,0.22);'; }
+
+  renderVals() {
+    const T = this.THEME();
+    const screen = ['list', 'theme', 'quiet', 'calendar', 'notifications', 'privacy', 'account'].includes(this.props.screen) ? this.props.screen : 'list';
+    const headings = { list: 'Settings', theme: 'Theme', quiet: 'Quiet hours', calendar: 'Calendar sync', notifications: 'Notifications', privacy: 'Privacy', account: 'Account' };
+
+    const iconWrap = (tint) => { const t = this.TINT(tint, T); return 'width:34px; height:34px; border-radius:11px; flex:none; display:grid; place-items:center; background:' + t.bg + ';'; };
+    const ic = (tint) => this.TINT(tint, T).icon;
+    const listRow = (last) => 'display:flex; align-items:center; gap:13px; padding:14px 16px; cursor:pointer;' + (last ? '' : ' border-bottom:1px solid ' + T.divider + ';');
+
+    const groups = [
+      { label: 'EXPERIENCE', rows: [
+        { tint: 'purple', icon: 'ph ph-moon-stars', title: 'Theme', note: 'Auto · follows time of day' },
+        { tint: 'blue', icon: 'ph ph-bell-slash', title: 'Quiet hours', note: '10:00 pm – 7:00 am' },
+        { tint: 'gold', icon: 'ph ph-calendar-check', title: 'Calendar sync', note: 'Google · synced' },
+        { tint: 'sage', icon: 'ph ph-bell', title: 'Notifications', note: 'Morning nudge, pokes, milestones' },
+      ] },
+      { label: 'TRUST', rows: [
+        { tint: 'sage', icon: 'ph ph-shield-check', title: 'Privacy', note: 'Your data stays yours' },
+        { tint: 'purple', icon: 'ph ph-user-circle', title: 'Account', note: 'aanya@company.com' },
+      ] },
+    ].map((g) => ({ label: g.label, rows: g.rows.map((r, i) => ({ title: r.title, note: r.note, icon: r.icon, iconColor: ic(r.tint), iconWrap: iconWrap(r.tint), rowStyle: listRow(i === g.rows.length - 1) })) }));
+
+    const themeOpts = [
+      { name: 'Light', note: 'Warm cream, soft daylight', preview: T.previewLight, selected: false, recommended: false },
+      { name: 'Dark', note: 'Jamun dusk, easy at night', preview: T.previewDark, selected: false, recommended: false },
+      { name: 'Auto', note: 'Cream by day, dusk by night', preview: T.previewAuto, selected: true, recommended: true },
+    ].map((t) => ({
+      name: t.name, note: t.note, selected: t.selected, recommended: t.recommended,
+      cardStyle: 'display:flex; align-items:center; gap:15px; padding:14px; border-radius:18px; cursor:pointer; background:' + T.cardBg + '; border:1.5px solid ' + (t.selected ? T.radioOn : T.cardBorder) + ';',
+      preview: 'width:54px; height:72px; border-radius:12px; flex:none; background:' + t.preview + '; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12), 0 4px 10px rgba(0,0,0,0.18);',
+      radio: 'width:22px; height:22px; border-radius:50%; flex:none; display:grid; place-items:center; border:1.5px solid ' + (t.selected ? T.radioOn : T.radioBorder) + ';',
+    }));
+
+    const calendars = [
+      { name: 'Google Calendar', tint: 'sage', icon: 'ph ph-google-logo', synced: true, on: true },
+      { name: 'Outlook', tint: 'blue', icon: 'ph ph-microsoft-outlook-logo', synced: false, on: false },
+      { name: 'Apple Calendar', tint: 'purple', icon: 'ph ph-apple-logo', synced: false, on: false },
+    ].map((c) => ({ name: c.name, synced: c.synced, icon: c.icon, iconColor: ic(c.tint), iconWrap: iconWrap(c.tint), toggle: this.toggleEl(c.on, T), knob: this.knobEl(c.on) }));
+
+    const notifToggles = [
+      { title: 'Morning nudge', note: "A gentle start when you wake", on: true },
+      { title: 'Streak reminders', note: 'Only if your plant needs water', on: true },
+      { title: 'Buddy pokes', note: 'When a colleague roots for you', on: true },
+      { title: 'Milestones', note: 'Small celebrations as you grow', on: false },
+    ].map((n, i, arr) => ({ title: n.title, note: n.note, toggle: this.toggleEl(n.on, T), knob: this.knobEl(n.on), rowStyle: 'display:flex; align-items:center; gap:13px; padding:15px 17px;' + (i === arr.length - 1 ? '' : ' border-bottom:1px solid ' + T.divider + ';') }));
+
+    const accountRows = [
+      { tint: 'purple', icon: 'ph ph-user', title: 'Edit profile' },
+      { tint: 'blue', icon: 'ph ph-buildings', title: 'Workplace · Acme Co.' },
+      { tint: 'gold', icon: 'ph ph-crown-simple', title: 'Your plan' },
+    ].map((a, i, arr) => ({ title: a.title, icon: a.icon, iconColor: ic(a.tint), iconWrap: iconWrap(a.tint), rowStyle: 'display:flex; align-items:center; gap:13px; padding:14px 16px; cursor:pointer;' + (i === arr.length - 1 ? '' : ' border-bottom:1px solid ' + T.divider + ';') }));
+
+    return {
+      bg: T.bg, grainBlend: T.grainBlend, text: T.text, sub: T.sub, faint: T.faint, icon: T.icon, chevron: T.chevron,
+      cardBg: T.cardBg, cardBorder: T.cardBorder, divider: T.divider, rowPress: T.rowPress,
+      sageText: T.sageText, purpleIcon: T.purpleIcon, linkUnderline: T.linkUnderline,
+      pickerBg: T.pickerBg, pickerText: T.pickerText, radioFill: T.radioFill,
+      signOutBg: T.signOutBg, signOutBorder: T.signOutBorder, signOutText: T.signOutText,
+      heading: headings[screen], screenKey: 's-' + screen,
+      isList: screen === 'list', isTheme: screen === 'theme', isQuiet: screen === 'quiet', isCalendar: screen === 'calendar', isNotifs: screen === 'notifications', isPrivacy: screen === 'privacy', isAccount: screen === 'account',
+      groups, themeOpts, calendars, notifToggles, accountRows,
+    };
+  }
+}
+</script>
+</body>
+</html>

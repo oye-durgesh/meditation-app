@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  @keyframes sr_in { from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:translateY(0) } }
+  @keyframes sr_halo { 0%,100%{ transform:translate(-50%,-50%) scale(0.92); opacity:0.5 } 50%{ transform:translate(-50%,-50%) scale(1.08); opacity:0.9 } }
+  @keyframes sr_drop { 0%{ opacity:0; transform:translateY(-6px) scaleY(0.7) } 18%{ opacity:1 } 80%{ opacity:1; transform:translateY(120px) scaleY(1.2) } 100%{ opacity:0; transform:translateY(134px) scaleY(0.4) } }
+  @keyframes sr_spark { 0%{ opacity:0; transform:translateY(0) scale(.4) } 26%{ opacity:1 } 100%{ opacity:0; transform:translateY(-120px) scale(1.1) } }
+  @keyframes sr_sway { 0%,100%{ transform:rotate(-1.2deg) } 50%{ transform:rotate(1.2deg) } }
+  .sr-scroll::-webkit-scrollbar { width:0; }
+  .sr-scroll { scrollbar-width:none; }
+</style>
+</helmet>
+
+<div data-screen-label="Streak repair" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; background:{{ bg }}; font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:{{ lotusOp }}; pointer-events:none;" fill="none" stroke="{{ lotus }}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+  <div style="position:absolute; inset:0; pointer-events:none; opacity:0.045; mix-blend-mode:{{ grainBlend }}; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='srg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23srg)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <div class="sr-scroll" style="position:absolute; inset:0; overflow-y:auto; padding:54px 22px 36px; display:flex; flex-direction:column; align-items:center;">
+
+    <div style="width:100%; text-align:left; animation:sr_in .55s cubic-bezier(0.22,0.61,0.36,1) .05s both;">
+      <i class="ph ph-caret-left" style="font-size:24px; color:{{ icon }}; cursor:pointer;"></i>
+    </div>
+
+    <!-- plant scene -->
+    <div style="position:relative; width:280px; height:270px; margin-top:6px; display:flex; align-items:flex-end; justify-content:center;">
+      <div style="position:absolute; left:50%; top:52%; width:200px; height:200px; border-radius:50%; pointer-events:none; background:{{ halo }}; filter:blur(16px); opacity:{{ haloOp }}; animation:sr_halo 4.6s ease-in-out infinite; transition:opacity .8s ease;"></div>
+      <!-- sparkles on revive -->
+      <div style="position:absolute; inset:0; pointer-events:none;">
+        <sc-for list="{{ sparks }}" as="s" hint-placeholder-count="0"><div style="{{ s.style }}">✦</div></sc-for>
+      </div>
+      <!-- droplets -->
+      <div style="position:absolute; left:0; right:0; top:18px; height:200px; pointer-events:none; z-index:9;">
+        <sc-for list="{{ droplets }}" as="d" hint-placeholder-count="0"><div style="{{ d.style }}"></div></sc-for>
+      </div>
+      <svg viewBox="0 0 200 270" width="280" height="378" style="position:relative; overflow:visible;">
+        <ellipse cx="100" cy="252" rx="50" ry="8" fill="{{ potShadow }}"></ellipse>
+        <g style="transform-box:fill-box; transform-origin:100px 200px; animation:{{ swayAnim }};">
+          <g style="transition:transform 1s cubic-bezier(0.34,1.3,0.6,1);">
+            <!-- stem -->
+            <path d="{{ stemPath }}" fill="none" stroke="{{ stemColor }}" stroke-width="5.5" stroke-linecap="round" style="transition:d 1s ease, stroke 1s ease;"></path>
+            <!-- leaves -->
+            <sc-for list="{{ leaves }}" as="l" hint-placeholder-count="4"><path d="{{ l.d }}" fill="{{ leafFill }}" stroke="{{ leafStroke }}" stroke-width="1.1" style="transition:d 1s ease;"></path></sc-for>
+          </g>
+        </g>
+        <!-- pot -->
+        <path d="M58,198 Q58,192 64,192 L136,192 Q142,192 142,198 L134,242 Q133,249 126,249 L74,249 Q67,249 66,242 Z" fill="{{ potBody }}"></path>
+        <path d="M54,190 Q54,184 60,184 L140,184 Q146,184 146,190 L146,196 Q146,202 140,202 L60,202 Q54,202 54,196 Z" fill="{{ potRim }}"></path>
+        <ellipse cx="100" cy="193" rx="42" ry="6.5" fill="{{ potSoil }}"></ellipse>
+      </svg>
+    </div>
+
+    <!-- copy -->
+    <div key="{{ copyKey }}" style="text-align:center; margin-top:6px; animation:sr_in .6s cubic-bezier(0.22,0.61,0.36,1) both;">
+      <div style="font:400 24px/1.32 'Fraunces',serif; color:{{ text }}; text-wrap:pretty;">{{ title }}</div>
+      <div style="font:400 14.5px/1.55 'Plus Jakarta Sans'; color:{{ sub }}; margin-top:11px; max-width:300px; text-wrap:pretty;">{{ body }}</div>
+    </div>
+
+    <!-- water button -->
+    <div onClick="{{ water }}" style="margin-top:24px; height:54px; padding:0 30px; border-radius:999px; display:flex; align-items:center; justify-content:center; gap:9px; cursor:pointer; background:{{ waterBg }}; border:1px solid {{ waterBorder }}; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); color:{{ waterText }}; font:500 15.5px 'Plus Jakarta Sans'; box-shadow:{{ waterShadow }}; opacity:{{ waterBtnOp }}; transition:transform .15s cubic-bezier(0.34,1.4,0.6,1), opacity .5s ease;" style-active="transform:scale(0.96)"><i class="ph-fill ph-drop" style="font-size:20px;"></i>{{ waterLabel }}</div>
+
+    <!-- freeze + repair cards -->
+    <div style="width:100%; margin-top:28px; display:flex; flex-direction:column; gap:12px; animation:sr_in .6s cubic-bezier(0.22,0.61,0.36,1) .2s both;">
+      <div style="display:flex; align-items:center; gap:13px; padding:15px 16px; border-radius:18px; background:{{ cardBg }}; border:1px solid {{ cardBorder }};">
+        <div style="width:42px; height:42px; border-radius:13px; flex:none; display:grid; place-items:center; background:rgba(91,127,184,0.18);"><i class="ph ph-snowflake" style="font-size:22px; color:{{ blueIcon }};"></i></div>
+        <div style="flex:1;"><div style="font:500 14.5px 'Fraunces',serif; color:{{ text }};">You have 2 streak freezes</div><div style="font:400 12px/1.45 'Plus Jakarta Sans'; color:{{ sub }}; margin-top:2px; text-wrap:pretty;">A freeze quietly protects your streak on a busy day — used automatically, or tap to save one.</div></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:13px; padding:15px 16px; border-radius:18px; background:{{ cardBg }}; border:1px solid {{ cardBorder }};">
+        <div style="width:42px; height:42px; border-radius:13px; flex:none; display:grid; place-items:center; background:rgba(157,184,144,0.2);"><i class="ph ph-arrows-clockwise" style="font-size:21px; color:{{ sageIcon }};"></i></div>
+        <div style="flex:1;"><div style="font:500 14.5px 'Fraunces',serif; color:{{ text }};">Practise today to repair it</div><div style="font:400 12px/1.45 'Plus Jakarta Sans'; color:{{ sub }}; margin-top:2px; text-wrap:pretty;">Away longer? One session today restores most of your progress. A gap is a fresh start, never a failure.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { watered: false, droplets: [], sparks: [] };
+
+  THEME() {
+    const dark = this.props.theme !== 'light';
+    return dark ? {
+      dark: true,
+      bg: 'radial-gradient(74% 44% at 26% 14%,rgba(155,107,208,0.16),rgba(155,107,208,0) 60%),radial-gradient(60% 40% at 80% 80%,rgba(157,184,144,0.1),rgba(157,184,144,0) 62%),linear-gradient(165deg,#1A1726,#2E2440)',
+      lotus: '#E8E5F0', lotusOp: '0.045', grainBlend: 'overlay',
+      text: '#E8E5F0', sub: '#A8A4B5', icon: 'rgba(232,229,240,0.72)',
+      blueIcon: '#8DAEDC', sageIcon: '#B5CCA8',
+      cardBg: 'rgba(255,255,255,0.05)', cardBorder: 'rgba(255,255,255,0.1)',
+      potBody: '#A06A45', potRim: '#B77E52', potSoil: '#4A3324', potShadow: 'rgba(12,8,22,0.45)',
+      waterBg: 'rgba(120,170,210,0.18)', waterBorder: 'rgba(150,195,230,0.45)', waterText: '#C7E2F2', waterShadow: '0 10px 28px rgba(91,127,184,0.4), inset 0 1px 0 rgba(255,255,255,0.22)',
+      wiltStem: '#5E6E50', wiltLeaf: '#56654A', wiltLeafStroke: '#69795A',
+      liveStem: '#84B06A', liveLeaf: '#7BA75F', liveLeafStroke: '#A6CE88',
+      halo: 'radial-gradient(circle,rgba(157,184,144,0.5),rgba(157,184,144,0) 70%)',
+    } : {
+      dark: false,
+      bg: 'radial-gradient(96% 50% at 84% 4%,#F7E6CC,rgba(247,230,204,0) 52%),radial-gradient(80% 50% at 8% 84%,#EFF2E8,rgba(239,242,232,0) 54%),linear-gradient(165deg,#FAF6EE,#F4E4CC)',
+      lotus: '#3D3A44', lotusOp: '0.04', grainBlend: 'multiply',
+      text: '#3D3A44', sub: '#6B6770', icon: '#6B6770',
+      blueIcon: '#4F77B0', sageIcon: '#76916A',
+      cardBg: 'rgba(255,255,255,0.66)', cardBorder: '#E7DDCD',
+      potBody: '#B5774B', potRim: '#C68A5E', potSoil: '#5A4030', potShadow: 'rgba(36,26,62,0.16)',
+      waterBg: 'rgba(120,170,210,0.16)', waterBorder: 'rgba(120,170,210,0.4)', waterText: '#4F87B0', waterShadow: '0 10px 26px rgba(91,127,184,0.26), inset 0 1px 0 rgba(255,255,255,0.5)',
+      wiltStem: '#8C9579', wiltLeaf: '#8E977C', wiltLeafStroke: '#7E8A6A',
+      liveStem: '#6E9152', liveLeaf: '#6F9A5A', liveLeafStroke: '#5E8A4A',
+      halo: 'radial-gradient(circle,rgba(157,184,144,0.4),rgba(157,184,144,0) 70%)',
+    };
+  }
+
+  _leaf(bx, by, ang, L, W) {
+    const a = ang * Math.PI / 180, ux = Math.sin(a), uy = -Math.cos(a), px = -uy, py = ux;
+    const r = (n) => Math.round(n * 10) / 10;
+    const tx = bx + ux * L, ty = by + uy * L;
+    return 'M' + r(bx) + ',' + r(by) + ' C' + r(bx + ux * 0.32 * L + px * W) + ',' + r(by + uy * 0.32 * L + py * W) + ' ' + r(bx + ux * 0.74 * L + px * W * 0.72) + ',' + r(by + uy * 0.74 * L + py * W * 0.72) + ' ' + r(tx) + ',' + r(ty) +
+           ' C' + r(bx + ux * 0.74 * L - px * W * 0.72) + ',' + r(by + uy * 0.74 * L - py * W * 0.72) + ' ' + r(bx + ux * 0.32 * L - px * W) + ',' + r(by + uy * 0.32 * L - py * W) + ' ' + r(bx) + ',' + r(by) + ' Z';
+  }
+
+  water = () => {
+    if (this.state.watered) return;
+    if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([6, 24, 10]);
+    const drops = Array.from({ length: 8 }).map((_, i) => ({ x: (38 + Math.random() * 24).toFixed(0), d: (i * 0.05 + Math.random() * 0.08).toFixed(2), dur: (0.7 + Math.random() * 0.25).toFixed(2) }));
+    this.setState({ droplets: drops });
+    clearTimeout(this._t1); clearTimeout(this._t2);
+    this._t1 = setTimeout(() => {
+      const sparks = Array.from({ length: 8 }).map(() => ({ x: (28 + Math.random() * 44).toFixed(0), top: (24 + Math.random() * 30).toFixed(0), s: (9 + Math.random() * 8).toFixed(0), d: (Math.random() * 0.5).toFixed(2), dur: (1.6 + Math.random() * 0.7).toFixed(2) }));
+      this.setState({ watered: true, sparks });
+    }, 480);
+    this._t2 = setTimeout(() => this.setState({ droplets: [] }), 1300);
+  };
+  componentWillUnmount() { clearTimeout(this._t1); clearTimeout(this._t2); }
+
+  renderVals() {
+    const T = this.THEME();
+    const live = this.state.watered;
+
+    // stem: wilted curves over to one side; live stands tall
+    const stemPath = live
+      ? 'M100,200 C97,168 103,134 100,104'
+      : 'M100,200 C99,176 108,156 122,150';
+    const topX = live ? 100 : 122, topY = live ? 104 : 150;
+
+    const leafDefs = live
+      ? [[0.34, 1, 18, 7.5], [0.5, -1, 22, 9], [0.66, 1, 22, 9], [0.8, -1, 19, 8], [0.92, 1, 16, 6.5]]
+      : [[0.34, 1, 18, 7], [0.5, -1, 21, 8.5], [0.66, 1, 20, 8], [0.8, -1, 17, 7], [0.92, 1, 14, 5.5]];
+    const baseX = 100, baseY = 200;
+    const leaves = leafDefs.map((lf) => {
+      const yf = lf[0], side = lf[1], len = lf[2], wid = lf[3];
+      const bx = live ? baseX : (baseX + (topX - baseX) * yf * 0.8);
+      const by = baseY - (baseY - topY) * yf;
+      // wilted leaves droop downward (angle pushed toward 130-150°); live leaves lift (40-50°)
+      const ang = live ? side * (46 - yf * 8) : side * (118 + yf * 14);
+      return { d: this._leaf(bx, by, ang, len, wid) };
+    });
+
+    const droplets = this.state.droplets.map((d) => ({
+      style: 'position:absolute; left:' + d.x + '%; top:0; width:5px; height:11px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%; background:linear-gradient(180deg,rgba(190,225,245,0.95),rgba(120,175,215,0.85)); box-shadow:0 0 6px rgba(150,200,235,0.7); animation:sr_drop ' + d.dur + 's cubic-bezier(0.5,0,0.75,0.4) ' + d.d + 's both;',
+    }));
+    const sparks = this.state.sparks.map((s) => ({
+      style: 'position:absolute; left:' + s.x + '%; top:' + s.top + '%; font-size:' + s.s + 'px; color:#B6D89A; text-shadow:0 0 8px rgba(157,184,144,0.85); animation:sr_spark ' + s.dur + 's cubic-bezier(0.22,0.61,0.36,1) ' + s.d + 's both;',
+    }));
+
+    return {
+      bg: T.bg, lotus: T.lotus, lotusOp: T.lotusOp, grainBlend: T.grainBlend,
+      text: T.text, sub: T.sub, icon: T.icon, blueIcon: T.blueIcon, sageIcon: T.sageIcon,
+      cardBg: T.cardBg, cardBorder: T.cardBorder,
+      potBody: T.potBody, potRim: T.potRim, potSoil: T.potSoil, potShadow: T.potShadow,
+      halo: T.halo, haloOp: live ? '1' : '0.25',
+      stemPath, stemColor: live ? T.liveStem : T.wiltStem,
+      leaves, leafFill: live ? T.liveLeaf : T.wiltLeaf, leafStroke: live ? T.liveLeafStroke : T.wiltLeafStroke,
+      swayAnim: live ? 'sr_sway 7s ease-in-out infinite' : 'none',
+      droplets, sparks,
+      title: live ? "There it is — welcome back 🌱" : "Yesterday slipped by — that's okay",
+      body: live ? "Your streak picks up right where you left it. A missed day is just a fresh start." : "Your plant's just thirsty, not gone. Water it to bring it back 🌱",
+      copyKey: live ? 'live' : 'wilt',
+      water: this.water, waterLabel: live ? 'Back to life 🌱' : 'Water your plant',
+      waterBtnOp: live ? '0.55' : '1',
+      waterBg: T.waterBg, waterBorder: T.waterBorder, waterText: T.waterText, waterShadow: T.waterShadow,
+    };
+  }
+}
+</script>
+</body>
+</html>

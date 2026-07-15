@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  @keyframes es_in { from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:translateY(0) } }
+  @keyframes es_seedPulse { 0%,100%{ transform:scale(1) } 50%{ transform:scale(1.08) } }
+  @keyframes es_halo { 0%,100%{ transform:translate(-50%,-50%) scale(0.9); opacity:0.5 } 50%{ transform:translate(-50%,-50%) scale(1.1); opacity:0.85 } }
+  @keyframes es_floatA { 0%,100%{ transform:translate(0,0) } 50%{ transform:translate(7px,-8px) } }
+  @keyframes es_floatB { 0%,100%{ transform:translate(0,0) } 50%{ transform:translate(-7px,8px) } }
+</style>
+</helmet>
+
+<div data-screen-label="Empty state" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; background:{{ bg }}; font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:{{ lotusOp }}; pointer-events:none;" fill="none" stroke="{{ lotus }}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+  <div style="position:absolute; inset:0; pointer-events:none; opacity:0.045; mix-blend-mode:{{ grainBlend }}; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='esg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23esg)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <!-- header -->
+  <div style="position:absolute; top:54px; left:20px; right:20px; display:flex; align-items:center; gap:11px; z-index:5;">
+    <i class="ph ph-caret-left" style="font-size:24px; color:{{ icon }}; cursor:pointer;"></i>
+    <div style="font:500 24px 'Fraunces',serif; color:{{ text }};">{{ navTitle }}</div>
+  </div>
+
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 36px; text-align:center;">
+
+    <!-- art -->
+    <div style="position:relative; width:200px; height:200px; display:grid; place-items:center; margin-bottom:8px; animation:es_in .7s cubic-bezier(0.22,0.61,0.36,1) .1s both;">
+      <div style="position:absolute; left:50%; top:50%; width:180px; height:180px; border-radius:50%; pointer-events:none; background:{{ halo }}; filter:blur(16px); animation:es_halo 5s ease-in-out infinite;"></div>
+
+      <!-- GARDEN / SEED -->
+      <sc-if value="{{ isGarden }}" hint-placeholder-val="{{ false }}">
+        <svg viewBox="0 0 140 150" width="170" height="182" style="position:relative;">
+          <ellipse cx="70" cy="120" rx="46" ry="9" fill="{{ soilBack }}"></ellipse>
+          <path d="M28,118 Q26,138 46,142 L94,142 Q114,138 112,118 Z" fill="{{ soilFront }}"></path>
+          <g style="animation:es_seedPulse 3.4s ease-in-out infinite; transform-box:fill-box; transform-origin:70px 116px;">
+            <ellipse cx="70" cy="114" rx="7" ry="9.5" fill="{{ seed }}"></ellipse>
+            <path d="M70,108 C72,102 71,98 69,95" fill="none" stroke="{{ sprout }}" stroke-width="2.4" stroke-linecap="round"></path>
+          </g>
+          <circle cx="44" cy="96" r="2.2" fill="{{ sparkle }}" style="animation:es_floatA 4s ease-in-out infinite;"></circle>
+          <circle cx="98" cy="86" r="2.6" fill="{{ sparkle }}" style="animation:es_floatB 4.6s ease-in-out infinite;"></circle>
+        </svg>
+      </sc-if>
+
+      <!-- BUDDY -->
+      <sc-if value="{{ isBuddy }}" hint-placeholder-val="{{ false }}">
+        <svg viewBox="0 0 160 150" width="180" height="170" style="position:relative;">
+          <circle cx="58" cy="74" r="34" fill="{{ circleA }}" style="animation:es_floatA 5s ease-in-out infinite; transform-box:fill-box; transform-origin:58px 74px;"></circle>
+          <circle cx="104" cy="74" r="34" fill="{{ circleB }}" style="animation:es_floatB 5.4s ease-in-out infinite; transform-box:fill-box; transform-origin:104px 74px;"></circle>
+          <circle cx="58" cy="66" r="10" fill="{{ buddyHead }}"></circle><path d="M42,94 Q58,80 74,94" fill="{{ buddyHead }}"></path>
+          <circle cx="104" cy="66" r="10" fill="{{ buddyHead2 }}"></circle><path d="M88,94 Q104,80 120,94" fill="{{ buddyHead2 }}"></path>
+        </svg>
+      </sc-if>
+
+      <!-- INSIGHTS -->
+      <sc-if value="{{ isInsights }}" hint-placeholder-val="{{ false }}">
+        <svg viewBox="0 0 160 130" width="184" height="150" style="position:relative;">
+          <line x1="24" y1="20" x2="24" y2="108" stroke="{{ axis }}" stroke-width="2" stroke-linecap="round"></line>
+          <line x1="24" y1="108" x2="140" y2="108" stroke="{{ axis }}" stroke-width="2" stroke-linecap="round"></line>
+          <path d="M24,92 C50,86 64,60 88,54 C110,49 124,34 140,26" fill="none" stroke="{{ graphLine }}" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 7" opacity="0.7"></path>
+          <circle cx="24" cy="92" r="3.5" fill="{{ graphDot }}"></circle>
+          <circle cx="88" cy="54" r="3.5" fill="{{ graphDot }}" opacity="0.6"></circle>
+          <circle cx="140" cy="26" r="3.5" fill="{{ graphDot }}" opacity="0.4"></circle>
+        </svg>
+      </sc-if>
+
+      <!-- GRATITUDE -->
+      <sc-if value="{{ isGratitude }}" hint-placeholder-val="{{ false }}">
+        <svg viewBox="0 0 160 140" width="180" height="158" style="position:relative;">
+          <path d="M22,118 Q20,130 34,132 L126,132 Q140,130 138,118 Z" fill="{{ soilFront }}"></path>
+          <ellipse cx="80" cy="116" rx="58" ry="8" fill="{{ soilBack }}"></ellipse>
+          <path d="M40,116 Q40,96 48,96 Q56,96 56,116" fill="none" stroke="{{ sprout }}" stroke-width="2" stroke-linecap="round" opacity="0.55"></path>
+          <path d="M76,116 Q76,90 86,90 Q96,90 96,116" fill="none" stroke="{{ sprout }}" stroke-width="2" stroke-linecap="round" opacity="0.7"></path>
+          <path d="M112,116 Q112,100 118,100 Q124,100 124,116" fill="none" stroke="{{ sprout }}" stroke-width="2" stroke-linecap="round" opacity="0.45"></path>
+          <circle cx="60" cy="80" r="2.4" fill="{{ sparkle }}" style="animation:es_floatA 4.2s ease-in-out infinite;"></circle>
+          <circle cx="104" cy="74" r="2.8" fill="{{ sparkle }}" style="animation:es_floatB 4.8s ease-in-out infinite;"></circle>
+        </svg>
+      </sc-if>
+    </div>
+
+    <div style="font:400 24px/1.32 'Fraunces',serif; color:{{ text }}; margin-top:14px; text-wrap:pretty; animation:es_in .7s cubic-bezier(0.22,0.61,0.36,1) .22s both;">{{ title }}</div>
+    <div style="font:400 14.5px/1.55 'Plus Jakarta Sans'; color:{{ sub }}; margin-top:11px; max-width:280px; text-wrap:pretty; animation:es_in .7s cubic-bezier(0.22,0.61,0.36,1) .3s both;">{{ body }}</div>
+
+    <sc-if value="{{ hasButton }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:30px; padding:14px 32px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; background:{{ btnBg }}; border:{{ btnBorder }}; color:{{ btnText }}; font:500 15px 'Plus Jakarta Sans'; box-shadow:{{ btnShadow }}; animation:es_in .7s cubic-bezier(0.22,0.61,0.36,1) .4s both; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1);" style-active="transform:scale(0.96)">{{ btnLabel }}</div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;kind&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;garden&quot;,&quot;buddy&quot;,&quot;insights&quot;,&quot;gratitude&quot;],&quot;default&quot;:&quot;garden&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  THEME() {
+    const dark = this.props.theme !== 'light';
+    return dark ? {
+      dark: true,
+      bg: 'radial-gradient(72% 44% at 26% 16%,rgba(155,107,208,0.2),rgba(155,107,208,0) 60%),radial-gradient(60% 40% at 80% 80%,rgba(157,184,144,0.12),rgba(157,184,144,0) 62%),linear-gradient(165deg,#1A1726,#2E2440)',
+      lotus: '#E8E5F0', lotusOp: '0.045', grainBlend: 'overlay',
+      text: '#E8E5F0', sub: '#A8A4B5', icon: 'rgba(232,229,240,0.72)',
+      soilBack: 'rgba(120,84,54,0.5)', soilFront: '#7A5436', seed: '#C9A86A', sprout: '#9DB890', sparkle: '#C9A86A',
+      circleA: 'rgba(155,107,208,0.28)', circleB: 'rgba(157,184,144,0.28)', buddyHead: '#B8A0E0', buddyHead2: '#9DB890',
+      axis: 'rgba(232,229,240,0.3)', graphLine: '#A88FD0', graphDot: '#B8A0E0',
+      btnDark: { bg: 'rgba(157,184,144,0.18)', border: '1px solid rgba(157,184,144,0.45)', text: '#EAF1E4', shadow: '0 10px 28px rgba(157,184,144,0.28), inset 0 1px 0 rgba(255,255,255,0.16)' },
+    } : {
+      dark: false,
+      bg: 'radial-gradient(100% 56% at 84% 4%,#F7E6CC,rgba(247,230,204,0) 54%),radial-gradient(80% 50% at 8% 84%,#EFF2E8,rgba(239,242,232,0) 54%),linear-gradient(165deg,#FAF6EE,#F4E4CC)',
+      lotus: '#3D3A44', lotusOp: '0.04', grainBlend: 'multiply',
+      text: '#3D3A44', sub: '#6B6770', icon: '#6B6770',
+      soilBack: 'rgba(150,108,70,0.4)', soilFront: '#9A6C46', seed: '#C49A4C', sprout: '#7E9C70', sparkle: '#C49A4C',
+      circleA: 'rgba(132,57,201,0.16)', circleB: 'rgba(157,184,144,0.24)', buddyHead: '#9B6BD0', buddyHead2: '#7E9C70',
+      axis: 'rgba(61,58,68,0.24)', graphLine: '#9B6BD0', graphDot: '#8439C9',
+      btnDark: { bg: 'linear-gradient(180deg,#3A2D5C,#241A3E)', border: 'none', text: '#F2EEFA', shadow: '0 10px 26px rgba(36,26,62,0.3), inset 0 1px 0 rgba(255,255,255,0.14)' },
+    };
+  }
+
+  renderVals() {
+    const T = this.THEME();
+    const kind = ['garden', 'buddy', 'insights', 'gratitude'].includes(this.props.kind) ? this.props.kind : 'garden';
+    const content = {
+      garden: { nav: 'Your garden', title: 'Your first plant starts today 🌱', body: 'Complete one session to plant your seed. It grows a little every day you show up.', btn: 'Begin', halo: 'radial-gradient(circle,rgba(157,184,144,0.4),rgba(157,184,144,0) 70%)' },
+      buddy: { nav: 'Buddy', title: 'Practising with someone makes it stick', body: "You're 2× more likely to keep a habit with a partner. Find someone in your team.", btn: 'Find buddy', halo: 'radial-gradient(circle,rgba(168,143,208,0.36),rgba(157,184,144,0.1) 50%,rgba(168,143,208,0) 70%)' },
+      insights: { nav: 'Insights', title: 'Your insights grow as you practise', body: 'A few days of check-ins and your patterns start to show. Check back soon.', btn: null, halo: 'radial-gradient(circle,rgba(168,143,208,0.32),rgba(168,143,208,0) 70%)' },
+      gratitude: { nav: 'Gratitude', title: 'Your reflections will collect here', body: 'Each thing you note tonight settles into your garden of memories.', btn: null, halo: 'radial-gradient(circle,rgba(157,184,144,0.36),rgba(157,184,144,0) 70%)' },
+    }[kind];
+
+    return {
+      bg: T.bg, lotus: T.lotus, lotusOp: T.lotusOp, grainBlend: T.grainBlend,
+      text: T.text, sub: T.sub, icon: T.icon, halo: content.halo,
+      navTitle: content.nav, title: content.title, body: content.body,
+      isGarden: kind === 'garden', isBuddy: kind === 'buddy', isInsights: kind === 'insights', isGratitude: kind === 'gratitude',
+      soilBack: T.soilBack, soilFront: T.soilFront, seed: T.seed, sprout: T.sprout, sparkle: T.sparkle,
+      circleA: T.circleA, circleB: T.circleB, buddyHead: T.buddyHead, buddyHead2: T.buddyHead2,
+      axis: T.axis, graphLine: T.graphLine, graphDot: T.graphDot,
+      hasButton: !!content.btn, btnLabel: content.btn || '',
+      btnBg: T.btnDark.bg, btnBorder: T.btnDark.border, btnText: T.btnDark.text, btnShadow: T.btnDark.shadow,
+    };
+  }
+}
+</script>
+</body>
+</html>

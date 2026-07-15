@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+</helmet>
+
+<div style="position:absolute; left:40px; top:40px; width:820px;">
+  <div data-drags-parent="1" style="font:500 15px/1.4 'Plus Jakarta Sans',sans-serif; color:#3D3A44; margin:0 0 4px 4px;">Streak repair — tap "Water your plant" to revive the wilting plant</div>
+  <div data-drags-parent="1" style="font:400 13px/1.4 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 16px 4px;">Guilt-free recovery: the plant wilts but never dies; watering perks it up, color returns, gentle glow. Freeze + repair offered below.</div>
+</div>
+
+<div style="position:absolute; left:40px; top:118px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">DARK</div>
+  <dc-import name="StreakRepair" theme="dark" hint-size="390px,844px"></dc-import>
+</div>
+<div style="position:absolute; left:510px; top:118px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">LIGHT</div>
+  <dc-import name="StreakRepair" theme="light" hint-size="390px,844px"></dc-import>
+</div>
+</x-dc>
+</body>
+</html>

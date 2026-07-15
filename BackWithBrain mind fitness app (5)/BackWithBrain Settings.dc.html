@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+</helmet>
+
+<div style="position:absolute; left:40px; top:40px; width:1700px;">
+  <div data-drags-parent="1" style="font:500 15px/1.4 'Plus Jakarta Sans',sans-serif; color:#3D3A44; margin:0 0 16px 4px;">Settings — list + six detail screens (dark, then light)</div>
+</div>
+
+<div style="position:absolute; left:40px; top:96px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">LIST · dark</div>
+  <dc-import name="Settings" theme="dark" screen="list" hint-size="390px,844px"></dc-import>
+</div>
+<div style="position:absolute; left:470px; top:96px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">THEME · dark</div>
+  <dc-import name="Settings" theme="dark" screen="theme" hint-size="390px,844px"></dc-import>
+</div>
+<div style="position:absolute; left:900px; top:96px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">QUIET HOURS · dark</div>
+  <dc-import name="Settings" theme="dark" screen="quiet" hint-size="390px,844px"></dc-import>
+</div>
+<div style="position:absolute; left:1330px; top:96px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">CALENDAR SYNC · dark</div>
+  <dc-import name="Settings" theme="dark" screen="calendar" hint-size="390px,844px"></dc-import>
+</div>
+
+<div style="position:absolute; left:40px; top:1008px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">NOTIFICATIONS · dark</div>
+  <dc-import name="Settings" theme="dark" screen="notifications" hint-size="390px,844px"></dc-import>
+</div>
+<div style="position:absolute; left:470px; top:1008px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">PRIVACY · dark</div>
+  <dc-import name="Settings" theme="dark" screen="privacy" hint-size="390px,844px"></dc-import>
+</div>
+<div style="position:absolute; left:900px; top:1008px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">ACCOUNT · dark</div>
+  <dc-import name="Settings" theme="dark" screen="account" hint-size="390px,844px"></dc-import>
+</div>
+
+<div style="position:absolute; left:40px; top:1920px; width:1700px;">
+  <div data-drags-parent="1" style="font:500 15px/1.4 'Plus Jakarta Sans',sans-serif; color:#3D3A44; margin:0 0 16px 4px;">Light theme</div>
+</div>
+<div style="position:absolute; left:40px; top:1976px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">LIST · light</div>
+  <dc-import name="Settings" theme="light" screen="list" hint-size="390px,844px"></dc-import>
+</div>
+<div style="position:absolute; left:470px; top:1976px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">THEME · light</div>
+  <dc-import name="Settings" theme="light" screen="theme" hint-size="390px,844px"></dc-import>
+</div>
+<div style="position:absolute; left:900px; top:1976px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">CALENDAR · light</div>
+  <dc-import name="Settings" theme="light" screen="calendar" hint-size="390px,844px"></dc-import>
+</div>
+<div style="position:absolute; left:1330px; top:1976px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">PRIVACY · light</div>
+  <dc-import name="Settings" theme="light" screen="privacy" hint-size="390px,844px"></dc-import>
+</div>
+<div style="position:absolute; left:1760px; top:1976px; width:390px;">
+  <div data-drags-parent="1" style="font:500 12px/1 'Plus Jakarta Sans',sans-serif; color:#8E8A78; margin:0 0 9px 4px; letter-spacing:0.04em;">NOTIFICATIONS · light</div>
+  <dc-import name="Settings" theme="light" screen="notifications" hint-size="390px,844px"></dc-import>
+</div>
+</x-dc>
+</body>
+</html>

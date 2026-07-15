@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<script src="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/_ds_bundle.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  @keyframes pt_rise { from{ opacity:0; transform:translateY(16px) } to{ opacity:1; transform:translateY(0) } }
+  .pt-scroll::-webkit-scrollbar { width:0; height:0; }
+  .pt-scroll { scrollbar-width:none; }
+  .pt-row { scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .pt-row::-webkit-scrollbar { height:0; }
+</style>
+</helmet>
+
+<div data-screen-label="Practice tab" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; background:{{ bg }}; font-family:'Plus Jakarta Sans',sans-serif;">
+
+  <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:{{ grainBlend }}; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='ptg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ptg)'/%3E%3C/svg%3E&quot;);"></div>
+
+  <!-- header -->
+  <div style="position:absolute; top:0; left:0; right:0; z-index:10; padding:52px 20px 14px; background:{{ headerFade }}; display:flex; align-items:center; justify-content:space-between;">
+    <div style="font:500 28px 'Fraunces',serif; color:{{ text }};">Practice</div>
+    <div style="width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:{{ searchBg }}; border:1px solid {{ searchBorder }}; cursor:pointer;"><i class="ph ph-magnifying-glass" style="font-size:19px; color:{{ searchIcon }};"></i></div>
+  </div>
+
+  <div class="pt-scroll" style="position:absolute; inset:0; overflow-y:auto; padding:108px 0 96px;">
+    <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+      <div style="{{ r.rowStyle }}">
+        <div style="display:flex; align-items:center; gap:9px; padding:0 20px; margin-bottom:13px;">
+          <span style="width:7px; height:7px; border-radius:50%; background:{{ r.accent }};"></span>
+          <span style="font:500 18px 'Fraunces',serif; color:{{ text }};">{{ r.title }}</span>
+          <span style="font:400 12px 'Plus Jakarta Sans'; color:{{ faint }}; margin-left:auto; padding-right:20px;">{{ r.note }}</span>
+        </div>
+        <div class="pt-row" style="display:flex; gap:13px; overflow-x:auto; padding:0 20px 4px; scroll-snap-type:x proximity;">
+          <sc-for list="{{ r.cards }}" as="c" hint-placeholder-count="4">
+            <div style="{{ c.cardStyle }}" style-active="transform:scale(0.97)">
+              <div style="{{ c.imgStyle }}">
+                <div style="position:absolute; inset:0; opacity:0.5; mix-blend-mode:soft-light; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='ptc'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ptc)'/%3E%3C/svg%3E&quot;);"></div>
+                <i class="{{ c.icon }}" style="font-size:30px; color:{{ c.iconColor }}; position:relative;"></i>
+                <span style="position:absolute; bottom:9px; right:10px; padding:3px 8px; border-radius:999px; background:rgba(0,0,0,0.28); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); font:500 10px 'Plus Jakarta Sans'; color:rgba(255,255,255,0.92);">{{ c.dur }}</span>
+              </div>
+              <div style="padding:11px 12px 13px;">
+                <div style="font:500 14px/1.25 'Fraunces',serif; color:{{ text }}; text-wrap:pretty;">{{ c.title }}</div>
+                <div style="font:400 11px 'Plus Jakarta Sans'; color:{{ faint }}; margin-top:4px;">{{ c.kind }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- bottom nav -->
+  <div style="position:absolute; left:0; right:0; bottom:0; height:80px; background:{{ navBg }}; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-top:1px solid {{ navBorder }}; display:flex; align-items:center; padding:0 16px 14px;">
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:{{ navActive }};"><i class="ph-fill ph-pulse" style="font-size:23px;"></i><span style="font:500 10.5px 'Plus Jakarta Sans';">Practice</span></div>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:{{ navIdle }};"><i class="ph ph-book-open" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Learn</span></div>
+    <div style="width:60px; height:60px; border-radius:50%; flex:none; margin:-26px 8px 0; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; box-shadow:0 8px 24px rgba(132,57,201,0.45);"><i class="ph-fill ph-play" style="font-size:25px; color:#fff;"></i></div>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:{{ navIdle }};"><i class="ph ph-users-three" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Buddy</span></div>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:{{ navIdle }};"><i class="ph ph-user" style="font-size:23px;"></i><span style="font:400 10.5px 'Plus Jakarta Sans';">Me</span></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  THEME() {
+    const dark = this.props.theme !== 'light';
+    if (dark) return {
+      dark: true,
+      bg: 'radial-gradient(80% 50% at 22% 8%,rgba(155,107,208,0.18),rgba(155,107,208,0) 56%),linear-gradient(170deg,#1A1726,#2E2440)',
+      grainBlend: 'overlay', text: '#E8E5F0', faint: '#8A85A0',
+      headerFade: 'linear-gradient(180deg,#1C1928 60%,rgba(28,25,40,0))',
+      searchBg: 'rgba(255,255,255,0.07)', searchBorder: 'rgba(255,255,255,0.14)', searchIcon: '#C7C3D2',
+      cardBg: 'rgba(255,255,255,0.05)', cardBorder: 'rgba(255,255,255,0.1)',
+      navBg: 'rgba(22,20,30,0.78)', navBorder: 'rgba(255,255,255,0.08)', navActive: '#B8A0E0', navIdle: '#6E6A7C',
+    };
+    return {
+      dark: false,
+      bg: 'radial-gradient(100% 60% at 86% 4%,#F7E6CC,rgba(247,230,204,0) 50%),linear-gradient(170deg,#FAF6EE,#F4E4CC)',
+      grainBlend: 'multiply', text: '#3D3A44', faint: '#9A95A0',
+      headerFade: 'linear-gradient(180deg,#FAF6EE 60%,rgba(250,246,238,0))',
+      searchBg: 'rgba(255,255,255,0.7)', searchBorder: '#E7DDCD', searchIcon: '#6B6770',
+      cardBg: '#FFFFFF', cardBorder: '#EADFCF',
+      navBg: 'rgba(255,255,255,0.9)', navBorder: '#E7DDCD', navActive: '#8439C9', navIdle: '#9A95A0',
+    };
+  }
+
+  ACCENTS() {
+    return {
+      purple: { mid: '#8439C9', a: '#9B6BD0', b: '#6E2BB0', icon: '#F0E4FB' },
+      sage:   { mid: '#7E9C70', a: '#9DB890', b: '#5E7B52', icon: '#EAF1E4' },
+      blue:   { mid: '#5B7FB8', a: '#7396C8', b: '#41639A', icon: '#E4EDF8' },
+    };
+  }
+
+  renderVals() {
+    const T = this.THEME();
+    const AC = this.ACCENTS();
+    const data = [
+      { title: 'Meditate', accent: 'purple', note: 'core', cards: [
+        { title: 'Daily Detox', kind: 'guided', icon: 'ph-fill ph-sparkle', dur: '15 min' },
+        { title: 'Morning calm', kind: 'guided', icon: 'ph ph-sun', dur: '8 min' },
+        { title: 'Body scan', kind: 'guided', icon: 'ph ph-person-simple', dur: '12 min' },
+        { title: 'Deep focus', kind: 'recording', icon: 'ph ph-brain', dur: '20 min' },
+      ] },
+      { title: 'Calm down', accent: 'purple', note: '60-sec resets', cards: [
+        { title: 'Between meetings', kind: 'reset', icon: 'ph ph-clock-countdown', dur: '60 sec' },
+        { title: 'Before a hard talk', kind: 'reset', icon: 'ph ph-chats-circle', dur: '90 sec' },
+        { title: 'Inbox overwhelm', kind: 'reset', icon: 'ph ph-tray', dur: '60 sec' },
+        { title: 'Quick reset', kind: 'reset', icon: 'ph ph-wind', dur: '60 sec' },
+      ] },
+      { title: 'Sleep', accent: 'blue', note: 'wind down', cards: [
+        { title: 'Sleep journey', kind: 'guided', icon: 'ph-fill ph-moon-stars', dur: '18 min' },
+        { title: 'Sleep music', kind: 'soundscape', icon: 'ph ph-music-notes', dur: '45 min' },
+        { title: 'Wind-down', kind: 'guided', icon: 'ph ph-cloud-moon', dur: '10 min' },
+      ] },
+      { title: 'Reflect', accent: 'sage', note: 'journal', cards: [
+        { title: 'Gratitude journal', kind: 'writing', icon: 'ph ph-notebook', dur: '3 min' },
+        { title: 'Affirmations', kind: 'listen', icon: 'ph ph-heart', dur: '5 min' },
+        { title: 'Evening reflection', kind: 'writing', icon: 'ph ph-moon', dur: '4 min' },
+      ] },
+      { title: 'Move', accent: 'sage', note: 'at your desk', cards: [
+        { title: 'Desk reset', kind: 'movement', icon: 'ph ph-armchair', dur: '4 min' },
+        { title: 'Energy dip', kind: 'movement', icon: 'ph ph-lightning', dur: '3 min' },
+        { title: 'Gentle stretches', kind: 'movement', icon: 'ph ph-person-simple-tai-chi', dur: '6 min' },
+      ] },
+      { title: 'Travel', accent: 'blue', note: 'on the move', cards: [
+        { title: 'Motion-sickness breath', kind: 'breathing', icon: 'ph ph-boat', dur: '5 min' },
+        { title: 'Flight anxiety', kind: 'guided', icon: 'ph ph-airplane-tilt', dur: '9 min' },
+        { title: 'Breathing visual', kind: 'visual', icon: 'ph ph-circles-three', dur: '4 min' },
+      ] },
+    ];
+
+    const rows = data.map((row, ri) => {
+      const ac = AC[row.accent];
+      const cards = row.cards.map((c) => ({
+        title: c.title, kind: c.kind, icon: c.icon, dur: c.dur,
+        iconColor: ac.icon,
+        cardStyle: 'flex:none; width:152px; border-radius:18px; overflow:hidden; cursor:pointer; scroll-snap-align:start; background:' + T.cardBg + '; border:1px solid ' + T.cardBorder + '; box-shadow:' + (T.dark ? '0 6px 18px rgba(12,8,22,0.3)' : '0 5px 16px rgba(36,26,62,0.07)') + '; transition:transform .14s cubic-bezier(0.22,0.61,0.36,1);',
+        imgStyle: 'position:relative; height:104px; display:flex; align-items:center; justify-content:center; background:linear-gradient(150deg,' + ac.a + ',' + ac.b + ');',
+      }));
+      return {
+        title: row.title, note: row.note, accent: ac.mid, cards,
+        rowStyle: 'margin-bottom:26px; animation:pt_rise .55s cubic-bezier(0.22,0.61,0.36,1) ' + (0.06 + ri * 0.08).toFixed(2) + 's both;',
+      };
+    });
+
+    return {
+      bg: T.bg, grainBlend: T.grainBlend, text: T.text, faint: T.faint,
+      headerFade: T.headerFade, searchBg: T.searchBg, searchBorder: T.searchBorder, searchIcon: T.searchIcon,
+      navBg: T.navBg, navBorder: T.navBorder, navActive: T.navActive, navIdle: T.navIdle,
+      rows,
+    };
+  }
+}
+</script>
+</body>
+</html>

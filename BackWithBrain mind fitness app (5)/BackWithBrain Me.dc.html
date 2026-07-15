@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/fonts.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/colors.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/typography.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/tokens/effects.css" />
+<link rel="stylesheet" href="_ds/design-system-version-2-9557a089-9bb0-468d-96df-bd28119d67ee/styles.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .bwb-scroll::-webkit-scrollbar { width: 0; height: 0; }
+  .bwb-scroll { scrollbar-width: none; }
+  @keyframes riseUp { from{transform:translateY(18px)} to{transform:translateY(0)} }
+  @keyframes plantIn { from{transform:translateX(-50%) translateY(16px) scale(.55)} to{transform:translateX(-50%) translateY(0) scale(1)} }
+  @keyframes plantSway { 0%,100%{transform:rotate(-3.5deg)} 50%{transform:rotate(3.5deg)} }
+  @keyframes cellIn { from{transform:scale(.45)} to{transform:scale(1)} }
+  @keyframes dotPop { from{transform:scale(.35)} to{transform:scale(1)} }
+  @keyframes goldBreathe { 0%,100%{filter:drop-shadow(0 0 2px rgba(217,188,120,0.25))} 50%{filter:drop-shadow(0 0 10px rgba(217,188,120,0.62))} }
+  @keyframes auraPulse { 0%,100%{opacity:.45; transform:translate(-50%,-50%) scale(1)} 50%{opacity:.72; transform:translate(-50%,-50%) scale(1.1)} }
+  @keyframes navGlow { 0%,100%{box-shadow:0 8px 22px rgba(132,57,201,0.4)} 50%{box-shadow:0 8px 30px rgba(132,57,201,0.62)} }
+  [data-rm="true"] * { animation: none !important; }
+</style>
+</helmet>
+
+<div data-rm="{{ rm }}" ref="{{ rootRef }}" style="width:max-content; min-width:100%; min-height:100vh; box-sizing:border-box; padding:48px; background:#e7e5df; font-family:'Plus Jakarta Sans',sans-serif;">
+  <div style="display:flex; gap:48px; align-items:flex-start;">
+
+    <!-- ░░░░░░░░░░ LIGHT ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px;">light · your garden &amp; progress · tap a plant · “see all →” opens insights</div>
+      <div data-screen-label="Me — light" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(36,26,62,0.22); background:radial-gradient(120% 80% at 86% 6%,#F7E6CC 0%,rgba(247,230,204,0) 55%),radial-gradient(110% 80% at 6% 16%,#F3E8FB 0%,rgba(243,232,251,0) 52%),linear-gradient(160deg,#FAF6EE,#F4E4CC);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.04;" fill="none" stroke="#3D3A44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.04; mix-blend-mode:multiply; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gl'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gl)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column;">
+          <div style="flex:1; position:relative; overflow:hidden;">
+            <div style="display:flex; width:200%; height:100%; transform:{{ trackL }}; transition:transform .44s cubic-bezier(0.22,0.61,0.36,1);">
+
+              <!-- ===== ME panel ===== -->
+              <div class="bwb-scroll" style="flex:0 0 50%; height:100%; overflow-y:auto; padding:52px 22px 26px;">
+                <!-- profile strip -->
+                <div style="display:flex; align-items:center; gap:13px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .04s both;">
+                  <div style="width:54px; height:54px; border-radius:50%; flex:none; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; font:500 19px 'Plus Jakarta Sans'; color:#fff; box-shadow:0 4px 14px rgba(132,57,201,0.28);">DU</div>
+                  <div style="flex:1;">
+                    <div style="font:400 22px/1 'Fraunces',serif; color:#3D3A44;">Durgesh</div>
+                    <div style="font:400 12.5px 'Plus Jakarta Sans'; color:#6B6770; margin-top:4px;">Marketing · Acme</div>
+                  </div>
+                  <div style="width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:#FFFFFF; border:1px solid #E7DDCD; cursor:pointer; transition:transform .12s ease;" style-active="transform:scale(0.94)"><i class="ph ph-pencil-simple" style="font-size:16px; color:#8439C9;"></i></div>
+                </div>
+
+                <!-- garden hero -->
+                <div style="position:relative; margin-top:18px; border-radius:24px; overflow:hidden; background:linear-gradient(180deg,rgba(247,238,255,0.4),rgba(232,242,224,0.55)); border:1px solid #E7DDCD; box-shadow:0 6px 20px rgba(36,26,62,0.07); animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .1s both;">
+                  <div style="position:relative; height:226px;">
+                    <div style="position:absolute; left:50%; top:42%; width:200px; height:160px; border-radius:50%; background:radial-gradient(circle,rgba(155,107,208,0.28),rgba(155,107,208,0) 70%); animation:auraPulse 5s ease-in-out infinite;"></div>
+                    <div style="position:absolute; left:0; right:0; bottom:0; height:74px; background:linear-gradient(180deg,rgba(157,184,144,0) 0%,rgba(157,184,144,0.32) 60%,rgba(124,150,110,0.4) 100%);"></div>
+                    <sc-for list="{{ gardenL }}" as="p" hint-placeholder-count="12"><div onClick="{{ p.onClick }}" style="{{ p.style }}"><div style="{{ p.sway }}"><div style="{{ p.inner }}">{{ p.svg }}</div></div></div></sc-for>
+                  </div>
+                  <div style="padding:14px 18px 16px; border-top:1px solid rgba(157,184,144,0.3); background:rgba(255,255,255,0.5);">
+                    <div style="font:400 16px 'Fraunces',serif; color:#3D3A44;">Your garden · <span data-num data-target="12" style="color:#C49A4C;">12</span> plants grown 🌱</div>
+                    <sc-if value="{{ selL }}" hint-placeholder-val="{{ false }}"><div style="display:inline-flex; align-items:center; gap:7px; margin-top:9px; padding:6px 13px; border-radius:999px; background:rgba(132,57,201,0.08); border:1px solid rgba(132,57,201,0.18); animation:riseUp .32s cubic-bezier(0.22,0.61,0.36,1) both;"><i class="ph-fill ph-plant" style="font-size:13px; color:#76916A;"></i><span style="font:400 12.5px 'Plus Jakarta Sans'; color:#5A3A86;">{{ selL.name }} · {{ selL.date }}</span></div></sc-if>
+                    <div style="font:400 11.5px 'Plus Jakarta Sans'; color:#9A95A0; margin-top:8px;">tap a plant to see when it grew</div>
+                  </div>
+                </div>
+
+                <!-- stat cards -->
+                <div style="display:flex; gap:10px; margin-top:14px;">
+                  <div style="flex:1; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:18px; padding:14px 10px; text-align:center; box-shadow:0 4px 14px rgba(36,26,62,0.06); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .16s both;"><div style="font:400 28px/1 'Fraunces',serif; color:#C49A4C;"><span data-num data-target="12">12</span></div><div style="font:400 11px 'Plus Jakarta Sans'; color:#6B6770; margin-top:6px;">current streak</div></div>
+                  <div style="flex:1; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:18px; padding:14px 10px; text-align:center; box-shadow:0 4px 14px rgba(36,26,62,0.06); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .22s both;"><div style="font:400 28px/1 'Fraunces',serif; color:#3D3A44;"><span data-num data-target="28">28</span></div><div style="font:400 11px 'Plus Jakarta Sans'; color:#6B6770; margin-top:6px;">longest</div></div>
+                  <div style="flex:1; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:18px; padding:14px 10px; text-align:center; box-shadow:0 4px 14px rgba(36,26,62,0.06); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .28s both;"><div style="font:400 28px/1 'Fraunces',serif; color:#3D3A44;"><span data-num data-target="340">340</span></div><div style="font:400 11px 'Plus Jakarta Sans'; color:#6B6770; margin-top:6px;">total minutes</div></div>
+                </div>
+
+                <!-- insights preview -->
+                <div onClick="{{ goInsightsL }}" style="margin-top:14px; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; padding:18px; box-shadow:0 6px 20px rgba(36,26,62,0.07); cursor:pointer; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .34s both;" style-active="transform:scale(0.985)">
+                  <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font:400 17px 'Fraunces',serif; color:#3D3A44;">Your insights</span><span style="font:400 13px 'Plus Jakarta Sans'; color:#8439C9;">See all →</span></div>
+                  <svg viewBox="0 0 300 80" style="width:100%; height:64px; margin-top:12px; overflow:visible;"><path d="M8 60 L48 64 L88 50 L128 56 L168 38 L208 44 L248 24 L292 18 L292 76 L8 76 Z" fill="rgba(132,57,201,0.08)"/><path data-draw d="M8 60 L48 64 L88 50 L128 56 L168 38 L208 44 L248 24 L292 18" fill="none" stroke="#8439C9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+
+                <!-- impact -->
+                <div style="margin-top:14px; display:flex; align-items:center; gap:14px; background:rgba(157,184,144,0.12); border:1px solid rgba(157,184,144,0.3); border-radius:24px; padding:18px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .4s both;">
+                  <div style="width:48px; height:48px; border-radius:15px; flex:none; background:rgba(157,184,144,0.22); display:grid; place-items:center;"><i class="ph-fill ph-tree" style="font-size:26px; color:#5E7B52;"></i></div>
+                  <div style="font:400 15px/1.4 'Fraunces',serif; color:#3D3A44;"><span data-num data-target="2" style="color:#5E7B52;">2</span> real trees planted through your milestones 🌳</div>
+                </div>
+
+                <!-- settings -->
+                <div style="margin-top:14px; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; overflow:hidden; box-shadow:0 6px 20px rgba(36,26,62,0.07); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .46s both;">
+                  <sc-for list="{{ settings }}" as="s" hint-placeholder-count="7"><div style="display:flex; align-items:center; gap:13px; padding:14px 16px; border-top:1px solid #F0E9DC; cursor:pointer; transition:background .15s ease;" style-active="background:#FAF5EC"><div style="width:32px; height:32px; border-radius:10px; flex:none; background:rgba(132,57,201,0.08); display:grid; place-items:center;"><i class="ph {{ s.icon }}" style="font-size:17px; color:#8439C9;"></i></div><span style="flex:1; font:400 14.5px 'Plus Jakarta Sans'; color:#3D3A44;">{{ s.label }}</span><span style="font:400 12.5px 'Plus Jakarta Sans'; color:#9A95A0;">{{ s.value }}</span><i class="ph ph-caret-right" style="font-size:15px; color:#C4BBAE;"></i></div></sc-for>
+                </div>
+              </div>
+
+              <!-- ===== INSIGHTS panel ===== -->
+              <div class="bwb-scroll" style="flex:0 0 50%; height:100%; overflow-y:auto; padding:52px 22px 26px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div onClick="{{ goMeL }}" style="width:36px; height:36px; border-radius:50%; flex:none; display:grid; place-items:center; background:#FFFFFF; border:1px solid #E7DDCD; cursor:pointer; transition:transform .12s ease;" style-active="transform:scale(0.92)"><i class="ph ph-caret-left" style="font-size:17px; color:#3D3A44;"></i></div>
+                  <h1 style="font:400 26px/1 'Fraunces',serif; color:#3D3A44; margin:0;">Your insights</h1>
+                </div>
+                <div style="display:flex; gap:4px; margin-top:14px; padding:4px; border-radius:999px; background:#FFFFFF; border:1px solid #E7DDCD;">
+                  <sc-for list="{{ rangeL }}" as="t" hint-placeholder-count="3"><div onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</div></sc-for>
+                </div>
+
+                <!-- mood graph -->
+                <div style="margin-top:14px; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; padding:18px; box-shadow:0 6px 20px rgba(36,26,62,0.07); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .06s both;">
+                  <div style="font:400 16px 'Fraunces',serif; color:#3D3A44;">How you've been feeling</div>
+                  <svg viewBox="0 0 300 124" style="width:100%; height:120px; margin-top:12px; overflow:visible;"><path d="{{ moodAreaL }}" fill="rgba(132,57,201,0.07)"/><path data-draw d="{{ moodPathL }}" fill="none" stroke="#8439C9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><sc-for list="{{ moodDotsL }}" as="d" hint-placeholder-count="10"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="3.6" fill="#fff" stroke="#8439C9" stroke-width="2" style="{{ d.style }}"/></sc-for></svg>
+                  <div style="font:400 13px/1.5 'Plus Jakarta Sans'; color:#6B6770; margin-top:6px;">You feel calmest on days you practise in the morning.</div>
+                </div>
+
+                <!-- mood breakdown -->
+                <div style="margin-top:14px; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; padding:18px; box-shadow:0 6px 20px rgba(36,26,62,0.07); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .12s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans'; color:#9A95A0; letter-spacing:0.05em; margin-bottom:12px;">MOST COMMON MOODS</div>
+                  <sc-for list="{{ moods }}" as="m" hint-placeholder-count="4"><div style="display:flex; align-items:center; gap:11px; margin-bottom:11px;"><span style="font:400 13px 'Plus Jakarta Sans'; color:#3D3A44; width:62px;">{{ m.label }}</span><div style="flex:1; height:8px; border-radius:999px; background:#F0E9DC; overflow:hidden;"><div style="height:100%; width:{{ m.w }}; border-radius:999px; background:{{ m.color }};"></div></div><span style="font:400 12px 'Fraunces',serif; color:#6B6770; width:30px; text-align:right;">{{ m.pct }}</span></div></sc-for>
+                </div>
+
+                <!-- sleep correlation -->
+                <div style="margin-top:14px; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; padding:18px; box-shadow:0 6px 20px rgba(36,26,62,0.07); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .18s both;">
+                  <div style="font:400 16px/1.4 'Fraunces',serif; color:#3D3A44;">You slept better on the days you practised</div>
+                  <div style="display:flex; align-items:flex-end; gap:18px; margin-top:16px; height:90px;">
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;"><span style="font:400 13px 'Fraunces',serif; color:#5E7B52; margin-bottom:6px;">7.4h</span><div style="width:100%; height:78px; border-radius:12px 12px 0 0; background:linear-gradient(180deg,#A9C39B,#76916A);"></div><span style="font:400 11px 'Plus Jakarta Sans'; color:#6B6770; margin-top:7px;">practised</span></div>
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;"><span style="font:400 13px 'Fraunces',serif; color:#9A95A0; margin-bottom:6px;">6.1h</span><div style="width:100%; height:54px; border-radius:12px 12px 0 0; background:#E6DDCD;"></div><span style="font:400 11px 'Plus Jakarta Sans'; color:#6B6770; margin-top:7px;">rest days</span></div>
+                  </div>
+                </div>
+
+                <!-- streak heatmap -->
+                <div style="margin-top:14px; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; padding:18px; box-shadow:0 6px 20px rgba(36,26,62,0.07); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .24s both;">
+                  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:13px;"><span style="font:400 16px 'Fraunces',serif; color:#3D3A44;">Your streak</span><span style="font:400 12px 'Plus Jakarta Sans'; color:#6B6770;">current <span style="color:#C49A4C;">12</span> · longest 28</span></div>
+                  <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:7px;"><sc-for list="{{ heatL }}" as="c" hint-placeholder-count="35"><div style="{{ c.style }}"></div></sc-for></div>
+                </div>
+
+                <!-- minutes -->
+                <div style="margin-top:14px; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; padding:18px; box-shadow:0 6px 20px rgba(36,26,62,0.07); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .3s both;">
+                  <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font:400 16px 'Fraunces',serif; color:#3D3A44;">You've given your mind <span data-num data-target="340" style="color:#C49A4C;">340</span> minutes</span></div>
+                  <svg viewBox="0 0 300 70" style="width:100%; height:56px; margin-top:10px; overflow:visible;"><path data-draw d="M8 56 L46 50 L84 54 L122 40 L160 44 L198 30 L236 34 L274 18 L292 14" fill="none" stroke="#9DB890" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div style="font:400 12.5px 'Plus Jakarta Sans'; color:#5E7B52; margin-top:4px;">+18% vs last month</div>
+                </div>
+
+                <!-- practice patterns -->
+                <div style="margin-top:14px; background:#FFFFFF; border:1px solid #E7DDCD; border-radius:24px; padding:18px; box-shadow:0 6px 20px rgba(36,26,62,0.07); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .36s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans'; color:#9A95A0; letter-spacing:0.05em; margin-bottom:12px;">YOUR PATTERNS</div>
+                  <div style="display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid #F0E9DC;"><div style="width:34px; height:34px; border-radius:11px; background:rgba(232,160,76,0.16); display:grid; place-items:center; flex:none;"><i class="ph ph-sun-horizon" style="font-size:18px; color:#C49A4C;"></i></div><div style="flex:1;"><div style="font:400 11px 'Plus Jakarta Sans'; color:#9A95A0;">best time of day</div><div style="font:400 14px 'Plus Jakarta Sans'; color:#3D3A44; margin-top:1px;">Mornings, 8–9 AM</div></div></div>
+                  <div style="display:flex; align-items:center; gap:12px; padding-top:12px;"><div style="width:34px; height:34px; border-radius:11px; background:rgba(132,57,201,0.1); display:grid; place-items:center; flex:none;"><i class="ph ph-waveform" style="font-size:18px; color:#8439C9;"></i></div><div style="flex:1;"><div style="font:400 11px 'Plus Jakarta Sans'; color:#9A95A0;">most-used</div><div style="font:400 14px 'Plus Jakarta Sans'; color:#3D3A44; margin-top:1px;">Calm focus · Sleep wind-down</div></div></div>
+                </div>
+
+                <!-- monthly report -->
+                <div style="margin-top:14px; display:flex; align-items:center; gap:14px; border-radius:24px; padding:18px; background:linear-gradient(160deg,#3A2D5C,#241A3E); cursor:pointer; box-shadow:0 10px 26px rgba(36,26,62,0.28); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .42s both;" style-active="transform:scale(0.985)">
+                  <div style="width:46px; height:46px; border-radius:14px; flex:none; background:rgba(232,160,76,0.22); display:grid; place-items:center;"><i class="ph-fill ph-sparkle" style="font-size:24px; color:#F2C572;"></i></div>
+                  <div style="flex:1;"><div style="font:400 16px 'Fraunces',serif; color:#F4EFE6;">Your June mind report</div><div style="font:400 12px 'Plus Jakarta Sans'; color:#B8AECC; margin-top:3px;">a calm look back at your month</div></div>
+                  <i class="ph ph-caret-right" style="font-size:16px; color:#B8AECC;"></i>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- bottom nav -->
+          <div style="height:76px; background:rgba(255,255,255,0.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-top:1px solid #E7DDCD; display:flex; align-items:center; padding:0 16px 12px; flex:none;">
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-pulse" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Practice</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-book-open" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Learn</span></div>
+            <button style="width:58px; height:58px; border-radius:50%; border:none; cursor:pointer; flex:none; margin:-24px 8px 0; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; box-shadow:0 8px 22px rgba(132,57,201,0.4); animation:navGlow 4s ease-in-out infinite; transition:transform .12s ease;" style-active="transform:scale(0.94)"><i class="ph-fill ph-play" style="font-size:24px; color:#fff;"></i></button>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#9A95A0;"><i class="ph ph-users-three" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Together</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#8439C9;"><i class="ph-fill ph-user" style="font-size:22px;"></i><span style="font:500 10px 'Plus Jakarta Sans';">Me</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░░░░░░░░ DARK ░░░░░░░░░░ -->
+    <div style="flex:none; width:390px;">
+      <div style="font:500 13px/1 'Plus Jakarta Sans',sans-serif; color:#6B6770; margin:0 0 12px 4px;">dark · jamun dusk · the garden glows; data feels like gentle constellations</div>
+      <div data-screen-label="Me — dark" style="width:390px; height:844px; border-radius:30px; overflow:hidden; position:relative; box-shadow:0 18px 50px rgba(12,8,22,0.45); background:radial-gradient(80% 55% at 22% 12%,rgba(155,107,208,0.34) 0%,rgba(155,107,208,0) 60%),radial-gradient(70% 50% at 84% 26%,rgba(201,168,106,0.2) 0%,rgba(201,168,106,0) 60%),linear-gradient(160deg,#1A1726,#2E2440);">
+        <svg viewBox="0 0 200 320" style="position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:330px; height:520px; opacity:0.05;" fill="none" stroke="#E8E5F0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28,310 L28,150 C28,88 64,38 100,16 C136,38 172,88 172,150 L172,310" /><path d="M50,310 L50,158 C50,108 78,66 100,48 C122,66 150,108 150,158 L150,310" /></svg>
+        <div style="position:absolute; inset:0; pointer-events:none; opacity:0.05; mix-blend-mode:overlay; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='gd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gd)'/%3E%3C/svg%3E&quot;);"></div>
+
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column;">
+          <div style="flex:1; position:relative; overflow:hidden;">
+            <div style="display:flex; width:200%; height:100%; transform:{{ trackD }}; transition:transform .44s cubic-bezier(0.22,0.61,0.36,1);">
+
+              <!-- ===== ME panel ===== -->
+              <div class="bwb-scroll" style="flex:0 0 50%; height:100%; overflow-y:auto; padding:52px 22px 26px;">
+                <div style="display:flex; align-items:center; gap:13px; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .04s both;">
+                  <div style="width:54px; height:54px; border-radius:50%; flex:none; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; font:500 19px 'Plus Jakarta Sans'; color:#fff; box-shadow:0 0 18px rgba(132,57,201,0.4);">DU</div>
+                  <div style="flex:1;">
+                    <div style="font:400 22px/1 'Fraunces',serif; color:#E8E5F0;">Durgesh</div>
+                    <div style="font:400 12.5px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:4px;">Marketing · Acme</div>
+                  </div>
+                  <div style="width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); cursor:pointer; transition:transform .12s ease;" style-active="transform:scale(0.94)"><i class="ph ph-pencil-simple" style="font-size:16px; color:#C4A9E8;"></i></div>
+                </div>
+
+                <div style="position:relative; margin-top:18px; border-radius:24px; overflow:hidden; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 8px 30px rgba(12,8,22,0.4); animation:riseUp .55s cubic-bezier(0.22,0.61,0.36,1) .1s both;">
+                  <div style="position:relative; height:226px;">
+                    <div style="position:absolute; left:50%; top:42%; width:220px; height:170px; border-radius:50%; background:radial-gradient(circle,rgba(155,107,208,0.4),rgba(155,107,208,0) 70%); animation:auraPulse 5s ease-in-out infinite;"></div>
+                    <div style="position:absolute; left:0; right:0; bottom:0; height:74px; background:linear-gradient(180deg,rgba(157,184,144,0) 0%,rgba(94,123,82,0.22) 60%,rgba(94,123,82,0.34) 100%);"></div>
+                    <sc-for list="{{ gardenD }}" as="p" hint-placeholder-count="12"><div onClick="{{ p.onClick }}" style="{{ p.style }}"><div style="{{ p.sway }}"><div style="{{ p.inner }}">{{ p.svg }}</div></div></div></sc-for>
+                  </div>
+                  <div style="padding:14px 18px 16px; border-top:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">
+                    <div style="font:400 16px 'Fraunces',serif; color:#E8E5F0;">Your garden · <span data-num data-target="12" style="color:#D9BC78;">12</span> plants grown 🌱</div>
+                    <sc-if value="{{ selD }}" hint-placeholder-val="{{ false }}"><div style="display:inline-flex; align-items:center; gap:7px; margin-top:9px; padding:6px 13px; border-radius:999px; background:rgba(168,143,208,0.16); border:1px solid rgba(184,160,224,0.28); animation:riseUp .32s cubic-bezier(0.22,0.61,0.36,1) both;"><i class="ph-fill ph-plant" style="font-size:13px; color:#B5CCA8;"></i><span style="font:400 12.5px 'Plus Jakarta Sans'; color:#D7C8EC;">{{ selD.name }} · {{ selD.date }}</span></div></sc-if>
+                    <div style="font:400 11.5px 'Plus Jakarta Sans'; color:#8E84A8; margin-top:8px;">tap a plant to see when it grew</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:14px;">
+                  <div style="flex:1; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:14px 10px; text-align:center; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .16s both;"><div style="font:400 28px/1 'Fraunces',serif; color:#D9BC78; animation:goldBreathe 4.5s ease-in-out infinite;"><span data-num data-target="12">12</span></div><div style="font:400 11px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:6px;">current streak</div></div>
+                  <div style="flex:1; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:14px 10px; text-align:center; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .22s both;"><div style="font:400 28px/1 'Fraunces',serif; color:#E8E5F0;"><span data-num data-target="28">28</span></div><div style="font:400 11px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:6px;">longest</div></div>
+                  <div style="flex:1; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:14px 10px; text-align:center; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .28s both;"><div style="font:400 28px/1 'Fraunces',serif; color:#E8E5F0;"><span data-num data-target="340">340</span></div><div style="font:400 11px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:6px;">total minutes</div></div>
+                </div>
+
+                <div onClick="{{ goInsightsD }}" style="margin-top:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; padding:18px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); cursor:pointer; animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .34s both;" style-active="transform:scale(0.985)">
+                  <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font:400 17px 'Fraunces',serif; color:#E8E5F0;">Your insights</span><span style="font:400 13px 'Plus Jakarta Sans'; color:#C4A9E8;">See all →</span></div>
+                  <svg viewBox="0 0 300 80" style="width:100%; height:64px; margin-top:12px; overflow:visible;"><path d="M8 60 L48 64 L88 50 L128 56 L168 38 L208 44 L248 24 L292 18 L292 76 L8 76 Z" fill="rgba(181,127,230,0.1)"/><path data-draw d="M8 60 L48 64 L88 50 L128 56 L168 38 L208 44 L248 24 L292 18" fill="none" stroke="#B57FE6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px rgba(181,127,230,0.6));"/></svg>
+                </div>
+
+                <div style="margin-top:14px; display:flex; align-items:center; gap:14px; background:rgba(157,184,144,0.14); border:1px solid rgba(157,184,144,0.3); border-radius:24px; padding:18px; box-shadow:0 8px 26px rgba(94,123,82,0.18); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .4s both;">
+                  <div style="width:48px; height:48px; border-radius:15px; flex:none; background:rgba(157,184,144,0.22); display:grid; place-items:center;"><i class="ph-fill ph-tree" style="font-size:26px; color:#B5CCA8;"></i></div>
+                  <div style="font:400 15px/1.4 'Fraunces',serif; color:#E8E5F0;"><span data-num data-target="2" style="color:#B5CCA8;">2</span> real trees planted through your milestones 🌳</div>
+                </div>
+
+                <div style="margin-top:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; overflow:hidden; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .46s both;">
+                  <sc-for list="{{ settings }}" as="s" hint-placeholder-count="7"><div style="display:flex; align-items:center; gap:13px; padding:14px 16px; border-top:1px solid rgba(255,255,255,0.07); cursor:pointer; transition:background .15s ease;" style-active="background:rgba(255,255,255,0.04)"><div style="width:32px; height:32px; border-radius:10px; flex:none; background:rgba(168,143,208,0.16); display:grid; place-items:center;"><i class="ph {{ s.icon }}" style="font-size:17px; color:#C4A9E8;"></i></div><span style="flex:1; font:400 14.5px 'Plus Jakarta Sans'; color:#E8E5F0;">{{ s.label }}</span><span style="font:400 12.5px 'Plus Jakarta Sans'; color:#8E84A8;">{{ s.value }}</span><i class="ph ph-caret-right" style="font-size:15px; color:#6E6A7C;"></i></div></sc-for>
+                </div>
+              </div>
+
+              <!-- ===== INSIGHTS panel ===== -->
+              <div class="bwb-scroll" style="flex:0 0 50%; height:100%; overflow-y:auto; padding:52px 22px 26px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div onClick="{{ goMeD }}" style="width:36px; height:36px; border-radius:50%; flex:none; display:grid; place-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); cursor:pointer; transition:transform .12s ease;" style-active="transform:scale(0.92)"><i class="ph ph-caret-left" style="font-size:17px; color:#E8E5F0;"></i></div>
+                  <h1 style="font:400 26px/1 'Fraunces',serif; color:#E8E5F0; margin:0;">Your insights</h1>
+                </div>
+                <div style="display:flex; gap:4px; margin-top:14px; padding:4px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);">
+                  <sc-for list="{{ rangeD }}" as="t" hint-placeholder-count="3"><div onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</div></sc-for>
+                </div>
+
+                <div style="margin-top:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; padding:18px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .06s both;">
+                  <div style="font:400 16px 'Fraunces',serif; color:#E8E5F0;">How you've been feeling</div>
+                  <svg viewBox="0 0 300 124" style="width:100%; height:120px; margin-top:12px; overflow:visible;"><path d="{{ moodAreaD }}" fill="rgba(181,127,230,0.1)"/><path data-draw d="{{ moodPathD }}" fill="none" stroke="#C4A3E6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(181,127,230,0.6));"/><sc-for list="{{ moodDotsD }}" as="d" hint-placeholder-count="10"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="3.6" fill="#2E2440" stroke="#C4A3E6" stroke-width="2" style="{{ d.style }}"/></sc-for></svg>
+                  <div style="font:400 13px/1.5 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:6px;">You feel calmest on days you practise in the morning.</div>
+                </div>
+
+                <div style="margin-top:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; padding:18px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .12s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans'; color:#A8A4B5; letter-spacing:0.05em; margin-bottom:12px;">MOST COMMON MOODS</div>
+                  <sc-for list="{{ moodsD }}" as="m" hint-placeholder-count="4"><div style="display:flex; align-items:center; gap:11px; margin-bottom:11px;"><span style="font:400 13px 'Plus Jakarta Sans'; color:#E8E5F0; width:62px;">{{ m.label }}</span><div style="flex:1; height:8px; border-radius:999px; background:rgba(255,255,255,0.1); overflow:hidden;"><div style="height:100%; width:{{ m.w }}; border-radius:999px; background:{{ m.color }}; box-shadow:0 0 8px {{ m.glow }};"></div></div><span style="font:400 12px 'Fraunces',serif; color:#A8A4B5; width:30px; text-align:right;">{{ m.pct }}</span></div></sc-for>
+                </div>
+
+                <div style="margin-top:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; padding:18px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .18s both;">
+                  <div style="font:400 16px/1.4 'Fraunces',serif; color:#E8E5F0;">You slept better on the days you practised</div>
+                  <div style="display:flex; align-items:flex-end; gap:18px; margin-top:16px; height:90px;">
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;"><span style="font:400 13px 'Fraunces',serif; color:#B5CCA8; margin-bottom:6px;">7.4h</span><div style="width:100%; height:78px; border-radius:12px 12px 0 0; background:linear-gradient(180deg,#A9C39B,#7E9C70); box-shadow:0 0 14px rgba(157,184,144,0.4);"></div><span style="font:400 11px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:7px;">practised</span></div>
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;"><span style="font:400 13px 'Fraunces',serif; color:#8E84A8; margin-bottom:6px;">6.1h</span><div style="width:100%; height:54px; border-radius:12px 12px 0 0; background:rgba(255,255,255,0.12);"></div><span style="font:400 11px 'Plus Jakarta Sans'; color:#A8A4B5; margin-top:7px;">rest days</span></div>
+                  </div>
+                </div>
+
+                <div style="margin-top:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; padding:18px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .24s both;">
+                  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:13px;"><span style="font:400 16px 'Fraunces',serif; color:#E8E5F0;">Your streak</span><span style="font:400 12px 'Plus Jakarta Sans'; color:#A8A4B5;">current <span style="color:#D9BC78;">12</span> · longest 28</span></div>
+                  <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:7px;"><sc-for list="{{ heatD }}" as="c" hint-placeholder-count="35"><div style="{{ c.style }}"></div></sc-for></div>
+                </div>
+
+                <div style="margin-top:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; padding:18px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .3s both;">
+                  <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font:400 16px 'Fraunces',serif; color:#E8E5F0;">You've given your mind <span data-num data-target="340" style="color:#D9BC78;">340</span> minutes</span></div>
+                  <svg viewBox="0 0 300 70" style="width:100%; height:56px; margin-top:10px; overflow:visible;"><path data-draw d="M8 56 L46 50 L84 54 L122 40 L160 44 L198 30 L236 34 L274 18 L292 14" fill="none" stroke="#A9C39B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px rgba(157,184,144,0.55));"/></svg>
+                  <div style="font:400 12.5px 'Plus Jakarta Sans'; color:#B5CCA8; margin-top:4px;">+18% vs last month</div>
+                </div>
+
+                <div style="margin-top:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:24px; padding:18px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 8px 30px rgba(12,8,22,0.4); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .36s both;">
+                  <div style="font:500 11.5px 'Plus Jakarta Sans'; color:#A8A4B5; letter-spacing:0.05em; margin-bottom:12px;">YOUR PATTERNS</div>
+                  <div style="display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.08);"><div style="width:34px; height:34px; border-radius:11px; background:rgba(232,160,76,0.18); display:grid; place-items:center; flex:none;"><i class="ph ph-sun-horizon" style="font-size:18px; color:#E8A04C;"></i></div><div style="flex:1;"><div style="font:400 11px 'Plus Jakarta Sans'; color:#8E84A8;">best time of day</div><div style="font:400 14px 'Plus Jakarta Sans'; color:#E8E5F0; margin-top:1px;">Mornings, 8–9 AM</div></div></div>
+                  <div style="display:flex; align-items:center; gap:12px; padding-top:12px;"><div style="width:34px; height:34px; border-radius:11px; background:rgba(168,143,208,0.18); display:grid; place-items:center; flex:none;"><i class="ph ph-waveform" style="font-size:18px; color:#C4A9E8;"></i></div><div style="flex:1;"><div style="font:400 11px 'Plus Jakarta Sans'; color:#8E84A8;">most-used</div><div style="font:400 14px 'Plus Jakarta Sans'; color:#E8E5F0; margin-top:1px;">Calm focus · Sleep wind-down</div></div></div>
+                </div>
+
+                <div style="margin-top:14px; display:flex; align-items:center; gap:14px; border-radius:24px; padding:18px; background:linear-gradient(160deg,rgba(201,168,106,0.18),rgba(132,57,201,0.16)); border:1px solid rgba(217,188,120,0.28); cursor:pointer; box-shadow:0 10px 30px rgba(12,8,22,0.4); animation:riseUp .5s cubic-bezier(0.22,0.61,0.36,1) .42s both;" style-active="transform:scale(0.985)">
+                  <div style="width:46px; height:46px; border-radius:14px; flex:none; background:rgba(232,160,76,0.24); display:grid; place-items:center;"><i class="ph-fill ph-sparkle" style="font-size:24px; color:#F2C572;"></i></div>
+                  <div style="flex:1;"><div style="font:400 16px 'Fraunces',serif; color:#F4EFE6;">Your June mind report</div><div style="font:400 12px 'Plus Jakarta Sans'; color:#C7B8E0; margin-top:3px;">a calm look back at your month</div></div>
+                  <i class="ph ph-caret-right" style="font-size:16px; color:#C7B8E0;"></i>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div style="height:76px; background:rgba(22,20,30,0.72); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border-top:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; padding:0 16px 12px; flex:none;">
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C;"><i class="ph ph-pulse" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Practice</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C;"><i class="ph ph-book-open" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Learn</span></div>
+            <button style="width:58px; height:58px; border-radius:50%; border:none; cursor:pointer; flex:none; margin:-24px 8px 0; background:linear-gradient(135deg,#9B52D8,#7331B8); display:grid; place-items:center; box-shadow:0 8px 26px rgba(132,57,201,0.55); animation:navGlow 4s ease-in-out infinite; transition:transform .12s ease;" style-active="transform:scale(0.94)"><i class="ph-fill ph-play" style="font-size:24px; color:#fff;"></i></button>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#6E6A7C;"><i class="ph ph-users-three" style="font-size:22px;"></i><span style="font:400 10px 'Plus Jakarta Sans';">Together</span></div>
+            <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#C4A9E8;"><i class="ph-fill ph-user" style="font-size:22px;"></i><span style="font:500 10px 'Plus Jakarta Sans';">Me</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:960,&quot;height&quot;:1040},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;startView&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;me&quot;,&quot;insights&quot;],&quot;default&quot;:&quot;me&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;gardenSway&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  e = React.createElement;
+
+  gardenData = [
+    { type: 'sprout', x: 28, y: 60, w: 34, name: 'Sprout', date: 'grown Apr 20', row: 1 },
+    { type: 'gold', x: 46, y: 64, w: 32, name: 'Golden lotus', date: 'grown Apr 14', row: 1 },
+    { type: 'sprout', x: 70, y: 58, w: 34, name: 'Sprout', date: 'grown Apr 8', row: 1 },
+    { type: 'sprout', x: 18, y: 40, w: 40, name: 'Sprout', date: 'grown May 14', row: 2 },
+    { type: 'purple', x: 36, y: 44, w: 38, name: 'Purple lotus', date: 'grown May 6', row: 2 },
+    { type: 'sapling', x: 64, y: 42, w: 40, name: 'Sapling', date: 'grown May 2', row: 2 },
+    { type: 'pink', x: 84, y: 44, w: 40, name: 'Terracotta lotus', date: 'grown Apr 26', row: 2 },
+    { type: 'sapling', x: 10, y: 20, w: 46, name: 'Sapling', date: 'grown Jun 2', row: 3 },
+    { type: 'pink', x: 26, y: 16, w: 46, name: 'Terracotta lotus', date: 'grown May 28', row: 3 },
+    { type: 'gold', x: 74, y: 18, w: 48, name: 'Golden lotus', date: 'grown May 20', row: 3 },
+    { type: 'sprout', x: 90, y: 22, w: 44, name: 'Sprout', date: 'grown Jun 10', row: 3 },
+    { type: 'hero', x: 50, y: 12, w: 96, name: 'Budding lotus', date: 'growing now ✦', row: 4, hero: true },
+  ];
+
+  settings = [
+    { icon: 'ph-moon-stars', label: 'Theme', value: 'Auto' },
+    { icon: 'ph-bell-slash', label: 'Quiet hours', value: '10pm–7am' },
+    { icon: 'ph-airplane-tilt', label: 'Travel mode', value: 'Off' },
+    { icon: 'ph-calendar-dots', label: 'Calendar sync', value: 'Connected' },
+    { icon: 'ph-bell', label: 'Notifications', value: 'On' },
+    { icon: 'ph-lock-simple', label: 'Privacy', value: '' },
+    { icon: 'ph-user-circle', label: 'Account', value: '' },
+  ];
+
+  moodRanges = {
+    week: [3, 3.5, 3, 4, 4.5, 4, 5],
+    month: [2.5, 3, 3.5, 3, 4, 3.5, 4, 4.5, 4, 5],
+    all: [2, 2.5, 3, 2.8, 3.5, 3.2, 4, 3.8, 4.3, 4, 4.6, 5],
+  };
+
+  heatPattern = [
+    1,1,0,1,1,1,1,
+    1,0,1,1,1,1,1,
+    1,1,1,0,1,1,1,
+    1,1,1,1,1,1,1,
+    1,1,1,1,1,1,1,
+  ];
+
+  state = { viewL: 0, viewD: 0, rangeL: 'month', rangeD: 'month', selL: null, selD: null };
+
+  componentDidMount() {
+    const v = this.props.startView === 'insights' ? 1 : 0;
+    if (v) this.setState({ viewL: v, viewD: v });
+    this.startAnims();
+  }
+  componentWillUnmount() {
+    [this._rafN, this._rafL].forEach(r => r && cancelAnimationFrame(r));
+  }
+
+  startAnims() {
+    if (this.props.reduceMotion) { this.applyFinal(); return; }
+    if (typeof document !== 'undefined' && document.hidden) {
+      const onVis = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', onVis); this.run(); } };
+      document.addEventListener('visibilitychange', onVis);
+      return;
+    }
+    this.run();
+  }
+  run() {
+    if (this._ran) return;
+    this._ran = true;
+    this.animateNumbers(1200);
+    this.animateLines(1000);
+  }
+  applyFinal() {
+    const root = this._root; if (!root) return;
+    root.querySelectorAll('[data-num]').forEach(el => {
+      const t = +el.getAttribute('data-target') || 0;
+      el.textContent = el.hasAttribute('data-comma') ? t.toLocaleString() : String(t);
+    });
+  }
+  animateNumbers(dur) {
+    const root = this._root; if (!root) return;
+    const els = [...root.querySelectorAll('[data-num]')];
+    els.forEach(el => { el.textContent = '0'; });
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      els.forEach(el => {
+        const t = +el.getAttribute('data-target') || 0;
+        const v = Math.round(t * e);
+        el.textContent = el.hasAttribute('data-comma') ? v.toLocaleString() : String(v);
+      });
+      if (p < 1) this._rafN = requestAnimationFrame(tick);
+    };
+    this._rafN = requestAnimationFrame(tick);
+  }
+  animateLines(dur) {
+    const root = this._root; if (!root) return;
+    const els = [...root.querySelectorAll('[data-draw]')];
+    const lens = els.map(el => { try { return el.getTotalLength(); } catch (e) { return 0; } });
+    els.forEach((el, i) => { el.style.strokeDasharray = lens[i]; el.style.strokeDashoffset = lens[i]; });
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      els.forEach((el, i) => { el.style.strokeDashoffset = (lens[i] * (1 - e)).toFixed(1); });
+      if (p < 1) this._rafL = requestAnimationFrame(tick);
+      else els.forEach(el => { el.style.strokeDashoffset = 0; });
+    };
+    this._rafL = requestAnimationFrame(tick);
+  }
+
+  selectPlant(side, i) {
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+    const k = side === 'L' ? 'selL' : 'selD';
+    this.setState(s => ({ [k]: s[k] === i ? null : i }));
+  }
+  setView(side, v) { this.setState(side === 'L' ? { viewL: v } : { viewD: v }); }
+  setRange(side, r) {
+    this.setState(side === 'L' ? { rangeL: r } : { rangeD: r }, () => {
+      if (!this.props.reduceMotion && !(typeof document !== 'undefined' && document.hidden)) this.animateLines(700);
+    });
+  }
+
+  petal(d, rot, fill) { return this.e('path', { d, fill, transform: 'rotate(' + rot + ')' }); }
+  svgFor(type) {
+    const e = this.e;
+    const wrap = (vb, ...kids) => e('svg', { viewBox: vb, width: '100%', height: 'auto', style: { display: 'block', overflow: 'visible' } }, ...kids);
+    if (type === 'sprout') return wrap('0 0 48 64',
+      e('ellipse', { cx: 24, cy: 62, rx: 13, ry: 3, fill: 'rgba(80,60,30,0.12)' }),
+      e('path', { d: 'M24 62 V40', stroke: '#6F8C62', strokeWidth: 2.4, fill: 'none', strokeLinecap: 'round' }),
+      e('path', { d: 'M24 48 C15 49 9 44 8 36 C17 35 24 40 24 48Z', fill: '#A9C39B' }),
+      e('path', { d: 'M24 45 C33 46 39 40 40 32 C31 31 24 37 24 45Z', fill: '#9DB890' }));
+    if (type === 'sapling') return wrap('0 0 48 72',
+      e('ellipse', { cx: 24, cy: 70, rx: 13, ry: 3, fill: 'rgba(80,60,30,0.12)' }),
+      e('path', { d: 'M24 70 V26', stroke: '#6F8C62', strokeWidth: 2.4, fill: 'none', strokeLinecap: 'round' }),
+      e('path', { d: 'M24 56 C15 57 9 52 8 44 C17 43 24 48 24 56Z', fill: '#A9C39B' }),
+      e('path', { d: 'M24 52 C33 53 39 47 40 39 C31 38 24 44 24 52Z', fill: '#9DB890' }),
+      e('path', { d: 'M24 42 C16 43 11 38 10 31 C18 30 24 35 24 42Z', fill: '#A9C39B' }),
+      e('path', { d: 'M24 36 C32 34 36 28 36 22 C29 23 24 29 24 36Z', fill: '#9DB890' }));
+    const lc = { pink: { d: '#C4604A', m: '#E0856B', l: '#ECA088' }, gold: { d: '#C47E2E', m: '#E8A04C', l: '#F2B86A' }, purple: { d: '#7E3BB0', m: '#A87FD0', l: '#C4A3E6' } }[type];
+    if (lc) return wrap('0 0 48 64',
+      e('ellipse', { cx: 24, cy: 60, rx: 15, ry: 4, fill: 'rgba(157,184,144,0.5)' }),
+      e('path', { d: 'M24 60 V40', stroke: '#7E9C70', strokeWidth: 2, fill: 'none', strokeLinecap: 'round' }),
+      e('g', { transform: 'translate(24,40)' },
+        this.petal('M0 0 C-7 -9 -6 -20 0 -28 C6 -20 7 -9 0 0Z', -38, lc.d),
+        this.petal('M0 0 C-7 -9 -6 -20 0 -28 C6 -20 7 -9 0 0Z', 38, lc.d),
+        this.petal('M0 0 C-6 -8 -5 -18 0 -25 C5 -18 6 -8 0 0Z', -17, lc.m),
+        this.petal('M0 0 C-6 -8 -5 -18 0 -25 C5 -18 6 -8 0 0Z', 17, lc.m),
+        this.petal('M0 0 C-4 -7 -4 -16 0 -23 C4 -16 4 -7 0 0Z', 0, lc.l),
+        e('circle', { r: 3, cy: -5, fill: '#E8A04C' })));
+    if (type === 'hero') return wrap('0 0 100 120',
+      e('ellipse', { cx: 50, cy: 104, rx: 30, ry: 7, fill: 'rgba(157,184,144,0.45)' }),
+      e('path', { d: 'M50 104 V62', stroke: '#7E9C70', strokeWidth: 3, fill: 'none', strokeLinecap: 'round' }),
+      e('g', { transform: 'translate(50,66)' },
+        this.petal('M0 0 C-12 -16 -10 -34 0 -46 C10 -34 12 -16 0 0Z', -54, '#8439C9'),
+        this.petal('M0 0 C-12 -16 -10 -34 0 -46 C10 -34 12 -16 0 0Z', -30, '#8439C9'),
+        this.petal('M0 0 C-12 -16 -10 -34 0 -46 C10 -34 12 -16 0 0Z', 30, '#8439C9'),
+        this.petal('M0 0 C-12 -16 -10 -34 0 -46 C10 -34 12 -16 0 0Z', 54, '#8439C9'),
+        this.petal('M0 0 C-9 -12 -8 -27 0 -37 C8 -27 9 -12 0 0Z', -20, '#9B52D8'),
+        this.petal('M0 0 C-9 -12 -8 -27 0 -37 C8 -27 9 -12 0 0Z', 20, '#9B52D8'),
+        this.petal('M0 0 C-6 -9 -5 -20 0 -28 C5 -20 6 -9 0 0Z', -8, '#B57FE6'),
+        this.petal('M0 0 C-6 -9 -5 -20 0 -28 C5 -20 6 -9 0 0Z', 8, '#B57FE6'),
+        this.petal('M0 0 C-5 -8 -4 -17 0 -24 C4 -17 5 -8 0 0Z', 0, '#C9A3F0'),
+        e('circle', { r: 4, cy: -12, fill: '#E8A04C' })));
+    return null;
+  }
+
+  buildGarden(side) {
+    const light = side === 'L';
+    const sel = light ? this.state.selL : this.state.selD;
+    const sway = this.props.gardenSway !== false;
+    const glowC = { hero: '155,107,208', purple: '168,127,208', gold: '232,160,76', pink: '224,133,107', sprout: '157,184,144', sapling: '157,184,144' };
+    return this.gardenData.map((p, i) => {
+      const selected = sel === i;
+      let a = p.hero ? (light ? 0.4 : 0.72) : (light ? 0 : (p.type === 'purple' ? 0.5 : 0.4));
+      let blur = p.hero ? 14 : 8;
+      if (selected) { a = Math.min(0.9, a + 0.4); if (a < 0.45) a = 0.5; blur += 6; }
+      const glow = a > 0 ? 'filter:drop-shadow(0 0 ' + blur + 'px rgba(' + glowC[p.type] + ',' + a + '));' : '';
+      const outer = 'position:absolute; left:' + p.x + '%; bottom:' + p.y + 'px; width:' + p.w + 'px; transform:translateX(-50%); transform-origin:bottom center; z-index:' + (selected ? 20 : p.row) + '; cursor:pointer; animation:plantIn .6s cubic-bezier(0.22,0.61,0.36,1) ' + (i * 55) + 'ms both;';
+      const swayStyle = 'transform-origin:bottom center;' + (sway ? ' animation:plantSway ' + (4 + (i % 5) * 0.6).toFixed(1) + 's ease-in-out ' + (0.2 + i * 0.05).toFixed(2) + 's infinite;' : '');
+      const inner = 'transform-origin:bottom center; transition:transform .3s cubic-bezier(0.22,0.61,0.36,1), filter .3s ease; transform:scale(' + (selected ? 1.16 : 1) + '); ' + glow;
+      return { style: outer, sway: swayStyle, inner: inner, svg: this.svgFor(p.type), onClick: () => this.selectPlant(side, i) };
+    });
+  }
+
+  buildRange(side) {
+    const labels = [['week', 'Week'], ['month', 'Month'], ['all', 'All']];
+    const active = side === 'L' ? this.state.rangeL : this.state.rangeD;
+    const base = 'flex:1; height:32px; border-radius:999px; display:grid; place-items:center; cursor:pointer; font:500 12.5px \'Plus Jakarta Sans\',sans-serif; transition:background .3s ease, color .3s ease;';
+    return labels.map(([key, label]) => {
+      const on = active === key;
+      let style;
+      if (side === 'L') style = base + (on ? 'background:#8439C9; color:#fff; box-shadow:0 3px 12px rgba(132,57,201,0.32);' : 'background:transparent; color:#7A7580;');
+      else style = base + (on ? 'background:rgba(155,107,208,0.42); color:#F4EEFC; box-shadow:0 3px 14px rgba(132,57,201,0.4), inset 0 1px 0 rgba(255,255,255,0.16);' : 'background:transparent; color:#9A95A8;');
+      return { label, style, onClick: () => this.setRange(side, key) };
+    });
+  }
+
+  buildMood(range) {
+    const arr = this.moodRanges[range] || this.moodRanges.month;
+    const n = arr.length, x0 = 12, x1 = 288;
+    const step = (x1 - x0) / (n - 1);
+    const pts = arr.map((v, i) => ({ x: +(x0 + step * i).toFixed(1), y: +(104 - ((v - 1) / 4) * 88).toFixed(1) }));
+    const d = 'M ' + pts.map(p => p.x + ' ' + p.y).join(' L ');
+    const area = d + ' L ' + x1 + ' 118 L ' + x0 + ' 118 Z';
+    const dots = pts.map((p, i) => ({ x: p.x, y: p.y, style: 'transform-box:fill-box; transform-origin:center; animation:dotPop .4s cubic-bezier(0.22,0.61,0.36,1) ' + (300 + i * 60) + 'ms both;' }));
+    return { d, area, dots };
+  }
+
+  buildHeat(side) {
+    const light = side === 'L';
+    return this.heatPattern.map((on, i) => {
+      let bg;
+      if (on) bg = light ? 'linear-gradient(135deg,#A9C39B,#76916A)' : 'linear-gradient(135deg,#A9C39B,#7E9C70)';
+      else bg = light ? '#F0E9DC' : 'rgba(255,255,255,0.07)';
+      const glow = (on && !light) ? ' box-shadow:0 0 7px rgba(157,184,144,0.45);' : '';
+      return { style: 'aspect-ratio:1; border-radius:7px; background:' + bg + ';' + glow + ' transform-origin:center; animation:cellIn .42s cubic-bezier(0.22,0.61,0.36,1) ' + (i * 18) + 'ms both;' };
+    });
+  }
+
+  buildMoods(side) {
+    const light = side === 'L';
+    const data = [
+      { label: 'Calm', pct: 42, color: '#9DB890', glow: 'rgba(157,184,144,0.5)' },
+      { label: 'Focused', pct: 28, color: '#5B7FB8', glow: 'rgba(91,127,184,0.5)' },
+      { label: 'Tired', pct: 18, color: '#E8A04C', glow: 'rgba(232,160,76,0.5)' },
+      { label: 'Low', pct: 12, color: '#E0856B', glow: 'rgba(224,133,107,0.5)' },
+    ];
+    return data.map(m => ({ label: m.label, pct: m.pct + '%', w: m.pct + '%', color: m.color, glow: m.glow }));
+  }
+
+  renderVals() {
+    const moodL = this.buildMood(this.state.rangeL);
+    const moodD = this.buildMood(this.state.rangeD);
+    return {
+      rm: this.props.reduceMotion ? 'true' : 'false',
+      rootRef: (el) => { if (el) this._root = el; },
+      trackL: 'translateX(-' + (this.state.viewL * 50) + '%)',
+      trackD: 'translateX(-' + (this.state.viewD * 50) + '%)',
+      goInsightsL: () => this.setView('L', 1), goMeL: () => this.setView('L', 0),
+      goInsightsD: () => this.setView('D', 1), goMeD: () => this.setView('D', 0),
+      gardenL: this.buildGarden('L'), gardenD: this.buildGarden('D'),
+      selL: this.state.selL != null ? this.gardenData[this.state.selL] : null,
+      selD: this.state.selD != null ? this.gardenData[this.state.selD] : null,
+      settings: this.settings,
+      rangeL: this.buildRange('L'), rangeD: this.buildRange('D'),
+      moodPathL: moodL.d, moodAreaL: moodL.area, moodDotsL: moodL.dots,
+      moodPathD: moodD.d, moodAreaD: moodD.area, moodDotsD: moodD.dots,
+      heatL: this.buildHeat('L'), heatD: this.buildHeat('D'),
+      moods: this.buildMoods('L'), moodsD: this.buildMoods('D'),
+    };
+  }
+}
+</script>
+</body>
+</html>
